@@ -3,223 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15181D">
 <title>Reverse check demo | Hirdman</title>
 <meta name="description" content="One leaked record, step by step: how a reverse check finds the linked accounts and the hidden route into a company, and what to close first.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>
-/* Design read (antislop rebuild, 12.11): the page a visitor opens from /reverse-check, "Open the
-   interactive demo". One leaked record, eight steps, the viewer drives. Site tokens and face (Inter,
-   near-black, #17F1D7), like the pipeline belt on /how-it-works. ENERGY 2 / RHYTHM 1 / MOTION 2.
-   Colour is meaning and nothing else: teal the starting record and the steps, amber what the check
-   found, red risk and the hidden route, green what was fixed. Single dark theme: the page continues
-   the site's dark ground. The whole graph is on screen from the start, dimmed; a step lights its part,
-   so nothing jumps and the layout never moves. The only glow is on the hidden route. */
-:root{
-  color-scheme:dark;
-  --bg:#030807;
-  --panel:#071212;
-  --line:rgba(23,241,215,.16);
-  --line-strong:rgba(23,241,215,.42);
-  --ink:#eafffb;
-  --muted:#9edbd4;
-  --muted-2:#6d8d88;
-  --teal:#17F1D7;
-  --teal-hover:#14d9c1;
-  --teal-soft:rgba(23,241,215,.08);
-  --amber:#ffb84d;
-  --red:#ff3b5c;
-  --red-ink:#ff6b84;
-  --green:#43e39a;
-  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html,body{background:var(--bg);color:var(--ink)}
-body{margin:0;font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--teal)}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-
-/* ---------- header and intro ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
-/* One way home, named like on every tool page (verify_tools_links asserts the text and the address). */
-.home{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--ink);text-decoration:none}
-.home svg{height:20px;width:auto;display:block}
-.home span{font-size:14px;font-weight:600;color:var(--muted)}
-.home:hover span{color:var(--ink)}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--teal);color:#000;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s}
-.cta:hover{background:var(--teal-hover)}
-.intro{padding-block:12px 24px}
-h1{margin:0 0 10px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;font-size:clamp(28px,3.4vw,44px);max-width:24ch}
-.lead{margin:0;color:var(--muted);font-size:17px;max-width:68ch}
-
-/* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.main{min-width:0}
-
-/* ---------- stage ---------- */
-.stage{position:relative;display:grid;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
-/* Graph and scene 1 share one cell: the stage is as tall as the taller of the two, so a narrow phone
-   never clips the first scene. */
-.stage > svg:not(.cursor),.s1{grid-area:1/1}
-.g-wide,.g-narrow{display:block;width:100%;height:auto}
-.g-narrow{display:none}
-.e-dim{fill:none;stroke:rgba(158,219,212,.13);stroke-width:1.6}
-.e-lit{fill:none;stroke-width:1.8;stroke-linecap:round}
-.e-lit.base{stroke:var(--muted)}
-.e-lit.warn{stroke:var(--amber)}
-.e-lit.path{stroke:var(--red);stroke-width:2.6}
-.e-lit.cut{stroke:rgba(158,219,212,.28);filter:none}
-.elabel{font-size:13px;fill:var(--muted)}
-.cutx line{stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
-.comet{fill:var(--ink)}
-.pulse{fill:#ffd0da}
-.ring{fill:none;stroke:var(--teal);stroke-width:1.2}
-.cycle{fill:none;stroke:var(--red-ink);stroke-width:1.8;stroke-dasharray:6 8;stroke-linecap:round}
-.cycle-lbl{font-size:13px;font-weight:600;fill:var(--red-ink)}
-.nbox{fill:#0a1817;stroke:var(--line);stroke-width:1.4;transition:stroke .3s}
-.n-corp .nbox{stroke:var(--muted)} .n-risk .nbox{stroke:var(--amber)} .n-priv .nbox,.n-danger .nbox{stroke:var(--red)} .n-safe .nbox{stroke:var(--green)}
-.ndot{fill:var(--muted-2)}
-.n-corp .ndot{fill:var(--muted)} .n-risk .ndot{fill:var(--amber)} .n-priv .ndot,.n-danger .ndot{fill:var(--red)} .n-safe .ndot{fill:var(--green)}
-.nlabel{font-size:15px;font-weight:600;fill:var(--ink)}
-.nsub{font-size:13px;fill:var(--muted)}
-.nvia{font-size:11.5px;font-weight:600;fill:var(--amber)}
-.n-off .nvia,.n-safe .nvia{fill:var(--muted-2)}
-.hub-c{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2}
-.hub-d{fill:var(--teal)}
-.hublabel{font-size:15px;font-weight:700;fill:var(--ink)}
-.hubsub{font-size:12.5px;fill:var(--muted)}
-.fixck circle{fill:var(--panel);stroke:var(--green);stroke-width:1.4}
-.fixck path{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.chip rect{fill:var(--green)} .chip text{font-size:12px;font-weight:700;fill:#03180f}
-
-/* Scene 1 sits over the graph until the check starts. */
-.s1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:28px}
-.leak{padding:20px 20px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line-strong)}
-.tag{font-size:13px;font-weight:600;color:var(--muted)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row span{color:var(--muted)}
-.row code{font-family:var(--mono);font-size:14px;color:var(--ink);overflow-wrap:anywhere;text-align:right}
-.btn{margin-top:16px;width:100%;height:46px;border-radius:10px;border:0;font-size:15px;font-weight:700;color:#000;background:var(--teal);pointer-events:none;transition:transform .25s cubic-bezier(.16,1,.3,1),background .4s,color .4s}
-.btn.pressed{transform:scale(.96)}
-.btn.done{background:#12302b;color:var(--green)}
-.badge{margin-top:12px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:var(--green);opacity:0;border:1px solid rgba(67,227,154,.35)}
-.compare{display:grid;gap:12px;opacity:0}
-.cmp{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-.cmp-t{font-size:13px;font-weight:700;color:var(--muted)}
-.cmp-d{margin-top:6px;font-size:16px;font-weight:500;line-height:1.4}
-.cmp-new{border-color:var(--line-strong)}
-.cmp-new .cmp-t{color:var(--teal)}
-.cursor{position:absolute;left:0;top:0;width:24px;height:28px;opacity:0;pointer-events:none;z-index:3}
-
-/* ---------- step panel ---------- */
-.panel{margin-top:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.meta{margin:0;font-size:13px;font-weight:600;color:var(--muted-2)}
-.meta b{color:var(--teal);font-weight:700}
-.step-t{margin:4px 0 0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.step-x{margin:6px 0 0;font-size:16px;color:var(--muted);max-width:72ch;min-height:3.1em}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.chap,.back{min-height:44px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line)}
-.chap:hover,.back:hover{border-color:var(--line-strong)}
-.chap[aria-pressed="true"]{color:var(--teal);border-color:var(--teal)}
-.back:disabled{opacity:.4;cursor:default}
-.next{min-height:44px;padding:0 22px;border-radius:10px;border:0;font-size:15px;font-weight:700;color:#000;background:var(--teal);transition:background .2s}
-.next:hover{background:var(--teal-hover)}
-.tally{display:none;margin:10px 2px 0;font-size:14px;color:var(--muted)}
-.tally b{color:var(--teal);font-variant-numeric:tabular-nums}
-
-/* Three measures: on screen from the start, each one lit at the moment its fix lands. */
-.measures{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.measures li{padding:16px;border-radius:14px;border:1px solid var(--line);opacity:.62;transition:opacity .4s,border-color .4s}
-.measures li.on{opacity:1;border-color:var(--line-strong)}
-.num{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);border:1px solid var(--line)}
-.measures li.on .num{color:#000;background:var(--teal);border-color:var(--teal)}
-.measures h3{margin:10px 0 4px;font-size:16px;font-weight:700}
-.measures p{margin:0;font-size:14.5px;color:var(--muted)}
-.gives{margin:14px 0 0;font-size:15px;color:var(--muted);max-width:80ch}
-.gives b{color:var(--ink);font-weight:600}
-
-/* ---------- side panel ---------- */
-.intel{position:sticky;top:16px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.intel-h,.intel-s{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.intel-h span,.intel-s span{font-size:13px;font-weight:600;color:var(--muted)}
-.intel-h b{font-size:34px;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
-.intel-s{margin-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.intel-s b{font-size:18px;font-variant-numeric:tabular-nums}
-.intel-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted-2)}
-.feed{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
-.feed li.pat{border-color:rgba(255,184,77,.35)}
-.feed .t{font-size:14px;font-weight:600}
-.feed .w{font-size:13px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
-.feed li.pat .w{color:var(--amber)}
-.feed .s{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
-
-/* ---------- text version ---------- */
-.transcript{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
-.transcript h2{margin:0 0 14px;font-size:22px;font-weight:700}
-.transcript ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
-.transcript h3{margin:0 0 6px;font-size:16px;color:var(--teal);font-weight:700}
-.transcript p{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--muted);max-width:68ch}
-.note{margin:24px 0 0;padding-bottom:40px;font-size:13.5px;color:var(--muted-2);max-width:90ch}
-
-@media (max-width:1199px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .intel{position:static}
-}
-/* Under 900 px the graph changes drawing, not scale: a tree with every label at reading size,
-   one column no wider than 480 px (the belt's phone width). The wide map stays at 0.84x or more,
-   so its smallest text (the 12 px chip) never drops under 10 px. */
-@media (max-width:899px){
-  .main,.intel{max-width:480px;margin-inline:auto;width:100%}
-  .g-wide{display:none}
-  .g-narrow{display:block}
-  .s1{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:14px}
-  .leak{padding:14px 14px 12px}
-  .row{padding:8px 0}
-  .btn{margin-top:12px}
-  .badge{margin-top:10px}
-  .cmp{padding:10px 14px}
-  .cmp-d{font-size:15px}
-  .tally{display:block}
-  .nav{flex-wrap:wrap}
-  .chapters{order:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .measures{grid-template-columns:minmax(0,1fr)}
-  .transcript ol{grid-template-columns:minmax(0,1fr)}
-  .intel{margin-top:24px}
-}
-@media (max-width:420px){
-  .top .cta{padding:0 14px;font-size:14px}
-  .home svg{display:none}
-  .chap{padding:0 10px;font-size:13.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms !important}
-}
-</style>
+<meta property="og:url" content="https://hirdman.pro/tools/reverse-check-demo.html">
+<meta property="og:title" content="Reverse check demo | Hirdman">
+<meta property="og:description" content="One leaked record, step by step: how a reverse check finds the linked accounts and the hidden route into a company, and what to close first.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hirdman.pro/og/reverse-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Hirdman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hirdman.pro/og/reverse-check.png">
+<link rel="icon" href="https://grimnir.github.io/hirdman-site-assets/v7/images/tild3036-3162-4162-b537-333362616239__android-chrome-192x1.png" type="image/png">
+<link rel="preload" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/css/site.css?v=1">
+<link rel="stylesheet" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/css/pages/rc-demo.css?v=1">
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <a class="home" href="https://hirdman.pro/">
-      <svg viewBox="0 0 942 181" aria-hidden="true"><g fill="currentColor"><path d="M175.949 0C175.949 0 173.222 15.7292 158.195 15.9271H127.757V71.8853L88.2347 85.3914L48.7128 71.8853V15.9271H18.2748C3.24728 15.7292 0.520576 0 0.520576 0C0.520576 0 -1.9304 14.7395 3.81407 28.1999C8.57814 39.3611 14.1081 43.5789 16.8349 45.3299V168.666L48.6975 181V82.7115L53.9671 104.273L88.2194 117.565L122.456 104.288L127.741 82.7115V102.247V180.086L159.604 167.905V45.3452C162.331 43.6093 167.861 39.3763 172.64 28.2151C178.384 14.7547 175.933 0.0152267 175.933 0.0152267L175.949 0Z"/><path d="M442.722 102.156C450.581 96.172 455.682 87.5536 455.682 77.9913C455.682 59.8106 437.621 44.9645 415.486 44.9645H369.469V134.711H398.16V110.896H415.93L432.826 134.711H465.884L442.722 102.156ZM415.915 90.5381H398.145V67.5153L392.339 64.8049H415.915C424.646 64.8049 431.647 70.5454 431.647 77.7324C431.647 84.9194 424.662 90.5381 415.915 90.5381Z"/><path d="M519.805 44.9493H479.318V134.696H519.805C549.952 134.696 574.416 114.596 574.416 89.8224C574.416 65.0485 549.952 44.9493 519.805 44.9493ZM519.959 111.49H507.872V71.7026L502.097 69.0075H519.959C534.235 69.0075 545.878 78.5851 545.878 90.1879C545.878 101.791 534.22 111.49 519.959 111.49Z"/><path d="M650.703 78.2197L606.141 44.9493H593.166V134.696H622.011V91.4517L616.42 84.5997L622.011 88.7413V88.7565L623.619 89.9442L650.703 110.043L677.694 89.792L679.011 88.8022L679.088 88.7413L679.241 88.6347L684.664 84.5997L679.241 91.2537V134.696H708.086V44.9493H695.126L650.703 78.2197Z"/><path d="M346.568 44.9493H317.876V134.696H346.568V44.9493Z"/><path d="M266.023 76.8949L248.238 81.9807L231.357 76.8949V44.9493H202.665V134.696H231.357V100.481L248.238 105.552L266.023 100.481V134.696H294.714V44.9493H266.023V76.8949Z"/><path d="M772.393 44.9493L721.413 134.696H750.105L756.661 122.971H801.376L808.07 134.696H836.762L785.353 44.9493H772.393ZM765.776 106.8L767.89 103.07L779.087 83.3511L790.163 103.1H770.616L765.791 106.8H765.776Z"/><path d="M913.309 44.9493V84.5997L917.261 90.5533L913.309 87.2948V87.31L861.609 44.9493H849.951V134.696H878.643V92.213L930.205 134.696H942V44.9493H913.309Z"/></g></svg><span>Back to Hirdman</span>
-    </a>
-    <a class="cta" href="https://hirdman.pro/contact">Request a free check</a>
-  </header>
+<body class="rd">
+<header class="top rd-top">
+  <div class="wrap">
+    <a class="rd-home" href="https://hirdman.pro/"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo-light.svg" alt="" width="130" height="24"><span>Back to Hirdman</span></a>
+    <div class="top-cta">
+      <a class="btn btn-sec btn-sm" href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a>
+      <a class="btn btn-pri btn-sm" href="https://hirdman.pro/contact">Talk to an analyst</a>
+    </div>
+  </div>
+</header>
 
-  <section class="intro">
-    <h1>The compromised password was changed. Is the risk closed?</h1>
+<main id="main" tabindex="-1">
+<section class="cover rd-intro">
+  <div class="wrap">
+    <h1>The compromised password was changed. <span class="hl">Is the risk closed?</span></h1>
     <p class="lead">A reverse check is a search for all accounts linked to one breach, by address, login, nickname or password. Step through one record and watch what it opens.</p>
-  </section>
+  </div>
+</section>
+<div class="wrap rd-body">
 
-  <div class="layout">
-  <div class="main">
-    <div class="stage" id="stage">
+  <div class="rd-layout">
+  <div class="rd-main">
+    <div class="plate rd-plate">
+    <div class="card-w stage" id="stage">
       <svg class="g-wide" id="gw" viewBox="0 0 1000 520" role="img" aria-label="Graph of the accounts linked to one leaked record"></svg>
       <svg class="g-narrow" id="gn" viewBox="0 0 360 556" role="img" aria-label="Graph of the accounts linked to one leaked record"></svg>
 
@@ -229,7 +54,7 @@ h1{margin:0 0 10px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-w
           <div class="row"><span>Login</span><code>john.d@aceme.example</code></div>
           <div class="row"><span>Password</span><code id="pwd">••••••••••••</code></div>
           <div class="row"><span>Source</span><code>third-party storage</code></div>
-          <button class="btn" id="btn" type="button" tabindex="-1" aria-hidden="true">Change password</button>
+          <button class="rd-btn" id="btn" type="button" tabindex="-1" aria-hidden="true">Change password</button>
           <div class="badge" id="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Risk closed</div>
         </div>
         <div class="compare" id="compare">
@@ -245,26 +70,30 @@ h1{margin:0 0 10px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-w
       </div>
 
       <svg class="cursor" id="cursor" viewBox="0 0 24 28" aria-hidden="true">
-        <path d="M2 2 L2 21 L7 16.4 L10.4 24.6 L13.6 23.2 L10.2 15.2 L17.6 15.2 Z" fill="#ffffff" stroke="#030807" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M2 2 L2 21 L7 16.4 L10.4 24.6 L13.6 23.2 L10.2 15.2 L17.6 15.2 Z" stroke-width="1.5" stroke-linejoin="round"/>
       </svg>
+    </div>
     </div>
 
     <p class="tally" id="tally"><b id="tAcc">0</b> accounts found, <b id="tSum">0</b> data points collected</p>
 
     <section class="panel" aria-label="Demo steps">
-      <div aria-live="polite">
-        <p class="meta"><b id="coC"></b> · <span id="coN"></span></p>
-        <p class="step-t" id="coT"></p>
-        <p class="step-x" id="coX"></p>
+      <div class="panel-h">
+        <div aria-live="polite">
+          <p class="meta"><b id="coC"></b> · <span id="coN"></span></p>
+          <p class="step-t" id="coT"></p>
+          <p class="step-x" id="coX"></p>
+        </div>
       </div>
-      <div class="nav">
+      <div class="rd-nav">
         <button class="back" id="prev" type="button">Back</button>
         <div class="chapters" id="chapters"></div>
         <button class="next" id="next" type="button">Next</button>
       </div>
     </section>
 
-    <ol class="measures" aria-label="What to close first">
+    <h2 class="sr-only" id="rd-measures">What to close first</h2>
+    <ol class="measures" aria-labelledby="rd-measures">
       <li data-at="40.2"><div class="num">1</div><h3>Stop password reuse</h3><p>Changing it is not enough: use a unique password for every service. A variant of the old pattern will end up in a dictionary again.</p></li>
       <li data-at="41.5"><div class="num">2</div><h3>Second factor and passkeys</h3><p>Passkeys and a second factor on the portal and admin logins. A matching password will not open the login, and session theft is limited by short session lifetimes and device binding.</p></li>
       <li data-at="43"><div class="num">3</div><h3>Close the account</h3><p>The admin and test accounts, and accounts from the previous job: disable them or bring them under control before the next round.</p></li>
@@ -297,7 +126,7 @@ h1{margin:0 0 10px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-w
         <p>An employee moved on from a previous job and signed up at an online shop with their work email and the same password. The shop was breached, and the password worked on the corporate portal. A standard breach check will not show this route. The same happens with vendors: an account on a service created for a company task, for example to buy cloud hosting, is linked to the company even without the company's email in the registration. The compromise happens at the vendor, not on the main domain.</p>
       </li>
       <li>
-        <h3>04. Defence</h3>
+        <h3>04. Protection</h3>
         <p>The passwords were changed and the incident was closed. But breached databases end up on forums, and new attackers run the reverse check again and come back into the company. A company usually closes what it knows about: corporate email and known access. Personal notes that mention the company stay open, and an attacker returns through them.</p>
         <p>A one-time code does not help if the attacker is already working with an issued session. Phishing-resistant sign-in methods (passkeys), short session lifetimes and device binding protect against this.</p>
         <p>What to do: a unique password for every service; passkeys and a second factor on the portal and admin logins; disable or bring under control the forgotten admin and test accounts and accounts from the previous job.</p>
@@ -307,361 +136,8 @@ h1{margin:0 0 10px;font-weight:800;letter-spacing:-.03em;line-height:1.08;text-w
 
   <p class="note">Illustration. Domains, logins and passwords are fictional (aceme example). "300 to 500 new data points from one account" is a practical benchmark from investigations, not a measurement of a specific service.</p>
 </div>
+</main>
 
-<script>
-(() => {
-  const NS = 'http://www.w3.org/2000/svg';
-  const $ = s => document.querySelector(s);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const clamp01 = x => Math.min(1, Math.max(0, x));
-  const prog = (t, a, d) => clamp01((t - a) / d);
-  const ss = x => x * x * (3 - 2 * x);
-  const lerp = (a, b, k) => a + (b - a) * k;
-  const fade = (t, a, b, fi, fo) => clamp01((t - a) / fi) * clamp01((b - t) / fo);
-  const easeOut = x => 1 - Math.pow(1 - x, 3);
-  const setText = (node, s) => { if (node.textContent !== s) node.textContent = s; };
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-
-  // The story: the hub is the shared identifier; every other node is an account the reverse check found.
-  // t is when the node lights; fixAt is when the defence closes it. An edge's tone is its colour, and
-  // 'path' marks the hidden route.
-  const NODES = [
-    { id: 'corp',   kind: 'corp',   t: 10.9, label: 'john.d@aceme.example', sub: 'record from a breach' },
-    { id: 'shop',   kind: 'risk',   t: 12.5, label: 'pc-shop.example', sub: 'sign-up with work email', fixAt: 40.2, fixSub: 'password changed, link removed' },
-    { id: 'mail',   kind: 'risk',   t: 13.0, label: 'john.d@mail.example', sub: 'personal email' },
-    { id: 'old',    kind: 'risk',   t: 13.5, label: 'john.d@old-aceme.example', sub: 'previous job' },
-    { id: 'admin',  kind: 'priv',   t: 16.0, label: 'admin.aceme.example', sub: 'admin login, no email', fixAt: 43.0, fixSub: 'account closed' },
-    { id: 'forum',  kind: 'risk',   t: 16.6, label: 'forum-games.example', sub: 'same password, other email', fixAt: 40.2, fixSub: 'password changed, link removed' },
-    { id: 'nick',   kind: 'risk',   t: 22.5, label: 'john_d87', sub: 'forum nickname, same pattern', fixAt: 40.2, fixSub: 'new nickname, new password' },
-    { id: 'portal', kind: 'danger', t: 29.5, label: 'portal.aceme.example', sub: 'corporate resource', fixAt: 41.5, fixSub: 'second factor required', chip: true },
-  ];
-  const EDGES = [
-    { to: 'corp',   label: '', tone: 'base' },
-    { to: 'shop',   label: 'same email', tone: 'warn', cut: 40.2 },
-    { to: 'mail',   label: 'part before @ matches', tone: 'warn' },
-    { to: 'old',    label: 'part before @ matches', tone: 'warn' },
-    { to: 'admin',  label: 'login without email', tone: 'warn', cut: 43 },
-    { to: 'forum',  label: 'same password', tone: 'warn', cut: 40.2 },
-    { to: 'nick',   label: 'nickname mutated', tone: 'warn' },
-    { from: 'shop', to: 'portal', label: 'password worked', tone: 'path', cut: 41.5 },
-  ];
-  const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
-  EDGES.forEach(e => { e.from = e.from || 'hub'; e.t = byId[e.to].t; });
-  const ROUTE = EDGES.find(e => e.tone === 'path');
-
-  // Two drawings of the same graph. Wide: a map around the identifier, edge labels on the lines.
-  // Narrow (under 900 px): a tree read top to bottom, the link reason inside each box, text at 1:1.
-  const WIDE = {
-    svg: $('#gw'), w: 250, h: 58, hub: { x: 500, y: 250, r: 28 },
-    pos: { corp: [250, 240], shop: [760, 100], mail: [740, 340], old: [210, 90], admin: [500, 70], forum: [250, 410], nick: [520, 430], portal: [800, 440] },
-    edge(a, b, e) {
-      if (e === ROUTE) return { d: `M${a.x} ${a.y} Q1000 260 ${b.x} ${b.y}`, mid: [890, 256] };
-      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy);
-      const c = [(a.x + b.x) / 2 - dy / L * 26, (a.y + b.y) / 2 + dx / L * 26];
-      const u = e.to === 'nick' ? 0.74 : 0.5; // nick: clear of the hub caption
-      const q = k => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * c[k === 'x' ? 0 : 1] + u * u * b[k];
-      return { d: `M${a.x} ${a.y} Q${c[0]} ${c[1]} ${b.x} ${b.y}`, mid: [q('x'), q('y') - 9] };
-    },
-    cycle: { d: 'M800 469 C800 505 760 508 700 508 H150 Q78 508 78 440 V270 Q78 240 125 240', label: [420, 498] },
-    narrow: false,
-  };
-  // Rows follow the story order; the return loop runs from under the last row back up to the first.
-  const rowY = i => 92 + i * 60;
-  const firstY = rowY(0), lastY = rowY(NODES.length - 1);
-  const NARROW = {
-    svg: $('#gn'), w: 266, h: 52, hub: { x: 40, y: 30, r: 16 },
-    pos: Object.fromEntries(NODES.map((n, i) => [n.id, [203, rowY(i)]])),
-    edge(a, b, e) {
-      if (e === ROUTE) return { d: `M336 ${a.y} C356 ${a.y} 356 ${b.y} 336 ${b.y}`, mid: [351, (a.y + b.y) / 2] };
-      return { d: `M40 46 V${b.y - 12} Q40 ${b.y} 52 ${b.y} H70`, mid: [56, b.y] };
-    },
-    cycle: { d: `M70 ${lastY + 14} H26 Q14 ${lastY + 14} 14 ${lastY + 2} V${firstY + 16} Q14 ${firstY + 4} 26 ${firstY + 4} H70`, label: null },
-    narrow: true,
-  };
-
-  function build(L) {
-    const { svg, narrow, w, h } = L;
-    // Filter ids are per drawing: one of the two SVGs is always display:none, and a filter that lives
-    // in a hidden SVG does not render for the other one.
-    const sfx = narrow ? 'n' : 'w', HALO = `url(#halo-${sfx})`, GLOW = `url(#glow-${sfx})`;
-    el('defs', {}, svg).innerHTML = `<filter id="halo-${sfx}" x="-10%" y="-50%" width="120%" height="200%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#071212"/><feComposite in2="d" operator="in" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
-      + `<filter id="glow-${sfx}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-    const root = el('g', { opacity: 0 }, svg);
-    const pt = id => id === 'hub' ? L.hub : { x: L.pos[id][0], y: L.pos[id][1] };
-    const eG = el('g', {}, root), fxG = el('g', {}, root), nG = el('g', {}, root);
-    const cycle = el('path', { class: 'cycle', d: L.cycle.d, opacity: 0 }, eG);
-    let cycleLbl = null;
-    if (L.cycle.label) {
-      cycleLbl = el('text', { class: 'cycle-lbl', filter: HALO, x: L.cycle.label[0], y: L.cycle.label[1], 'text-anchor': 'middle', opacity: 0 }, eG);
-      cycleLbl.textContent = 'return to the company: new round';
-    }
-
-    const edges = EDGES.map(e => {
-      const g = L.edge(pt(e.from), pt(e.to), e);
-      el('path', { class: 'e-dim', d: g.d }, eG);
-      const lit = el('path', { class: 'e-lit ' + e.tone, d: g.d }, eG);
-      if (e === ROUTE) lit.setAttribute('filter', GLOW);
-      const len = lit.getTotalLength();
-      lit.style.strokeDasharray = len;
-      lit.style.strokeDashoffset = len;
-      let label = null, cutG = null;
-      if (!narrow && e.label) {
-        label = el('text', { class: 'elabel', filter: HALO, x: g.mid[0], y: g.mid[1], 'text-anchor': 'middle', opacity: 0 }, eG);
-        label.textContent = e.label;
-      }
-      if (e.cut) {
-        const at = narrow ? g.mid : [g.mid[0], g.mid[1] + 9];
-        cutG = el('g', { class: 'cutx', opacity: 0, transform: `translate(${at[0]} ${at[1]})` }, fxG);
-        el('line', { x1: -6, y1: -6, x2: 6, y2: 6 }, cutG);
-        el('line', { x1: 6, y1: -6, x2: -6, y2: 6 }, cutG);
-      }
-      const comet = el('circle', { class: 'comet', r: 3, opacity: 0 }, fxG);
-      return { e, lit, len, label, cutG, comet };
-    });
-    const route = edges.find(x => x.e === ROUTE);
-    const pulse = el('circle', { class: 'pulse', r: 4, opacity: 0, filter: GLOW }, fxG);
-
-    // The hub: the identifier everything is found from.
-    const H = L.hub;
-    const ring = el('circle', { class: 'ring', cx: H.x, cy: H.y, r: H.r, opacity: 0 }, nG);
-    el('circle', { class: 'hub-c', cx: H.x, cy: H.y, r: H.r }, nG);
-    el('circle', { class: 'hub-d', cx: H.x, cy: H.y, r: H.r * 0.32 }, nG);
-    // The caption sits to the right of the hub: in the wide map that is the one gap between edges.
-    const hx = H.x + H.r + 10, hy = H.y - 2;
-    el('text', { class: 'hublabel', filter: HALO, x: hx, y: hy, 'text-anchor': 'start' }, nG).textContent = 'john.d';
-    el('text', { class: 'hubsub', filter: HALO, x: hx, y: hy + (narrow ? 16 : 17), 'text-anchor': 'start' }, nG).textContent = 'shared identifier';
-
-    const nodes = NODES.map(n => {
-      const [x, y] = L.pos[n.id];
-      const g = el('g', { class: 'node n-off', transform: `translate(${x} ${y})`, opacity: 0.5 }, nG);
-      el('rect', { class: 'nbox', x: -w / 2, y: -h / 2, width: w, height: h, rx: 12 }, g);
-      el('circle', { class: 'ndot', cx: -w / 2 + 14, cy: narrow ? -12 : -9, r: 4 }, g);
-      const tx = -w / 2 + (narrow ? 26 : 30);
-      el('text', { class: 'nlabel', x: tx, y: narrow ? -8 : -4 }, g).textContent = n.label;
-      const sub = el('text', { class: 'nsub', x: tx, y: narrow ? 8 : 15 }, g);
-      sub.textContent = n.sub;
-      // Narrow boxes carry the link reason that the wide map writes on the edge.
-      const via = EDGES.find(e => e.to === n.id).label;
-      if (narrow && via) el('text', { class: 'nvia', x: tx, y: 22 }, g).textContent = 'via ' + via;
-      let chip = null, check = null;
-      if (n.chip) {
-        chip = el('g', { class: 'chip', transform: `translate(${w / 2 - 40} ${-h / 2})`, opacity: 0 }, g);
-        el('rect', { x: -33, y: -10, width: 70, height: 20, rx: 10 }, chip);
-        el('text', { x: 2, y: 4, 'text-anchor': 'middle' }, chip).textContent = 'protected';
-      } else if (n.fixAt !== undefined) {
-        const ck = el('g', { class: 'fixck', transform: `translate(${w / 2 - 14} ${-h / 2})` }, g);
-        check = el('g', { transform: 'scale(0)' }, ck);
-        el('circle', { r: 11 }, check);
-        el('path', { d: 'M20 6 9 17l-5-5', transform: 'translate(-12 -12)' }, check);
-      }
-      return { n, g, sub, chip, check, state: 'off', subText: n.sub };
-    });
-    return { L, root, edges, route, pulse, ring, cycle, cycleLbl, nodes };
-  }
-  const graphs = [build(WIDE), build(NARROW)];
-
-  // Scene 1: the company changes the password, and the risk looks closed.
-  const stage = $('#stage'), s1 = $('#s1'), cursor = $('#cursor'), btn = $('#btn');
-  const badge = $('#badge'), pwd = $('#pwd'), compare = $('#compare');
-  const measures = [...document.querySelectorAll('.measures li')];
-  let target = { x: 0, y: 0 }, start = { x: 0, y: 0 };
-  function measure() {
-    const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    target = { x: br.left - sr.left + br.width * 0.55, y: br.top - sr.top + br.height * 0.5 };
-    start = { x: sr.width * 0.86, y: sr.height * 0.92 };
-  }
-
-  // t is story time in seconds; idle is wall-clock time, used only for the small loops that keep a
-  // finished step alive (the search ring, the pulse on the hidden route, the return loop).
-  function render(t, idle) {
-    s1.style.opacity = fade(t, 0, 9.4, 0.4, 0.6);
-    s1.style.visibility = t < 9.4 ? 'visible' : 'hidden';
-    const mk = easeOut(prog(t, 2.0, 1.4));
-    const pressed = t >= 3.3 && t < 3.5, changed = t >= 3.5;
-    cursor.style.opacity = fade(t, 1.6, 5.0, 0.4, 0.5);
-    cursor.style.transform = `translate(${lerp(start.x, target.x, mk)}px,${lerp(start.y, target.y, mk)}px) scale(${pressed ? 0.82 : 1})`;
-    btn.classList.toggle('pressed', pressed);
-    btn.classList.toggle('done', changed);
-    setText(btn, changed ? 'Password changed' : 'Change password');
-    setText(pwd, changed ? 'changed' : '••••••••••••');
-    badge.style.opacity = prog(t, 3.9, 0.6);
-    compare.style.opacity = prog(t, 4.4, 0.6);
-
-    const loop = reduced ? 0 : idle;
-    // The search ring breathes while the check is still finding accounts.
-    const searching = t >= 10.6 && t < 29.5;
-    const rk = (loop % 2.4) / 2.4;
-    // The hidden route pulses from the shop to the portal until the portal is protected.
-    const routeOn = t >= ROUTE.t + 0.75 && t < 41.5;
-    const routeK = reduced ? 0.5 : (loop % 1.6) / 1.6;
-    graphs.forEach(G => {
-      G.root.setAttribute('opacity', prog(t, 9.2, 0.8));
-      G.ring.setAttribute('r', G.L.hub.r + 6 + rk * G.L.hub.r * 1.4);
-      G.ring.setAttribute('opacity', searching && !reduced ? (1 - rk) * 0.6 : 0);
-
-      G.edges.forEach(x => {
-        const p = prog(t, x.e.t, 0.75), drawn = easeOut(p);
-        x.lit.style.strokeDashoffset = x.len * (1 - drawn);
-        const drawing = p > 0 && p < 1;
-        if (drawing) {
-          const cp = x.lit.getPointAtLength(x.len * drawn);
-          x.comet.setAttribute('cx', cp.x); x.comet.setAttribute('cy', cp.y);
-        }
-        x.comet.setAttribute('opacity', drawing ? 1 : 0);
-        const cutP = x.e.cut ? prog(t, x.e.cut, 0.45) : 0;
-        x.lit.classList.toggle('cut', cutP > 0);
-        if (x.cutG) x.cutG.setAttribute('opacity', cutP);
-        if (x.label) x.label.setAttribute('opacity', prog(t, x.e.t + 0.5, 0.4) * (1 - 0.6 * cutP));
-      });
-
-      if (routeOn) {
-        const p = G.route.lit.getPointAtLength(routeK * G.route.len);
-        G.pulse.setAttribute('cx', p.x); G.pulse.setAttribute('cy', p.y);
-      }
-      G.pulse.setAttribute('opacity', routeOn ? 1 : 0);
-
-      G.nodes.forEach(v => {
-        const n = v.n;
-        const k = prog(t, n.t, 0.5);
-        v.g.setAttribute('opacity', 0.5 + 0.5 * k); // 0.5 keeps a not-yet-found node readable (label 4.9:1)
-        const fixed = n.fixAt !== undefined && t >= n.fixAt;
-        let state = n.kind;
-        if (k < 0.5) state = 'off';
-        else if (fixed) state = 'safe';
-        if (v.state !== state) { v.state = state; v.g.setAttribute('class', 'node n-' + state); }
-        const fixK = fixed ? prog(t, n.fixAt, 0.4) : 0;
-        if (v.chip) v.chip.setAttribute('opacity', fixK);
-        if (v.check) v.check.setAttribute('transform', `scale(${easeOut(fixK)})`);
-        const subText = fixed ? n.fixSub : n.sub;
-        if (v.subText !== subText) { v.subText = subText; v.sub.textContent = subText; }
-      });
-
-      // The return loop: the breached data goes back to the forums and a new round starts.
-      G.cycle.setAttribute('opacity', prog(t, 44, 0.8));
-      G.cycle.style.strokeDashoffset = -loop * 18;
-      if (G.cycleLbl) G.cycleLbl.setAttribute('opacity', prog(t, 44.5, 0.8));
-    });
-
-    measures.forEach(m => m.classList.toggle('on', t >= +m.dataset.at));
-  }
-
-  // The viewer advances step by step. Each step eases t to a finished state, so every reveal is
-  // reached by the same render(t), forwards and backwards.
-  const CHAPTERS = [
-    { name: '01 Leak', from: 0, to: 0 },
-    { name: '02 Links', from: 1, to: 3 },
-    { name: '03 Hidden route', from: 4, to: 4 },
-    { name: '04 Defence', from: 5, to: 7 },
-  ];
-  const STEPS = [
-    { t: 5.2, title: 'What the company sees', text: 'The compromised password was replaced, and the incident is marked closed. But only one address was checked, and the attacker already knows the password and is searching with it for everything linked to this person.' },
-    { t: 12.4, title: 'Starting point', text: 'We take a shared identifier: an address, the part before the @, a login or a nickname. Every check starts from it.' },
-    { t: 18.5, title: 'New accounts', text: 'Previous job, personal email, forums. Each finding gives new data and new identifiers for the next step.' },
-    { t: 25.5, title: 'Nickname mutation', text: 'john_d → john_d87 → johndoe_2025. The pattern is the same, so the link is visible even without a matching address.' },
-    { t: 31.5, title: 'Hidden route', text: 'The password from the shop sign-up worked on the company portal. A standard breach check will not show this route.' },
-    { t: 41.2, title: 'What to close first', text: 'Not the list of breaches, but the links. Changing a password to an old pattern only moves the risk to the next site.' },
-    { t: 46.5, title: 'Return to the company', text: 'Breached databases end up on forums, and new attackers run the check again. The incident is closed on paper, but the links are still open. Attackers come back the same way.' },
-    { t: 49.5, title: 'Protective measures', text: 'Unique passwords for every service, passkeys and a second factor, short sessions, an inventory of forgotten accounts.' },
-  ];
-  const chapterOf = i => CHAPTERS.find(c => i >= c.from && i <= c.to);
-  const coC = $('#coC'), coN = $('#coN'), coT = $('#coT'), coX = $('#coX');
-  const prevBtn = $('#prev'), nextBtn = $('#next'), chapters = $('#chapters');
-  CHAPTERS.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'chap'; b.type = 'button'; b.textContent = c.name;
-    b.addEventListener('click', () => go(c.from));
-    chapters.append(b);
-  });
-
-  let idx = 0, t = 0, tFrom = 0, tTo = 0, tStart = 0, tDur = 0, linear = false;
-  function go(i) {
-    idx = Math.max(0, Math.min(STEPS.length - 1, i));
-    tFrom = t; tTo = STEPS[idx].t; tStart = performance.now(); tDur = reduced ? 0 : 1400; linear = false;
-    updateNav();
-  }
-  const isLast = () => idx === STEPS.length - 1;
-  const goNext = () => go(isLast() ? 0 : idx + 1);
-  const goBack = () => go(idx - 1);
-  function updateNav() {
-    const s = STEPS[idx], chapter = chapterOf(idx);
-    setText(coC, chapter.name);
-    setText(coN, `step ${idx + 1} of ${STEPS.length}`);
-    setText(coT, s.title);
-    setText(coX, s.text);
-    prevBtn.disabled = idx === 0;
-    setText(nextBtn, isLast() ? 'Start over' : 'Next');
-    [...chapters.children].forEach((b, i) => b.setAttribute('aria-pressed', String(CHAPTERS[i] === chapter)));
-  }
-  nextBtn.addEventListener('click', goNext);
-  prevBtn.addEventListener('click', goBack);
-  document.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') goNext();
-    if (e.key === 'ArrowLeft') goBack();
-  });
-
-  // Side panel: what each finding adds. Weights are illustrative units that sum into the 300 to 500
-  // range from practice.
-  const FEED = [
-    { at: 10.9, kind: 'acc', title: 'Record from a breach', src: 'john.d@aceme.example', w: 40 },
-    { at: 12.5, kind: 'acc', title: 'Online shop', src: 'work email and the same password', w: 55 },
-    { at: 13.0, kind: 'acc', title: 'Personal email', src: 'john.d@mail.example', w: 45 },
-    { at: 13.5, kind: 'acc', title: 'Previous job', src: 'john.d@old-aceme.example', w: 50 },
-    { at: 16.0, kind: 'acc', title: 'Service login', src: 'admin, no email', w: 35 },
-    { at: 16.6, kind: 'pat', title: 'Password habit', src: 'word + year + "!", repeated across services', w: 60 },
-    { at: 22.5, kind: 'acc', title: 'Forum nickname', src: 'john_d87, same pattern', w: 50 },
-    { at: 29.5, kind: 'acc', title: 'Portal sign-in', src: 'password accepted by the corporate portal', w: 65 },
-  ];
-  const feedBox = $('#feed'), sumEls = [$('#dataSum'), $('#tSum')], accEls = [$('#dataAcc'), $('#tAcc')];
-  function renderFeed(tNow) {
-    let sum = 0, acc = 0;
-    FEED.forEach(f => {
-      const on = tNow >= f.at;
-      if (on) { sum += f.w; if (f.kind === 'acc') acc++; }
-      if (on && !f.el) {
-        const li = document.createElement('li');
-        li.className = f.kind;
-        for (const [cls, txt] of [['t', f.title], ['w', '+' + f.w], ['s', f.src]]) {
-          const d = document.createElement('div'); d.className = cls; d.textContent = txt; li.append(d);
-        }
-        feedBox.append(li);
-        if (!reduced) li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-        f.el = li;
-      } else if (!on && f.el) {
-        f.el.remove(); f.el = null;
-      }
-    });
-    sumEls.forEach(e => setText(e, String(sum)));
-    accEls.forEach(e => setText(e, String(acc)));
-  }
-
-  function frame(now) {
-    if (tDur > 0) {
-      const k = clamp01((now - tStart) / tDur);
-      t = lerp(tFrom, tTo, linear ? k : ss(k));
-      if (k >= 1) tDur = 0;
-    } else t = tTo;
-    render(t, now / 1000);
-    renderFeed(t);
-    requestAnimationFrame(frame);
-  }
-
-  window.addEventListener('resize', measure);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  measure();
-  updateNav();
-  // On arrival the first step plays in real time: the cursor changes the password, the risk "closes".
-  tTo = STEPS[0].t;
-  if (!reduced) { tFrom = 0; tStart = performance.now() + 400; tDur = tTo * 1000; linear = true; }
-  requestAnimationFrame(frame);
-  window.__demo = { go, get t() { return t; }, get idx() { return idx; } };
-})();
-</script>
+<script src="https://grimnir.github.io/hirdman-site-assets/v7/assets/js/pages/rc-demo.js?v=1"></script>
 </body>
 </html>
