@@ -1,0 +1,63 @@
+/* Plans (plans/index.html), v7 (mockup 14a). Page layout on top of site.css: the three levels (.plans, Enterprise as
+   .plan.dark on graphite; Brand Protection is its add-on only), the feature table (each row becomes a card with its
+   column names on phones), what stays the same as one white card of ticked lines, the four Brand Protection steps as
+   step cards (the back cover's action column, .back-act, is in site.css). Every colour is a site.css token. */
+/* ds-allow-hardcode:start (page geometry) */
+
+/* ---------- 01: the levels ---------- */
+.pl-levels{margin-top:44px}
+.pl-levels h3 span{display:block;margin-top:8px;font-size:16.5px;font-weight:500;letter-spacing:0;line-height:1.35;color:var(--ink-2)}
+.pl-levels .plan .ref{margin-top:14px}
+.pl-extra li{display:grid;gap:2px}
+.pl-extra b{color:var(--ink)}
+.pl-extra span{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.pl-foot{margin-top:40px}
+.pl-more{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;padding-block:0}
+
+/* ---------- 02: the feature table ---------- */
+.pl-tscroll{margin-top:40px}
+.pl-table{min-width:640px}
+.pl-table thead th:not(:first-child){width:22%}
+.pl-table tbody th{font-weight:600;color:var(--ink)}
+.pl-table .fr{font-family:var(--sans);font-size:inherit;font-weight:600;color:var(--ink)}
+
+/* ---------- 03: what stays the same: one white card, two columns of ticked lines ---------- */
+.pl-same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-top:40px;padding:4px 28px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.pl-same li{position:relative;padding:18px 0 19px 26px;border-top:1px solid var(--hair);color:var(--ink-2);font-size:17px;line-height:1.55}
+.pl-same li:nth-child(-n+2){border-top:0}
+.pl-same li::before{content:"";position:absolute;left:2px;top:calc(18px + .62em);width:8px;height:8px;border-radius:4px;background:var(--teal)}
+
+/* ---------- 04: Brand Protection, four step cards two by two ---------- */
+.flow.pl-flow{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px}
+/* these steps hold a number, a title and a text only: their own rows, not the four shared ones of How to start */
+.flow.pl-flow > .step{grid-row:auto;grid-template-rows:none}
+.pl-flow .d{margin-bottom:0}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .pl-same{grid-template-columns:minmax(0,1fr)}
+  .pl-same li:nth-child(2){border-top:1px solid var(--hair)}
+}
+@media (max-width:640px){
+  .pl-more{margin-left:0}
+  .flow.pl-flow{grid-template-columns:minmax(0,1fr)}
+  .pl-same{padding:2px 20px}
+  .pl-same li{font-size:16.5px;padding:16px 0 17px 24px}
+  .pl-same li::before{top:calc(16px + .62em)}
+  /* the table: every row becomes a card; the cells carry their column names */
+  .pl-tscroll{overflow-x:visible;margin-top:32px}
+  .pl-table{min-width:0}
+  .pl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pl-table,.pl-table tbody,.pl-table tr,.pl-table th,.pl-table td{display:block;width:auto}
+  .pl-table tr{padding:14px 16px 12px;border-bottom:1px solid var(--hair)}
+  .pl-table tr:last-child{border-bottom:0}
+  .pl-table tbody th{padding:0 0 8px;border:0;font-size:17px;font-weight:700}
+  /* Block, not grid: a cell that mixes text and a link (Shadow IT, Enterprise) must stay one run of text. */
+  .pl-table td{display:block;position:relative;padding:5px 0 5px 100px;border:0}
+  .pl-table td::before{content:attr(data-label);position:absolute;left:0;top:5px;width:88px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+}
+@media (pointer:coarse){
+  /* a link standing alone gets a 44px target: padding grows the hit area, the same negative margin keeps the layout */
+  .pl-table th > a{padding-block:11px;margin-block:-11px}
+}
+/* ds-allow-hardcode:end */

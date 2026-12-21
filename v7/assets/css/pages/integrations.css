@@ -1,0 +1,67 @@
+/* Integrations and partners (integrations/index.html), v7 (mockup 14a). Page layout on top of site.css: the API list
+   beside one finding as a record (a white card of key and value rows), the three channels as cards, the integrations
+   on graphite, the partner offers and notes (the back cover's action column, .back-act, is in site.css). Every colour
+   is a site.css token. */
+/* ds-allow-hardcode:start (page geometry) */
+
+/* ---------- 01: the API and one finding as a record ---------- */
+.int-api{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut) 48px;align-items:start}
+.int-list{margin-top:24px}
+.plate.int-rec-p{margin-top:6px}
+.int-rec{padding:20px 22px 10px}
+.int-rec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding-bottom:12px;border-bottom:1px solid var(--hair);font-size:15.5px;font-weight:700}
+/* the rows sit straight on the white card: no second box inside it */
+.int-rows{border:0;border-radius:0;background:none;padding:0}
+.int-rows > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;justify-content:start;min-height:40px;padding:9px 0}
+.int-rows dt{color:var(--ink-2);font-size:14.5px}
+.int-rows dd{color:var(--ink);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.int-rows dd.mono{font-size:14.5px;font-weight:500}
+.int-rows dd.fx{color:var(--teal);font-weight:600}
+
+/* ---------- 02: the channels ---------- */
+.int-chan{margin-top:40px;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- 03: integrations on graphite ---------- */
+.int-row{margin-top:40px}
+.int-k{font:500 14px/1.3 var(--mono);color:var(--teal);letter-spacing:.02em;margin-bottom:10px}
+.int-row .card h3{overflow-wrap:anywhere}
+.int-row .card h3 a{text-decoration-thickness:1px}
+/* the custom integration leads: a full bright-teal edge, never a bar on one side */
+.int-custom{border-color:var(--brand)}
+
+/* ---------- 04: partners ---------- */
+.int-offers{margin-top:40px}
+.int-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px var(--gut);margin-top:44px}
+.int-notes li{border-top:1px solid var(--hair);padding-top:16px}
+.int-notes h3{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+.int-notes p{margin-top:6px;color:var(--ink-2);font-size:16px;line-height:1.5}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .int-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:641px) and (max-width:1100px){
+  /* two cards side by side and the custom integration across the row: no 2 + 1 with an empty cell, and the card
+     headings keep their words together */
+  .int-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .int-row .int-custom{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .int-chan{grid-template-columns:minmax(0,1fr)}
+  .int-api{grid-template-columns:minmax(0,1fr)}
+  .plate.int-rec-p{margin-top:32px}
+}
+@media (max-width:640px){
+  .int-rec{padding:16px 16px 8px}
+  .int-rows > div{grid-template-columns:72px minmax(0,1fr)}
+  .int-notes{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+/* Narrow phones: the field name sits above its value, so host names keep whole words. */
+@media (max-width:400px){
+  .int-rows > div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (pointer:coarse){
+  /* a link standing alone gets a 44px target: padding grows the hit area, the same negative margin keeps the layout */
+  .card h3 a.ext{padding-block:10px;margin-block:-10px}
+}
+/* ds-allow-hardcode:end */

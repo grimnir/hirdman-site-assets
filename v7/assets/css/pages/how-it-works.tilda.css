@@ -1,0 +1,50 @@
+
+
+
+
+.hm7 .plate.hw-belt{margin-top:40px;padding:20px 20px 16px}
+.hm7 .belt-screen{min-width:0}
+.hm7 #hirdman-belt{display:block;min-height:120px}
+.hm7 .hw-belt > figcaption{margin-top:14px}
+
+
+.hm7 .hw-steps{margin-top:40px;gap:0;max-width:880px;border-top:1px solid var(--hair)}
+.hm7 .hw-steps > li{padding:24px 0 26px 60px;min-height:0;border-bottom:1px solid var(--hair)}
+.hm7 .hw-steps > li::before{top:22px}
+.hm7 .hw-steps h3{font-size:22px;letter-spacing:-.015em;line-height:1.3;padding-top:4px}
+.hm7 .hw-steps p{margin-top:8px;color:var(--ink-2);font-size:17px;line-height:1.6;max-width:var(--measure)}
+
+
+.hm7 .ledger{margin-top:40px;padding:0 28px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.hm7 .ledger > li{display:grid;grid-template-columns:56px minmax(0,13em) minmax(0,1fr);column-gap:var(--gut);align-items:baseline;padding:20px 0 21px;border-top:1px solid var(--hair)}
+.hm7 .ledger > li:first-child{border-top:0}
+.hm7 .ledger .k{font:500 15px/1.3 var(--mono);color:var(--teal);letter-spacing:.02em}
+.hm7 .ledger h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.hm7 .ledger p{color:var(--ink-2);font-size:17px;line-height:1.55}
+
+
+.hm7 .hw-tiers{margin-top:44px}
+.hm7 .hw-tiers .tier{margin-bottom:16px}
+.hm7 .hw-int{margin-top:56px;padding-top:28px;border-top:1px solid var(--hair)}
+.hm7 .hw-int p{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:var(--measure)}
+
+
+@media (max-width:860px){
+  .hm7 .ledger > li{grid-template-columns:52px minmax(0,1fr);row-gap:6px}
+  .hm7 .ledger p{grid-column:2}
+}
+@media (max-width:640px){
+  .hm7 .plate.hw-belt{padding:12px 10px 12px;margin-inline:calc(-1 * var(--pad-x) + var(--bleed-inset))}
+  .hm7 .hw-belt > figcaption{padding-inline:4px}
+  .hm7 .hw-steps > li{padding:20px 0 22px 52px}
+  .hm7 .hw-steps > li::before{top:18px}
+  .hm7 .hw-steps h3{font-size:19.5px}
+  .hm7 .hw-steps p{font-size:16.5px}
+  .hm7 .ledger{padding:0 18px}
+  .hm7 .ledger > li{grid-template-columns:44px minmax(0,1fr);column-gap:10px}
+  .hm7 .ledger h3{font-size:18.5px}
+  .hm7 .ledger p{font-size:16.5px}
+  .hm7 .hw-int{margin-top:44px}
+  .hm7 .hw-int p{font-size:17.5px}
+}
+

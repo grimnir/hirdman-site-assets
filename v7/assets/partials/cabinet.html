@@ -1,0 +1,453 @@
+<!-- The animated cabinet of the home, section [01]. assets/js/pages/cabinet.js fetches this file when the section comes
+     near the screen and moves each .cab-ui into its panel frame, and the report pages into the Reports column.
+     Converted once from the user's pick, cabinet mockup 07-assembly (20 Dec 2026). Every name, number and domain is
+     invented demo data on aceme.example. Styles: assets/css/pages/cabinet.css. -->
+<svg class="ck-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ck-mark" viewBox="0 0 176 181"><path d="M175.949 0C175.949 0 173.222 15.7292 158.195 15.9271H127.757V71.8853L88.2347 85.3914L48.7128 71.8853V15.9271H18.2748C3.24728 15.7292 0.520576 0 0.520576 0C0.520576 0 -1.9304 14.7395 3.81407 28.1999C8.57814 39.3611 14.1081 43.5789 16.8349 45.3299V168.666L48.6975 181V82.7115L53.9671 104.273L88.2194 117.565L122.456 104.288L127.741 82.7115V102.247V180.086L159.604 167.905V45.3452C162.331 43.6093 167.861 39.3763 172.64 28.2151C178.384 14.7547 175.934 0.0152267 175.934 0.0152267L175.949 0Z"/></symbol>
+  <symbol id="ck-acme" viewBox="0 0 24 24"><path d="M12 2.5l9 19h-5.2L12 13l-3.8 8.5H3z"/></symbol>
+  <symbol id="ck-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></symbol>
+  <symbol id="ck-badge" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v5M12 16v.5"/></symbol>
+  <symbol id="ck-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol>
+  <symbol id="ck-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="ck-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="ck-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></symbol>
+  <symbol id="ck-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="ck-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+  <symbol id="ck-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ck-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="ck-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ck-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="ck-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="ck-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ck-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="ck-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="ck-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ck-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="ck-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="ck-down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol>
+  <symbol id="ck-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="ck-tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="ck-msg" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></symbol>
+  <symbol id="ck-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="ck-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></symbol>
+  <symbol id="ck-alert" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+  <symbol id="ck-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/></symbol>
+  <symbol id="ck-upload" viewBox="0 0 24 24"><path d="M12 16V4M6 9l6-6 6 6M4 21h16"/></symbol>
+  <symbol id="ck-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 6.3 6.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 13.7 4.7l2.3-2.2M20 20v-4.5h-4.5"/></symbol>
+</svg>
+<div class="cab-ui is-asm" data-scn="leaks">
+<div class="c-nav">
+  <span class="c-logo"><svg><use href="#ck-mark"/></svg><b>HirdmanUI</b></span>
+  <span class="c-navi is-on"><svg class="ci"><use href="#ck-shield"/></svg>Leaks</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-chart"/></svg>Analytics</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-doc"/></svg>Reports</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-key"/></svg>PassGen</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-globe"/></svg>Domains</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-badge"/></svg>Brand</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-gear"/></svg>Admin</span>
+  <span class="c-nav-sec">Leaks</span>
+  <span class="c-nav-r"><svg class="ci n-hide"><use href="#ck-sun"/></svg><span class="c-bell"><svg class="ci"><use href="#ck-bell"/></svg><i>3</i></span><span class="c-av"></span><b class="n-hide">Super</b></span>
+</div>
+<div class="c-view"><div class="c-scroll"><div class="c-page">
+<div class="c-head" data-b="head">
+  <p class="c-h1">Leaks</p>
+  <span class="c-meta"><b>4,812</b> records · <b>1,206</b> people · last import <b>13 Nov 2026</b></span>
+  <span class="c-btns"><span class="c-btn"><svg class="ci"><use href="#ck-user"/></svg>Dossier</span><span class="c-btn"><svg class="ci"><use href="#ck-eye"/></svg>Watchlist</span></span>
+</div>
+<div class="lk-kpis" data-b="kpis">
+  <div class="lk-kpi" data-b="k-total"><span class="kpi-l">Total records</span><span class="kpi-n n-teal" data-el="n-total">0</span><span class="kpi-chips"><span class="k-chip is-teal">1,915 new</span><span class="k-chip is-n">1,140 stealer</span></span><span class="k-chip is-out pop" data-el="up"><svg class="ci"><use href="#ck-up"/></svg>+383 since 13 Nov</span></div>
+  <div class="lk-kpi" data-b="k-high"><span class="kpi-l">High risk</span><span class="kpi-n n-red" data-el="n-high">0</span><span class="kpi-s">of 4,812 records (13%)</span><span class="k-chip is-red pop" data-el="up"><svg class="ci"><use href="#ck-up"/></svg>+129 since 13 Nov</span></div>
+  <div class="lk-kpi" data-b="k-med"><span class="kpi-l">Medium risk</span><span class="kpi-n n-amb" data-el="n-med">0</span><span class="kpi-s">of 4,812 records (49%)</span><span class="k-chip is-amb pop" data-el="up"><svg class="ci"><use href="#ck-up"/></svg>+133 since 13 Nov</span></div>
+  <div class="lk-kpi" data-b="k-low"><span class="kpi-l">Low risk</span><span class="kpi-n n-grn" data-el="n-low">0</span><span class="kpi-s">of 4,812 records (38%)</span><span class="k-chip is-grn pop" data-el="up"><svg class="ci"><use href="#ck-up"/></svg>+121 since 13 Nov</span></div>
+</div>
+<div class="c-card lk-creds" data-b="creds">
+  <div data-b="creds-h">
+    <div class="c-card-h">Credentials<span class="c-btns"><span class="c-btn"><svg class="ci"><use href="#ck-upload"/></svg>Import</span><span class="c-btn"><svg class="ci"><use href="#ck-shield"/></svg>Checks<svg class="ci"><use href="#ck-chev"/></svg></span></span></div>
+    <div class="c-sub">1,206 people · 4,812 records in the register · Data as of 13 Nov 2026, 21:21</div>
+    <div class="lk-filters"><span class="c-input"><svg class="ci"><use href="#ck-search"/></svg>URL, login, site or tag</span><span class="c-sel">All risk<svg class="ci"><use href="#ck-chev"/></svg></span><span class="c-sel">All domains<svg class="ci"><use href="#ck-chev"/></svg></span><span class="c-sel">All tags<svg class="ci"><use href="#ck-chev"/></svg></span><span class="c-sel">All records<svg class="ci"><use href="#ck-chev"/></svg></span></div>
+  </div>
+  <div class="lk-queue" data-b="queue">
+    <span class="q-i is-on" data-el="q-all">All <b>1,206</b> people</span>
+    <span class="q-i" data-el="q-now" data-b="q-now"><i class="q-dot is-red"></i>Do now <b>42</b> people</span><span class="q-arr"><svg class="ci"><use href="#ck-right"/></svg></span>
+    <span class="q-i"><i class="q-dot is-amb"></i>Re-check <b>318</b> people</span><span class="q-arr"><svg class="ci"><use href="#ck-right"/></svg></span>
+    <span class="q-i"><i class="q-dot"></i>Known leaks <b>96</b> people</span><span class="q-arr"><svg class="ci"><use href="#ck-right"/></svg></span>
+    <span class="q-i"><i class="q-dot is-grn"></i>No signal <b>750</b> people</span>
+  </div>
+  <div class="lk-note" data-el="q-note">No filters. Everyone in the register: 1,206 people, 4,812 records.</div>
+</div>
+<div class="c-card lk-rec" data-b="records">
+  <div class="lk-rec-h" data-b="rec-h"><span class="c-seg"><span class="is-on">Records</span><span>Accounts</span><span>Passwords</span><span>Sites</span></span><span class="c-meta" data-el="rec-meta"><b>4,812</b> records · page 1 of 41</span><span class="c-btn"><svg class="ci"><use href="#ck-refresh"/></svg>Refresh</span><span class="c-btn"><svg class="ci"><use href="#ck-down"/></svg>Export all</span></div>
+  <div class="c-tr lk-tr c-th" data-b="th"><span>#</span><span>URL</span><span>Login</span><span>Password</span><span>Risk</span><span>Tags</span><span>Actions</span></div>
+  <div class="lk-rows" data-b="rows">
+    <div class="c-tr lk-tr hl-row" data-el="row" data-now="1" data-b="r-john">
+      <span class="lk-i">1</span><span class="lk-url" data-b="cell"><b>portal.aceme.example</b><small>/login</small></span><span class="lk-login mono" data-b="cell">john.d@aceme.example</span><span class="lk-pw is-hi" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-H" data-b="cell">H</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-new">new</span><span class="tg x t-r">stealer log</span><span class="tg x t-n">corporate</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row" data-now="1">
+      <span class="lk-i">2</span><span class="lk-url" data-b="cell"><b>vpn.aceme.example</b><small>/auth</small></span><span class="lk-login mono" data-b="cell">a.berg@aceme.example</span><span class="lk-pw is-hi" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-H" data-b="cell">H</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-new">new</span><span class="tg x t-r">stealer log</span><span class="tg x t-p">vpn</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row" data-now="1">
+      <span class="lk-i">3</span><span class="lk-url" data-b="cell"><b>mail.aceme.example</b><small>/owa</small></span><span class="lk-login mono" data-b="cell">m.holm@aceme.example</span><span class="lk-pw is-hi" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-H" data-b="cell">H</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-new">new</span><span class="tg x t-n">corporate</span><span class="tg x t-o">weak</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row" data-now="1">
+      <span class="lk-i">4</span><span class="lk-url" data-b="cell"><b>git.aceme.example</b><small>/login</small></span><span class="lk-login mono" data-b="cell">s.falk@aceme.example</span><span class="lk-pw is-hi" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-H" data-b="cell">H</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-new">new</span><span class="tg x t-o">hibp</span><span class="tg x t-n">corporate</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row">
+      <span class="lk-i">5</span><span class="lk-url" data-b="cell"><b>shop-partner.example</b><small>/account</small></span><span class="lk-login mono" data-b="cell">john.d@aceme.example</span><span class="lk-pw" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-M" data-b="cell">M</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-new">new</span><span class="tg x t-n">work</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row">
+      <span class="lk-i">6</span><span class="lk-url" data-b="cell"><b>crm.aceme.example</b><small>/signin</small></span><span class="lk-login mono" data-b="cell">e.nyberg@aceme.example</span><span class="lk-pw" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-M" data-b="cell">M</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-g">2fa</span><span class="tg x t-n">corporate</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row">
+      <span class="lk-i">7</span><span class="lk-url" data-b="cell"><b>jobs.example.net</b><small>/candidate</small></span><span class="lk-login mono" data-b="cell">k.dahl@mail.example</span><span class="lk-pw" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-L" data-b="cell">L</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-b">email</span><span class="tg x t-n">work</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+    <div class="c-tr lk-tr" data-el="row">
+      <span class="lk-i">8</span><span class="lk-url" data-b="cell"><b>forum.example.net</b><small>/login</small></span><span class="lk-login mono" data-b="cell">john_d87</span><span class="lk-pw" data-b="cell"><svg class="ci"><use href="#ck-eye"/></svg>••••••••</span><span class="lk-risk r-L" data-b="cell">L</span>
+      <span class="lk-tags" data-b="tags"><span class="tg x t-o">hibp</span></span>
+      <span class="lk-act" data-b="cell"><svg class="ci"><use href="#ck-edit"/></svg><svg class="ci"><use href="#ck-tag"/></svg><svg class="ci"><use href="#ck-msg"/></svg><svg class="ci"><use href="#ck-trash"/></svg></span>
+    </div>
+  </div>
+</div>
+</div></div>
+<div class="lk-drawer" data-el="drawer" data-b="drawer">
+  <div class="dr-h"><span class="dr-k">Record 1</span><b>portal.aceme.example/login</b><svg class="ci"><use href="#ck-x"/></svg></div>
+  <div class="dr-rows">
+    <div class="dr-row"><span>Login</span><span class="mono">john.d@aceme.example</span></div>
+    <div class="dr-row"><span>Risk</span><span class="k-chip is-red">High</span></div>
+    <div class="dr-row"><span>Tags</span><span class="lk-tags"><span class="tg t-new">new</span><span class="tg t-r">stealer log</span><span class="tg t-n">corporate</span></span></div>
+  </div>
+  <div class="dr-card" data-b="dr-pw"><div class="dr-ct">Password</div><div class="dr-big"><span class="mono">••••••••</span>used on <b>2</b> accounts</div><div class="dr-split"><span class="k-chip is-n">1 corporate</span><span class="k-chip is-n">1 personal</span><span class="k-chip is-red">1 from a stealer log</span></div></div>
+  <div class="dr-card" data-b="dr-src"><div class="dr-ct">What the source said</div><dl class="dr-dl"><dt>Found by</dt><dd>Feed 12</dd><dt>Breach</dt><dd>Stealer log, 9 Nov 2026</dd><dt>Stealer</dt><dd>Yes</dd><dt>Corporate</dt><dd>Yes</dd></dl></div>
+  <div class="dr-menu"><span class="c-btn"><svg class="ci"><use href="#ck-eye"/></svg>Watch this person</span><span class="c-btn is-tl"><svg class="ci"><use href="#ck-user"/></svg>Open dossier</span></div>
+</div>
+</div>
+</div>
+<div class="cab-ui is-asm" data-scn="reports">
+<div class="c-nav">
+  <span class="c-logo"><svg><use href="#ck-mark"/></svg><b>HirdmanUI</b></span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-shield"/></svg>Leaks</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-chart"/></svg>Analytics</span>
+  <span class="c-navi is-on"><svg class="ci"><use href="#ck-doc"/></svg>Reports</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-key"/></svg>PassGen</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-globe"/></svg>Domains</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-badge"/></svg>Brand</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-gear"/></svg>Admin</span>
+  <span class="c-nav-sec">Reports</span>
+  <span class="c-nav-r"><svg class="ci n-hide"><use href="#ck-sun"/></svg><span class="c-bell"><svg class="ci"><use href="#ck-bell"/></svg><i>3</i></span><span class="c-av"></span><b class="n-hide">Super</b></span>
+</div>
+<div class="c-view"><div class="c-scroll"><div class="c-page">
+<div class="c-head" data-b="head">
+  <p class="c-h1">Reports</p>
+  <span class="c-meta">Data as of <b>13 Nov 2026, 21:36</b></span>
+</div>
+<p class="c-lead" data-b="lead">Reports on this portal's leaked credentials for management, compliance and security teams: an HTML report you build here, and a PDF our analysts write on request.</p>
+<div class="c-card r7-g" data-b="g-leak">
+  <div class="c-card-h">Leak report: seven profiles<span class="k-chip is-teal r7-r">Built in your browser</span></div>
+  <div class="r7-pfs" data-b="profiles">
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i><i></i><i></i></span><b>technical</b></div>
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i><i></i></span><b>analyst</b></div>
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i></span><b>business</b></div>
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i><i></i></span><b>compliance</b></div>
+    <div class="r7-pf" data-el="pf" data-k="exec"><span class="r7-pg"><i></i><i></i><i></i><i></i></span><b>executive</b></div>
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i><i></i><i></i><i></i></span><b>full</b></div>
+    <div class="r7-pf" data-el="pf"><span class="r7-pg"><i></i><i></i></span><b>custom</b></div>
+  </div>
+  <div class="r7-scope" data-b="scope"><span class="rp-lab">Scope: one domain or subsidiary</span><span class="c-input"><svg class="ci"><use href="#ck-globe"/></svg><span data-el="scope">All domains</span></span><span class="c-btn is-pri" data-el="go"><svg class="ci"><use href="#ck-doc"/></svg>Generate</span></div>
+  <div class="rp-prog"><i data-el="prog"></i></div>
+</div>
+<div class="r7-two">
+  <div class="c-card r7-g" data-b="g-brand">
+    <div class="c-card-h">Brand report: three editions<span class="k-chip is-amb r7-r">Enterprise add-on</span></div>
+    <div class="r7-eds">
+      <div class="r7-ed"><span class="r7-pg"><i></i><i></i><i></i><i></i></span><b>Full</b><small>ends with an attestation sheet</small></div>
+      <div class="r7-ed"><span class="r7-pg"><i></i><i></i></span><b>Brief for management</b><small>two A4 pages</small></div>
+      <div class="r7-ed"><span class="r7-pg"><i></i><i></i><i></i></span><b>Regulator edition</b><small>ends with an attestation sheet</small></div>
+    </div>
+  </div>
+  <div class="c-card r7-g" data-b="g-ext">
+    <div class="c-card-h">Extended report<span class="k-chip is-n r7-r">PDF</span></div>
+    <div class="c-sub">Written by our analysts. Ask by mail at info@hirdman.pro.</div>
+    <ol class="rp-how r7-how"><li data-el="how"><span class="n">1</span><b>Ask for it by mail</b><small>at info@hirdman.pro</small></li><li data-el="how"><span class="n">2</span><b>Our analysts prepare it</b><small>a PDF written for this portal</small></li><li data-el="how"><span class="n">3</span><b>It appears on this card</b><small>to download, with its size and date</small></li></ol>
+    <div class="rp-pdf-slot" data-el="pdf-slot">No extended report yet.</div>
+    <div class="rp-pdf pop c-off" data-el="pdf"><svg class="ci"><use href="#ck-doc"/></svg><span class="rp-pdf-t"><b>Extended report</b><small>PDF · 2.4 MB · 16 Nov 2026</small></span><span class="c-btn"><svg class="ci"><use href="#ck-down"/></svg>Download</span></div>
+  </div>
+</div>
+<div class="c-card rp-recent" data-b="recent">
+  <div class="c-card-h">Recent reports<span class="c-meta r">Methodology edition 2026.11</span></div>
+  <div class="c-sub">Each generated report is recorded with the number it prints. A saved file is checked by its SHA-256 against the one recorded here.</div>
+  <div class="rp-empty" data-el="rec-empty">No report has been generated yet.</div>
+  <div class="c-tr rp-row pop c-off" data-el="rec-row"><b class="mono">No. 0142</b><span>Executive</span><span class="mono">shop.aceme.example</span><span>13 Nov 2026 21:40</span><span class="mono">SHA-256 9f2c…e41a</span><span class="c-btn"><svg class="ci"><use href="#ck-link"/></svg>Share link</span></div>
+  <div class="rp-drop" data-b="drop"><svg class="ci"><use href="#ck-upload"/></svg><span>Drop a saved report here to check it against the journal.</span><span class="rp-file drop" data-el="file"><svg class="ci"><use href="#ck-doc"/></svg>report-0142.html</span></div>
+  <div class="rp-match pop" data-el="match"><svg class="ci"><use href="#ck-check"/></svg><span>SHA-256 matches <b>No. 0142</b>, made 13 Nov 2026 21:40. The file stays with you.</span></div>
+</div>
+<div class="c-card rp-shared" data-b="shared">
+  <div class="c-card-h">Shared links</div>
+  <div class="c-sub">Reports you shared by link. Every open is recorded; times are UTC.</div>
+  <div class="rp-empty" data-el="sh-empty">No report is shared. "Share link" appears after a report is generated.</div>
+  <div class="c-tr rp-row rp-sh pop c-off" data-el="sh-row"><b class="mono">No. 0142</b><span>Stored encrypted, expires in 7 days</span><span>Opens after sign-in or with a one-time 8-digit code</span><span class="k-chip is-n" data-el="opens">0 opens</span><span class="c-btn">Revoke</span></div>
+  <div class="rp-empty pop" data-el="open-log">Opened 14 Nov 2026 09:12 UTC, after sign-in.</div>
+</div>
+</div></div>
+</div>
+</div>
+<div class="cab-ui is-asm" data-scn="domains">
+<div class="c-nav">
+  <span class="c-logo"><svg><use href="#ck-mark"/></svg><b>HirdmanUI</b></span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-shield"/></svg>Leaks</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-chart"/></svg>Analytics</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-doc"/></svg>Reports</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-key"/></svg>PassGen</span>
+  <span class="c-navi is-on"><svg class="ci"><use href="#ck-globe"/></svg>Domains</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-badge"/></svg>Brand</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-gear"/></svg>Admin</span>
+  <span class="c-nav-sec">Domains</span>
+  <span class="c-nav-r"><svg class="ci n-hide"><use href="#ck-sun"/></svg><span class="c-bell"><svg class="ci"><use href="#ck-bell"/></svg><i>3</i></span><span class="c-av"></span><b class="n-hide">Super</b></span>
+</div>
+<div class="c-view"><div class="c-scroll"><div class="c-page">
+<div class="c-head" data-b="head">
+  <p class="c-h1">Domains</p>
+  <span class="c-meta">Cycle published <b>10 Nov 2026</b></span>
+  <span class="c-btns"><span class="c-meta">Cycle:</span><span class="c-btn">latest · current</span></span>
+</div>
+<div data-b="intro">
+  <p class="c-lead">Everything your organization has on the internet (domains, addresses and services), as found by the latest published check.</p>
+  <div class="c-demo"><svg class="ci"><use href="#ck-flask"/></svg><span><b>Demonstration data:</b> everything on this page is invented, with names and addresses reserved for documentation.</span></div>
+  <div class="dm-tabs"><span class="c-seg"><span class="is-on">Inventory<b>48</b></span><span>Changes<b>4</b></span></span></div>
+</div>
+<div class="c-card dm-check" data-b="check">
+  <div class="dm-headline" data-b="headline"><b>Check of 10 Nov 2026: <span class="dm-link"><span data-el="h-need">5</span> of 48 assets need a person</span>.</b><p>Compared with the check of 3 Nov 2026: 1 appeared, 0 gone, 3 changed. 7 did not answer at all: a gap in the collection and a reason to retry, not a verdict.</p></div>
+  <div class="dm-cnt" data-b="counts">
+    <div data-b="c-need"><span class="kpi-l">Needs a person</span><span class="kpi-n n-red" data-el="c-need">0</span><small>of 48 assets. Checked, and something is off.</small></div>
+    <div data-b="c-nr"><span class="kpi-l">Not reached</span><span class="kpi-n" data-el="c-nr">0</span><small>We asked and got no answer: it needs a retry, not a verdict.</small></div>
+    <div data-b="c-chg"><span class="kpi-l">Changes recorded</span><span class="kpi-n" data-el="c-chg">0</span><small>on 4 assets: 1 appeared, 3 changed.</small></div>
+    <div data-b="c-ok"><span class="kpi-l">No deviations</span><span class="kpi-n n-grn" data-el="c-ok">0</span><small>Answered, and every measured field matched.</small></div>
+  </div>
+</div>
+<div class="c-card dm-inv" data-b="inv">
+  <div class="c-card-h">The assets themselves<span class="c-meta r">48 assets · last check 10 Nov 2026</span></div>
+  <div class="c-tr dm-tr c-th"><span>Name</span><span>Address</span><span>Ports</span><span>Who runs it</span><span>Technologies</span><span>Last check</span><span>Status</span></div>
+  <div class="dm-rows" data-el="inv-rows">
+    <div class="c-tr dm-tr"><b class="mono">portal.aceme.example</b><span class="mono">203.0.113.12</span><span>443</span><span>Example Hosting</span><span>nginx, PHP</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-red" data-el="st">Needs a person</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">staging.aceme.example</b><span class="mono">203.0.113.24</span><span>443</span><span>Example Cloud</span><span>nginx</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-red" data-el="st">Needs a person</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">api.aceme.example</b><span class="mono">203.0.113.10</span><span>443, 8080</span><span>Example Cloud</span><span>Node.js</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-red" data-el="st">Needs a person</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">vpn.aceme.example</b><span class="mono">203.0.113.20</span><span>443, 1194</span><span>Example Hosting</span><span>OpenVPN</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-grn" data-el="st">No deviations</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">mail.aceme.example</b><span class="mono">198.51.100.5</span><span>25, 443</span><span>Example Mail</span><span>Exchange</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-grn" data-el="st">No deviations</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">shop.aceme.example</b><span class="mono">198.51.100.7</span><span>443</span><span>Example Hosting</span><span>nginx</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-amb" data-el="st">Certificate, 12 days</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">git.aceme.example</b><span class="mono">203.0.113.31</span><span>22, 443</span><span>Example Cloud</span><span>GitLab</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-grn" data-el="st">No deviations</span></span></div>
+    <div class="c-tr dm-tr"><b class="mono">old.aceme.example</b><span class="mono">198.51.100.40</span><span>none</span><span>Example Hosting</span><span>unknown</span><span>10 Nov 2026</span><span class="dm-st"><span class="k-chip is-n" data-el="st">Not reached, retry</span></span></div>
+    <i class="dm-scan" data-el="scan"></i>
+  </div>
+</div>
+<div class="c-card dm-chg" data-b="changes">
+  <div class="c-card-h">Changes since 3 Nov 2026<span class="k-chip is-n">4</span></div>
+  <div class="c-sub">What appeared, what disappeared and what changed since the previous check.</div>
+  <div class="c-tr dm-ch" data-el="ch" data-b="ch-a"><span class="k-chip is-teal">Appeared</span><b class="mono">staging.aceme.example</b><span>203.0.113.24 · port 443 · new host, needs a person</span><span></span></div>
+  <div class="c-tr dm-ch" data-el="ch" data-b="ch-b"><span class="k-chip is-amb">Changed</span><b class="mono">api.aceme.example</b><span>port 8080 now answers</span><span></span></div>
+  <div class="c-tr dm-ch" data-el="ch" data-b="ch-c"><span class="k-chip is-amb">Changed</span><b class="mono">shop.aceme.example</b><span>certificate expires 22 Nov 2026, in 12 days</span><span></span></div>
+  <div class="c-tr dm-ch" data-el="ch" data-b="ch-portal"><span class="k-chip is-amb">Changed</span><b class="mono">portal.aceme.example</b><span>server version changed</span><span class="dm-leak pop" data-el="leakbox"><b data-el="n-leak">0</b>leaked credentials<span class="c-btn is-tl" data-el="open-leaks">Open in Leaks<svg class="ci"><use href="#ck-right"/></svg></span></span></div>
+  <div class="dm-fold pop" data-el="fold">Also 6 routine provider address changes, folded and counted.</div>
+</div>
+<div class="c-card dm-cert" data-b="certs">
+  <div class="c-card-h">Certificates, registration and mail protection</div>
+  <div class="dm-cg">
+    <div class="dm-ci pop" data-el="ci"><span class="kpi-l">Certificates expiring within 30 days</span><span class="mono">shop.aceme.example</span><span class="k-chip is-amb">22 Nov 2026 · 12 days</span></div>
+    <div class="dm-ci pop" data-el="ci"><span class="kpi-l">Registration terms</span><span class="mono">aceme.example</span><span>registered until 12 Mar 2029</span></div>
+    <div class="dm-ci pop" data-el="ci"><span class="kpi-l">Mail protection · aceme.example</span><span class="dm-mail"><span class="k-chip is-grn">SPF pass</span><span class="k-chip is-amb">DMARC p=none</span><span class="k-chip is-red">MTA-STS missing</span></span></div>
+  </div>
+</div>
+</div></div>
+</div>
+</div>
+<div class="cab-ui is-asm" data-scn="dossier">
+<div class="c-nav">
+  <span class="c-logo"><svg><use href="#ck-mark"/></svg><b>HirdmanUI</b></span>
+  <span class="c-navi is-on"><svg class="ci"><use href="#ck-shield"/></svg>Leaks</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-chart"/></svg>Analytics</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-doc"/></svg>Reports</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-key"/></svg>PassGen</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-globe"/></svg>Domains</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-badge"/></svg>Brand</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-gear"/></svg>Admin</span>
+  <span class="c-nav-sec">Dossier</span>
+  <span class="c-nav-r"><svg class="ci n-hide"><use href="#ck-sun"/></svg><span class="c-bell"><svg class="ci"><use href="#ck-bell"/></svg><i>3</i></span><span class="c-av"></span><b class="n-hide">Super</b></span>
+</div>
+<div class="c-view"><div class="c-scroll"><div class="c-page">
+<div data-b="head">
+  <div class="ds-crumb">Leaks / Dossier</div>
+  <div class="c-head ds-h"><p class="c-h1">Dossier</p></div>
+  <p class="c-lead">One person's accounts, shared passwords and leaks.</p>
+</div>
+<div class="ds-search" data-b="search">
+  <span class="c-input ds-q" data-el="q-box"><span data-el="q"></span><span class="ds-ph">Login, email or username</span></span>
+  <span class="c-btn is-pri" data-el="open">Open</span>
+  <div class="ds-sug pop" data-el="sug"><span class="ds-s" data-el="sug1"><b>john.d@</b>aceme.example</span><span class="ds-s"><b>john.d@</b>mail.example</span><span class="ds-s"><b>john.d@</b>old-aceme.example</span></div>
+</div>
+<div class="ds-acts" data-b="acts"><span class="c-btn"><svg class="ci"><use href="#ck-eye"/></svg>Watch this person</span><span class="c-btn"><svg class="ci"><use href="#ck-down"/></svg>Download HTML</span><span class="c-sub">Works offline, no passwords by default. Every download is logged.</span></div>
+<div class="ds-body fade" data-el="body">
+  <div class="ds-who" data-b="who"><span class="mono">john.d@aceme.example</span><span class="k-chip is-red zoom" data-el="stealer"><svg class="ci"><use href="#ck-alert"/></svg>Stealer log</span></div>
+  <div class="ds-cnt" data-b="counters">
+    <div><span>Accounts</span><b data-el="n-acc">0</b></div>
+    <div><span>Leaks</span><b data-el="n-leaks">0</b></div>
+    <div><span>Shared passwords</span><b data-el="n-shared">0</b></div>
+    <div class="is-red"><span>Stealer logs</span><b data-el="n-stealer">0</b></div>
+  </div>
+  <div class="ds-cols">
+    <div class="c-card ds-acc" data-b="accounts">
+      <div class="c-card-h">Accounts<span class="c-meta r">7 accounts</span></div>
+      <div class="c-tr ds-tr c-th"><span>Service</span><span>Login</span><span>Password</span><span>Source</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>portal.aceme.example</span><span class="mono">john.d@aceme.example</span><span class="ds-pw">••••••••<span class="ds-sh zoom" data-el="mark">shared #1</span></span><span class="ds-src is-red">Stealer log · Nov 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>mail.aceme.example</span><span class="mono">john.d@aceme.example</span><span class="ds-pw">••••••••</span><span class="ds-src is-red">Stealer log · Nov 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>vpn.aceme.example</span><span class="mono">john.d@aceme.example</span><span class="ds-pw">••••••••</span><span class="ds-src is-red">Stealer log · Nov 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>shop-partner.example</span><span class="mono">john.d@aceme.example</span><span class="ds-pw">••••••••<span class="ds-sh zoom" data-el="mark">shared #1</span></span><span class="ds-src">Leak import · Oct 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>mail.example</span><span class="mono">john.d@mail.example</span><span class="ds-pw">••••••••<span class="ds-sh zoom" data-el="mark">shared #2</span></span><span class="ds-src">Leak import · Jun 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>old-aceme.example</span><span class="mono">john.d@old-aceme.example</span><span class="ds-pw">••••••••<span class="ds-sh zoom" data-el="mark">shared #2</span></span><span class="ds-src">Leak import · Jun 2026</span></div>
+      <div class="c-tr ds-tr drop" data-el="acc"><span>forum.example.net</span><span class="mono">john_d87</span><span class="ds-pw">••••••••<span class="ds-sh zoom" data-el="mark">shared #2</span></span><span class="ds-src">Leak import · Mar 2026</span></div>
+    </div>
+    <div class="ds-side">
+      <div class="c-card" data-b="personal">
+        <div class="c-card-h">Personal data<span class="c-meta r">masked</span></div>
+        <dl class="ds-pd"><dt>Full name</dt><dd>John D•••</dd><dt>Phone</dt><dd>•• •• •• 44</dd><dt>Date of birth</dt><dd>19••-••-••</dd></dl>
+      </div>
+      <div class="c-card" data-b="shared">
+        <div class="c-card-h">Shared passwords</div>
+        <ul class="ds-spw"><li class="pop" data-el="spw"><b>#1</b><span class="mono">••••••••</span> on 1 corporate and 1 personal account: <span>portal.aceme.example, shop-partner.example</span></li><li class="pop" data-el="spw"><b>#2</b><span class="mono">••••••••</span> on 3 personal accounts: <span>mail.example, old-aceme.example, forum.example.net</span></li></ul>
+      </div>
+      <div class="c-card" data-b="months">
+        <div class="c-card-h">Leaks by month<span class="c-meta r">2026</span></div>
+        <div class="ds-months" data-el="mgrid">
+          <div class="ds-m"><span>J</span></div><div class="ds-m"><span>F</span></div>
+          <div class="ds-m" data-el="m"><i class="bh1"></i><em class="bh1">1</em><span>M</span></div>
+          <div class="ds-m"><span>A</span></div><div class="ds-m"><span>M</span></div>
+          <div class="ds-m" data-el="m"><i class="bh2"></i><em class="bh2">2</em><span>J</span></div>
+          <div class="ds-m"><span>J</span></div><div class="ds-m"><span>A</span></div><div class="ds-m"><span>S</span></div>
+          <div class="ds-m" data-el="m"><i class="bh1"></i><em class="bh1">1</em><span>O</span></div>
+          <div class="ds-m" data-el="m"><i class="is-red bh3"></i><em class="bh3">3</em><span>N</span></div>
+          <div class="ds-m"><span>D</span></div>
+        </div>
+        <ul class="ds-ml"><li class="pop" data-el="ml"><b>Nov 2026</b> Stealer log: portal, mail and vpn.aceme.example. <span class="k-red">Changing the password is not enough.</span></li><li class="pop" data-el="ml"><b>Oct 2026</b> Leak import: shop-partner.example</li><li class="pop" data-el="ml"><b>Jun 2026</b> Leak import: mail.example, old-aceme.example</li><li class="pop" data-el="ml"><b>Mar 2026</b> Leak import: forum.example.net</li></ul>
+      </div>
+      <div class="c-card ds-todo" data-b="todo">
+        <div class="c-card-h">What to do</div>
+        <ol><li class="pop is-first" data-el="td"><span>1</span><span>Clean the computer first: a stealer log means it is infected, and a password changed on it is stolen again.</span></li><li class="pop" data-el="td"><span>2</span><span>Change shared password #1 on portal.aceme.example and shop-partner.example, a different one for each.</span></li><li class="pop" data-el="td"><span>3</span><span>Check that 2FA is on where nobody has marked it.</span></li></ol>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div>
+</div>
+</div>
+<div class="cab-ui is-asm" data-scn="brand">
+<div class="c-nav">
+  <span class="c-logo"><svg><use href="#ck-mark"/></svg><b>HirdmanUI</b></span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-shield"/></svg>Leaks</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-chart"/></svg>Analytics</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-doc"/></svg>Reports</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-key"/></svg>PassGen</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-globe"/></svg>Domains</span>
+  <span class="c-navi is-on"><svg class="ci"><use href="#ck-badge"/></svg>Brand</span>
+  <span class="c-navi"><svg class="ci"><use href="#ck-gear"/></svg>Admin</span>
+  <span class="c-nav-sec">Brand</span>
+  <span class="c-nav-r"><svg class="ci n-hide"><use href="#ck-sun"/></svg><span class="c-bell"><svg class="ci"><use href="#ck-bell"/></svg><i>3</i></span><span class="c-av"></span><b class="n-hide">Super</b></span>
+</div>
+<div class="c-view"><div class="c-scroll"><div class="c-page">
+<div class="c-head" data-b="head">
+  <p class="c-h1">Brand Protection</p>
+  <span class="c-meta">Cycle published <b>10 Nov 2026</b></span>
+  <span class="c-btns"><span class="c-seg"><span class="is-on">What needs me</span><span>Everything checked</span></span></span>
+</div>
+<div data-b="intro">
+  <p class="c-lead">Names that imitate yours, and brand abuse findings, as our checks found them.</p>
+  <div class="bp-tabs"><span class="c-seg"><span class="is-on">Similar names<b>24</b></span><span>Mentions<b>3</b></span><span>Findings<b>5</b></span><span>Changes<b>6</b></span><span>Cases<b>1</b></span></span></div>
+</div>
+<div class="c-card bp-new" data-b="new">
+  <div class="c-card-h">New since the previous cycle<span class="c-meta r"><span data-el="new-n">2</span> of 24</span></div>
+  <div class="c-sub">Not seen in the previous cycle at all. Each row carries the answer and the basis it came with.</div>
+  <div class="bp-nr drop" data-el="new-row"><svg class="ci"><use href="#ck-alert"/></svg><span class="mono">acerne.example</span><span class="k-chip is-teal">New</span><span><span class="bp-dot"></span>Site answers · Resolving · checked 10 Nov 2026</span><span>first seen 10 Nov 2026</span></div>
+  <div class="bp-nr is-mu"><svg class="ci"><use href="#ck-alert"/></svg><span class="mono">aceme-support.test</span><span class="k-chip is-n">Mail only</span><span><span class="bp-dot"></span>Resolving · checked 10 Nov 2026</span><span>first seen 9 Nov 2026</span></div>
+  <div class="bp-nr is-mu"><svg class="ci"><use href="#ck-alert"/></svg><span class="mono">aceme-pay.invalid</span><span class="k-chip is-n">Registered, no site</span><span><span class="bp-dot"></span>Not resolving · checked 10 Nov 2026</span><span>first seen 9 Nov 2026</span></div>
+</div>
+<div class="c-card bp-rec" data-b="record">
+  <div class="c-card-h"><span class="mono">acerne.example</span><span class="c-meta">"rn" in place of "m" · first seen 10 Nov 2026</span><span class="c-meta r">Resolving · checked 10 Nov 2026</span></div>
+  <div data-b="evidence">
+    <div class="bp-shots">
+      <div class="bp-shot pop" data-el="shot"><div class="bp-cap"><b>acerne.example</b><span>look-alike, screenshot 10 Nov 2026</span></div><div class="bp-pg"><svg class="pg-mark"><use href="#ck-acme"/></svg><i class="pg-t"></i><i class="pg-in"></i><i class="pg-in"></i><i class="pg-btn"></i></div></div>
+      <div class="bp-shot pop" data-el="shot"><div class="bp-cap"><b>aceme.example</b><span>your real site</span></div><div class="bp-pg"><svg class="pg-mark"><use href="#ck-acme"/></svg><i class="pg-t"></i><i class="pg-in"></i><i class="pg-in"></i><i class="pg-btn"></i></div></div>
+    </div>
+    <div class="bp-evs"><span class="k-chip is-out zoom" data-el="ev"><svg class="ci"><use href="#ck-cam"/></svg>Icon copies yours</span><span class="k-chip is-out zoom" data-el="ev"><svg class="ci"><use href="#ck-mail"/></svg>Mail configured</span><span class="k-chip is-out zoom" data-el="ev"><svg class="ci"><use href="#ck-doc"/></svg>Page reviewed</span></div>
+  </div>
+  <div class="bp-dec" data-b="decision">
+    <div class="bp-d"><span class="kpi-l">Analyst</span><span class="k-chip is-red zoom" data-el="d-an"><svg class="ci"><use href="#ck-alert"/></svg>Action required</span></div>
+    <div class="bp-d"><span class="kpi-l">Your team</span><span class="pop" data-el="d-team"><b>Agreed</b> · K. Lind · 11 Nov 2026</span></div>
+    <small>Your own decision is kept beside ours, with your name on it. Other verdicts: Monitor, Unrelated.</small>
+  </div>
+</div>
+<div class="c-card bp-reg" data-b="register">
+  <div class="c-card-h">What needs me today</div>
+  <div class="bp-groups">
+    <div class="bp-g" data-b="g-act"><span class="kpi-l">Act now</span><span class="kpi-n n-red" data-el="n-act">2</span><ul><li>aceme-login.test</li><li>aceme-secure.invalid</li><li class="pop" data-el="act-new">acerne.example</li></ul></div>
+    <div class="bp-g" data-b="g-watch"><span class="kpi-l">Keep watching</span><span class="kpi-n n-amb">6</span><ul><li>aceme-support.test</li><li>aceme-shop.test</li></ul></div>
+    <div class="bp-g" data-b="g-na"><span class="kpi-l">Not assessed</span><span class="kpi-n" data-el="n-na">4</span><ul><li>aceme-pay.invalid</li><li>aceme-app.test</li></ul></div>
+    <div class="bp-g" data-b="g-closed"><span class="kpi-l">Closed</span><span class="kpi-n n-grn">12</span><ul><li>aceme-cloud.test</li><li>aceme-mail.invalid</li></ul></div>
+  </div>
+</div>
+<div class="c-card bp-case" data-b="case">
+  <div class="c-card-h">Case 0007<span class="mono">acerne.example</span><span class="k-chip is-n r" data-el="case-st">Found</span></div>
+  <div class="bp-stages" data-b="stages">
+    <i class="bp-track" data-el="track"></i>
+    <div class="bp-st" data-el="st"><span class="dot"></span>Found<small>10 Nov 2026</small></div>
+    <div class="bp-st" data-el="st"><span class="dot"></span>Analyzed<small>10 Nov 2026</small></div>
+    <div class="bp-st" data-el="st"><span class="dot"></span>Findings<small>11 Nov 2026</small></div>
+    <div class="bp-st" data-el="st"><span class="dot"></span>Takedown sent<small>to the registrar, 11 Nov 2026</small></div>
+    <div class="bp-st" data-el="st"><span class="dot"></span>Taken down<small>closed 14 Nov 2026</small></div>
+  </div>
+  <div class="bp-closed" data-b="closed">
+    <div class="pop" data-el="cl"><b>What was found</b>A look-alike login page on acerne.example: the icon copies yours and mail is configured.</div>
+    <div class="pop" data-el="cl"><b>What was done</b>The analyst confirmed it, your team agreed, and the takedown request went to the registrar on 11 Nov 2026.</div>
+    <div class="pop" data-el="cl"><b>How it ended</b>Taken down and closed on 14 Nov 2026. The Brand report draws this case with its first screenshot.</div>
+    <div class="bp-thumb pop" data-el="cl"><div class="bp-pg"><svg class="pg-mark"><use href="#ck-acme"/></svg><i class="pg-t"></i><i class="pg-in"></i><i class="pg-btn"></i></div><small>First screenshot, 10 Nov 2026</small></div>
+  </div>
+</div>
+</div></div>
+</div>
+</div>
+<div data-doc="reports">
+<p class="doc7-h"><b>The report</b><span data-el="doc-st">no profile picked yet</span></p>
+  <div class="doc7-stack">
+    <div class="a4 a4-cover" data-el="pg">
+      <svg class="a4-mark"><use href="#ck-mark"/></svg>
+      <b class="a4-t">Leak report</b>
+      <span class="a4-s">Executive profile</span>
+      <span class="a4-m">shop.aceme.example</span>
+      <span class="a4-m">No. 0142 · 13 Nov 2026</span>
+      <span class="a4-f">Methodology edition 2026.11</span>
+    </div>
+    <div class="a4" data-el="pg">
+      <b class="a4-h">Summary for management</b>
+      <span class="a4-kp"><span><b>611</b>high risk</span><span><b>42</b>do now</span></span>
+      <i class="a4-l"></i><i class="a4-l s"></i><i class="a4-l"></i><i class="a4-l m"></i><i class="a4-l s"></i>
+    </div>
+    <div class="a4" data-el="pg">
+      <b class="a4-h">People at risk</b>
+      <span class="a4-r"><i class="d"></i><i class="a4-l"></i></span><span class="a4-r"><i class="d"></i><i class="a4-l m"></i></span><span class="a4-r"><i class="d"></i><i class="a4-l s"></i></span><span class="a4-r"><i class="d a"></i><i class="a4-l"></i></span><span class="a4-r"><i class="d a"></i><i class="a4-l m"></i></span>
+    </div>
+    <div class="a4" data-el="pg">
+      <b class="a4-h">What to fix first</b>
+      <span class="a4-n"><em>1</em><i class="a4-l"></i></span><span class="a4-n"><em>2</em><i class="a4-l m"></i></span><span class="a4-n"><em>3</em><i class="a4-l s"></i></span>
+      <i class="a4-l"></i><i class="a4-l s"></i>
+    </div>
+  </div>
+  <p class="doc7-f">Built in your browser from the records in this portal.</p>
+</div>

@@ -1,0 +1,292 @@
+/* Home (index.html), v7: the layout of mockup 14a on site.css tokens. The graphite hero with the redacted record
+   lines (site.css .gband::after), [01] the sorting frame (pages/home.js) and the cabinet, How to start, the
+   figures band, [02] the reverse check (login-graph.css), [03] the calculator (site.js), [04] the sources, [05] the 711
+   case on a graphite card, [06] plans, [07] questions, then the contact box (site.css .back).
+   Home only; inner pages never load this file. */
+/* ds-allow-hardcode:start (page geometry; every colour is a site.css token) */
+
+main > .sec:not(.back){padding:104px 0}
+
+/* ---------- hero: the graphite band, centred ---------- */
+main > .sec.hero{padding:80px 0 150px;text-align:center}
+.hero::after{right:-130px}
+.eyebrow{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:.01em;color:var(--teal)}
+.hero h1{max-width:920px;margin:18px auto 0;font-size:58px;line-height:1.08;letter-spacing:-.032em}
+.hero h1 .l1,.hero h1 .l2{display:block}
+.hero h1 .l2{color:var(--teal)}
+.hero .sub{max-width:720px;margin:28px auto 0;font-size:20px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hero .ctas{justify-content:center;margin-top:38px}
+.hero .note{max-width:640px;margin:22px auto 0;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+
+/* ---------- [01] the raw feed sorted into the portal ---------- */
+.frame{position:relative;margin-top:56px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.frame-body{display:grid;grid-template-columns:minmax(0,1.3fr) 92px minmax(0,1fr)}
+.raw-col{padding:24px 28px 26px;min-width:0}
+.res{padding:24px 26px 26px;min-width:0}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:16px;color:var(--ink-2)}
+.col-h b{color:var(--ink);font-weight:700}
+.col-h .mono{font-size:14px}
+.raw li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 8px;margin:0 -8px;border-top:1px solid var(--hair);border-radius:var(--r);transition:background-color var(--dur-2) var(--ease)}
+.raw li:first-child{border-top:0}
+.raw .rec{font:400 15px/1.4 var(--mono);color:var(--ink);min-width:0;overflow-wrap:anywhere;transition:color var(--dur-2) var(--ease)}
+.raw .tag{transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.raw li.noise .rec{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--ink-2)}
+.seam{display:grid;place-items:center;border-left:1px solid var(--hair);border-right:1px solid var(--hair);background:var(--paper-2);text-align:center;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink-2)}
+.grp{padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r);background:var(--card)}
+.grp + .grp{margin-top:10px}
+.grp-h{display:flex;align-items:baseline;gap:12px}
+.grp-h .n{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;min-width:22px;font-variant-numeric:tabular-nums}
+.grp-h .l{font-size:17px;font-weight:700}
+.g1 .n{color:var(--t1)}
+.g2 .n{color:var(--t2)}
+.g3 .n{color:var(--ink-2)}
+.grp ul{margin-top:8px;display:grid;gap:4px;font:400 14px/1.45 var(--mono);color:var(--ink-2);overflow-wrap:anywhere}
+.grp .why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grp li,.grp .tag{transition:opacity var(--dur-2) var(--ease)}
+/* the animation: a row lights, its record flies to the tier, the counter ticks (pages/home.js) */
+.raw li.on{background:var(--teal-pale)}
+.raw li.wait .rec{color:var(--ink-2)}
+.raw li.wait .tag{opacity:0;transform:translateX(8px)}
+.grp li.pending,.grp .tag.pending{opacity:0}
+.h-ghost{position:absolute;z-index:5;pointer-events:none;font:400 15px/1.35 var(--mono);color:var(--on-brand);background:var(--brand);border-radius:var(--r);padding:3px 8px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.frame-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:14px 26px;border-top:1px solid var(--hair);background:var(--paper-2);border-radius:0 0 var(--r-card) var(--r-card)}
+.frame-foot p{font-size:17px;font-weight:600}
+.frame-foot .btn[hidden]{display:none}
+
+/* the cabinet: five tabs (site.css .cab-tabs, site.js) over an animated picture of the portal. Here: the parts around
+   it on site tokens (tab bar with Pause, the frame box, the step segments, the captions). The product UI inside the
+   frame is pages/cabinet.css; pages/home.js loads it with pages/cabinet.js and assets/partials/cabinet.html when the
+   section comes near the screen. The five panels share one grid cell, so the section keeps one height whichever tab
+   plays (a hidden panel keeps its place, invisible and out of the tab order). */
+.cab{margin-top:56px}
+.cab-bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.cab-bar .cab-tabs{flex:1 1 auto;min-width:0}
+.cab-pause{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--card);color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap;transition:border-color var(--dur-1) var(--ease)}
+.cab-pause:hover{border-color:var(--ink)}
+.cab-pause svg{width:12px;height:12px;fill:currentColor}
+.cab-pause[hidden]{display:none}
+.cab-stack{display:grid;margin-top:14px}
+.cab-stack > .cab-p{grid-area:1 / 1;min-width:0;align-self:start}
+.cab-stack > .cab-p[hidden]{display:block;visibility:hidden}
+.cab-p,.rp-main{container-type:inline-size}
+.cab-frame{position:relative;overflow:hidden;aspect-ratio:1100 / 600;border:1px solid var(--graphite-line);border-radius:var(--r-card);background:var(--graphite);contain:layout paint}
+.rp-main .cab-frame{aspect-ratio:900 / 600}
+/* before the screens load: the frame keeps the height the script will give it (one column under 0.78 of the scale) */
+@container (max-width:857px){.cab-frame{aspect-ratio:auto;height:542px}.rp-main .cab-frame{aspect-ratio:900 / 600;height:auto}}
+@container (max-width:701px){.rp-main .cab-frame{aspect-ratio:auto;height:542px}}
+/* Reports: the report pages assemble in a column beside the frame (under it on a phone) */
+.rp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+/* the step segments: a thin bar fills over each step, its number and title under it */
+.cab-steps{margin-top:16px}
+.dt-steps{display:flex;gap:6px}
+.dt-steps li{flex:1 1 0;min-width:0}
+.dt{position:relative;display:block;width:100%;min-height:44px;padding:12px 2px 6px;border:0;border-radius:var(--r);background:none;color:var(--ink-2);font:600 14px/1.3 var(--sans);text-align:left;cursor:pointer}
+.dt:hover,.dt[aria-current=step]{color:var(--ink)}
+.dt .bar{position:absolute;left:0;right:0;top:0;height:4px;border-radius:2px;background:var(--edge);overflow:hidden;pointer-events:none}
+.dt .bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.dt.is-done .bar i{transform:none;background:var(--teal)}
+.dt-n{margin-right:6px;font:500 14px/1 var(--mono);color:var(--ink-2)}
+.dt[aria-current=step] .dt-n{color:var(--ink)}
+.dt-cap{margin-top:8px;min-height:54px;max-width:80ch;font-size:17px;line-height:1.5;color:var(--ink)}
+.dt-cap b{font-weight:700}
+/* the step title leads the caption only on phones, where the step labels are hidden (cabinet.js setCap) */
+.dt-cap-t{display:none}
+/* every step in words: shown under reduced motion, without script, or when the screens cannot load */
+.cab-caps{display:none;margin-top:14px;max-width:var(--measure);font-size:16px;line-height:1.5;color:var(--ink-2)}
+.cab-caps li + li{margin-top:6px}
+.cab-caps b{color:var(--ink)}
+.cab-cap{margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+html:not(.js) .cab-caps,.cab.is-fail .cab-caps{display:block}
+html:not(.js) :is(.cab-pause,.cab-frame,.cab-steps),.cab.is-fail :is(.cab-pause,.cab-frame,.cab-steps,.doc7){display:none}
+.portal2{margin-top:56px}
+
+/* ---------- How to start ---------- */
+.ex{margin-top:22px;text-align:center;font-size:15px;color:var(--ink-2)}
+
+/* ---------- the figures band ---------- */
+main > .sec.band{padding:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.band .figs > div{padding-block:34px}
+
+/* ---------- [03] the calculator ([data-calc], site.js) ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:48px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);overflow:hidden}
+/* the heat of the load: site.js sets data-heat 1..5 from the weeks of one analyst's year (deep teal for a few weeks, deep
+   red for a year and more); the sliders and the week strip take that one colour, never a gradient */
+.calc{--heat:var(--heat-1)}
+.calc[data-heat="2"]{--heat:var(--heat-2)}
+.calc[data-heat="3"]{--heat:var(--heat-3)}
+.calc[data-heat="4"]{--heat:var(--heat-4)}
+.calc[data-heat="5"]{--heat:var(--heat-5)}
+.ctrl{padding:30px 32px;display:grid;gap:22px;align-content:start}
+.fld{display:block}
+.lab{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:16px;font-weight:600;color:var(--ink)}
+.lab > span:first-child,.lab > label{margin-right:auto}
+.calc-val{font:500 15px/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+.fld input[type=range]{display:block;width:100%;height:28px;margin:10px 0 0;accent-color:var(--heat);cursor:pointer}
+.hint{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+/* with script the sliders are drawn from tokens (site.js wraps each input in .rng over a .rng-t track): a --edge track,
+   its fill and the thumb in the heat colour; the fill is a transform (scaleX), as in the week strip, never a gradient */
+.rng{position:relative;display:block;margin-top:10px}
+.rng-t{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--edge);overflow:hidden;pointer-events:none}
+.rng-t i{position:absolute;inset:0;background:var(--heat);transform:scaleX(var(--f,0));transform-origin:left}
+.rng input[type=range]{-webkit-appearance:none;appearance:none;position:relative;margin:0;background:transparent}
+.rng input[type=range]::-webkit-slider-runnable-track{height:6px;border:0;background:transparent}
+.rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7px;border:2px solid var(--card);border-radius:50%;background:var(--heat)}
+.rng input[type=range]::-moz-range-track{height:6px;border:0;background:transparent}
+.rng input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--card);border-radius:50%;background:var(--heat)}
+/* idle (no infostealer records, so the session test adds nothing): the label in the secondary grey, the track left
+   unfilled and the thumb hollow; no opacity, so the label and the focus ring keep their full contrast */
+.calc-field.is-idle .lab,.calc-field.is-idle .calc-val{color:var(--ink-2)}
+.calc-field.is-idle .rng-t i{transform:scaleX(0)}
+.calc-field.is-idle .rng input[type=range]::-webkit-slider-thumb{border-color:var(--ink-2);background:var(--card)}
+.calc-field.is-idle .rng input[type=range]::-moz-range-thumb{border-color:var(--ink-2);background:var(--card)}
+.cur{display:inline-flex;border:1.5px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.cur button{min-height:32px;min-width:52px;padding:0 10px;border:0;background:var(--card);font:500 14px/1 var(--mono);color:var(--ink-2);cursor:pointer}
+.cur button + button{border-left:1.5px solid var(--edge)}
+.cur button:hover{color:var(--ink);background:var(--paper-2)}
+.cur button[aria-pressed=true]{background:var(--graphite);color:var(--on-dark)}
+.cur button:focus-visible{outline-offset:-4px}
+.out{display:flex;flex-direction:column;gap:22px;padding:30px 32px;background:var(--teal-pale);border-left:1px solid var(--teal-line)}
+.ro-fig{font-size:64px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.ro-unit{font-size:30px;margin-left:4px;letter-spacing:-.02em}
+.ro-fig-m{font-size:40px;margin-top:14px}
+/* the cost may break after its "≈" when it would not fit (WCAG 1.4.12 text spacing at 320px) */
+.ro-fig-m{display:flex;flex-wrap:wrap;align-items:baseline}
+.ro-approx{margin-right:6px;color:var(--ink-2)}
+.ro-approx[hidden]{display:none}
+.u{margin-top:4px;font-size:16px;color:var(--ink-2)}
+/* one cell is one week of one analyst; a cell fills from the left (a transform, not a gradient) */
+.ro-strip{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px}
+.ro-strip i{position:relative;height:12px;overflow:hidden;background:var(--card);border:1px solid var(--edge);border-radius:2px}
+.ro-strip i::after{content:"";position:absolute;inset:0;background:var(--heat);transform:scaleX(var(--f,0));transform-origin:left;transition:transform var(--dur-3) var(--ease) var(--d,0ms),background-color var(--dur-2) var(--ease)}
+.ro-cap{margin-top:8px;font-size:16px;color:var(--ink-2)}
+.ro-cap b{color:var(--ink)}
+.ro-split{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--teal-line)}
+.ro-split div{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.ro-split dt{color:var(--ink-2)}
+.ro-split dd{font-family:var(--mono);font-weight:500}
+.ro-split .is-zero dd{color:var(--ink-2)}
+.priv{margin-top:auto;font-size:15px;color:var(--ink-2)}
+.calc-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.calc-foot .mnote{margin:0;font-size:16px}
+@media (pointer:coarse){
+  .fld input[type=range]{height:44px}
+  .cur button{min-height:44px;padding:0 14px}
+  /* a link standing alone gets a 44px target: padding grows the hit area, the same negative margin keeps the layout */
+  .plans-foot > a{padding-block:9px;margin-block:-9px}
+}
+
+/* ---------- [05] the 711 case on a graphite card ---------- */
+.case{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) 250px;gap:48px;align-items:start;margin-top:48px;padding:48px;border-radius:var(--r-box)}
+.big711{font-size:124px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:var(--brand)}
+.num-cap{margin-top:18px;font-size:18px;line-height:1.55;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid var(--edge);border-radius:var(--r);font-size:15px;color:var(--ink)}
+.case-t .t{font-size:17px;line-height:1.6;color:var(--ink-2)}
+.case-t .t + .t{margin-top:14px}
+.case-t .t.in{font-size:19px;font-weight:600;line-height:1.5;color:var(--ink)}
+.links{display:grid;gap:10px;justify-items:start;margin-top:22px;font-size:16px;font-weight:600}
+.links a{padding:3px 0}
+@media (pointer:coarse){.links a{padding:10px 0}}
+.shot711{background:var(--on-dark);border-radius:var(--r);overflow:hidden}
+.shot711 img{width:100%}
+.case-fig figcaption{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- [06] plans: the three cards line up their parts ---------- */
+#plans .plans{margin-top:52px}
+#plans .plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+#plans .plan .ref{justify-self:start;align-self:start}
+#plans .plan ul{align-self:start}
+#plans .plans{grid-template-rows:repeat(4,auto)}
+.plans-foot{display:flex;justify-content:space-between;align-items:baseline;gap:40px;margin-top:32px;font-size:17px;color:var(--ink-2)}
+.plans-foot > a{flex:none;font-weight:600}
+
+/* ---------- [07] questions: the head on the left, the answers on the right ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:80px;align-items:start}
+.faq-grid .sec-h .side{margin-top:22px;font-size:17px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  main > .sec:not(.back){padding:88px 0}
+  main > .sec.hero{padding:64px 0 112px}
+  .hero::after{right:-200px}
+  .hero h1{font-size:50px}
+  .case{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 40px;padding:40px}
+  /* the figure sits under the number in the first column, beside the long text, never on a row of its own */
+  .case-t{grid-column:2;grid-row:1 / span 2}
+  .case-fig{grid-column:1;grid-row:2;max-width:300px}
+  #plans .plan{display:flex;flex-direction:column;grid-row:auto}
+  #plans .plan ul{align-self:stretch}
+  #plans .plans{grid-template-rows:none}
+  .faq-grid{gap:48px}
+}
+@media (max-width:860px){
+  main > .sec:not(.back){padding:72px 0}
+  main > .sec.hero{padding:56px 0 72px}
+  .hero h1{font-size:38px}
+  .hero .sub{font-size:18px}
+  .frame{margin-top:40px}
+  .frame-body{grid-template-columns:minmax(0,1fr)}
+  .seam{border:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:10px}
+  .seam br{display:none}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .out{border-left:0;border-top:1px solid var(--teal-line)}
+  .calc-foot{grid-template-columns:minmax(0,1fr);gap:12px}
+  .case{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:28px}
+  .big711{font-size:84px}
+  .case-t,.case-fig{grid-column:auto;grid-row:auto}
+  .case-fig{max-width:340px}
+  .plans-foot{flex-direction:column;gap:12px}
+  .faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .faq-grid .sec-h .side{margin-top:14px}
+}
+@media (max-width:699px){
+  .rp-wrap{display:block}
+}
+@media (max-width:640px){
+  main > .sec:not(.back){padding:64px 0}
+  main > .sec.hero{padding:44px 0 60px;text-align:left}
+  .hero h1{margin-top:14px;font-size:34px;letter-spacing:-.028em}
+  .hero .sub,.hero .note{margin-left:0;margin-right:0}
+  .hero .sub{margin-top:20px;font-size:17.5px}
+  .hero .ctas{margin-top:28px}
+  .hero .note{margin-top:18px;font-size:15px}
+  .sec-h.c{text-align:left}
+  .raw-col,.res{padding:18px 16px 20px}
+  .raw li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 8px}
+  .raw .rec{font-size:14px}
+  .col-h{flex-wrap:wrap;gap:2px 12px}
+  .grp{padding:12px 14px}
+  .frame-foot{flex-direction:column;align-items:stretch;padding:14px 16px}
+  .cab,.portal2{margin-top:40px}
+  .cab-bar .cab-tabs{flex-basis:100%}
+  .dt{padding:12px 0 6px;text-align:center}
+  .dt-n{margin:0}
+  .dt-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .dt-cap-t{display:inline}
+  .dt-cap,.cab-caps{font-size:16px}
+  .cab-cap{font-size:14.5px}
+  .ex{text-align:left}
+  .band .figs > div{padding-block:22px}
+  .figs dt{font-size:30px}
+  .ctrl,.out{padding:22px 18px}
+  .ro-fig{font-size:54px}
+  .ro-fig-m{font-size:34px}
+  .ro-strip{grid-template-columns:repeat(13,minmax(0,1fr))}
+  .case{margin-inline:calc(-1 * var(--pad-x) + var(--bleed-inset));padding:26px 18px}
+  .big711{font-size:76px}
+  .case-t .t.in{font-size:18px}
+  .case-fig{max-width:none}
+  .shot711{max-width:340px}
+}
+@media (max-width:400px){
+  .hero h1{font-size:30px}
+  .ro-fig{font-size:48px}
+  .dt-steps{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .raw li,.raw .rec,.raw .tag,.grp li,.grp .tag,.ro-strip i::after{transition:none}
+  .cab-pause,.dt-cap{display:none}
+  .cab-caps{display:block}
+}
+/* ds-allow-hardcode:end */

@@ -1,0 +1,656 @@
+/* Hirdman: shared styles for every page. The look is the approved "graphite redaction" mockup: a flat graphite band for the header and the top of
+   every page with light text, warm paper below, white cards, radius 6, Plus Jakarta Sans and DM Mono, [NN] section
+   labels, deep teal for links and actions on paper, bright teal only on graphite or as a fill. At the band's right edge a
+   column of redacted record lines (assets/img/fig-rec.svg), barely visible.
+   The page markup (header, cover, chapters, plates, cards, plans, FAQ, back cover, footer) renders in that look from here, so
+   inner pages keep their classes and behaviour. Page builders: do not edit or fork this file; page-only rules go to
+   assets/css/pages/<name>.css (see COMPONENTS.md, with the palette table).
+   Breakpoints: 1359px the nav folds into Menu (nine links need 1360px), 1100px, 860px (one column, the band figure goes), 640px phone,
+   400px narrow phone, 359px (the bar's primary button moves into Menu). */
+/* ds-allow-hardcode:start (the palette, type scale and drawn geometry are defined once here, as tokens) */
+
+/* ---------- fonts: Plus Jakarta Sans (text and display) and DM Mono (records, data, labels), both OFL, self-hosted ---------- */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("../fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/dm-mono-400.woff2") format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/dm-mono-500.woff2") format("woff2")}
+
+/* ---------- tokens: one shade per role (palette table in COMPONENTS.md) ---------- */
+:root{
+  /* surfaces */
+  --paper:#F6F4EE;          /* the page */
+  --paper-2:#EEEAE1;        /* soft ground: alternate sections, footer, frame feet, drawn examples */
+  --card:#FFFFFF;           /* cards, panels and controls on paper */
+  --graphite:#15181D;       /* the band (header, covers, home hero) and dark cards; the same value as --ink */
+  --graphite-2:#1F2A33;     /* a raised surface on graphite: chips, hovers, cards inside a dark scope */
+  --teal-pale:#E6F7F3;      /* teal wash: contact box, calculator result, current contents item, plan refresh */
+  --grey-pale:#EEF1F4;      /* neutral chip, code, the source node of the graph */
+  /* text */
+  --ink:#15181D;            /* text on paper, 16.2:1 */
+  --ink-2:#334155;          /* the one secondary text grey on paper, 9.4:1 on paper, 8.6:1 on --paper-2 */
+  --on-dark:#F2F4F7;        /* text on graphite, 16.5:1 */
+  --on-dark-2:#C9D1DB;      /* the one secondary text grey on graphite, 11.6:1 */
+  /* lines */
+  --hair:#E2E6EB;           /* hairline on paper */
+  --edge:#CFD6DE;           /* control border on paper: outline buttons, tabs, steps, chips */
+  --teal-line:#BFE7DE;      /* border of a teal-wash box */
+  --graphite-line:#2C3644;  /* hairline on graphite */
+  --graphite-edge:#4B5564;  /* control border on graphite */
+  /* colour */
+  --teal:#0A6B62;           /* deep teal: links, actions, labels and focus on paper, 5.8:1 */
+  --brand:#17F1D7;          /* bright teal: on graphite (12.4:1), or as a fill (primary button, current step, fixed badge) */
+  --brand-h:#5CF5E3;        /* hover of a bright-teal fill */
+  --on-brand:#04201C;       /* text on bright teal, 11.8:1 */
+  --t1:#B42318;             /* Tier 1 and the risky path, 6.1:1 on --t1-pale */
+  --t1-pale:#FEF3F2;
+  --t1-on-dark:#FF9C8A;     /* Tier 1 / risk red on graphite, 8.8:1 on --graphite, 7.2:1 on --graphite-2; the salmon the canvases (belt.js, one-pager.js, hirdmanui-4-6.js) draw */
+  --t2:#93370D;             /* Tier 2 and the account path, 6.9:1 on --t2-pale */
+  --t2-pale:#FFF4E0;
+  --t2-on-dark:#F5C76B;     /* Tier 2 / account amber on graphite, 11.2:1 on --graphite, 9.2:1 on --graphite-2; the amber belt.js already drew */
+  /* the heat ramp of the home calculator: site.js picks one step from the load (weeks of one analyst's year) and the
+     sliders and the week strip take it; every step is 3:1 or more on white and on the slider track */
+  --heat-1:var(--teal);     /* under a fifth of the year: deep teal, 6.4:1 on white */
+  --heat-2:#9A6A00;         /* amber, 4.7:1 */
+  --heat-3:#C2410C;         /* orange, 5.2:1 */
+  --heat-4:var(--t1);       /* red, 6.6:1 */
+  --heat-5:#7A1D14;         /* deep red: four fifths of the year and more, 10.4:1 */
+  --fig-glyph:#3A424E;      /* only the glyph blocks of assets/img/fig-rec.svg (written out in that file) */
+  /* roles that flip on graphite (.dark, .cover, .gband, .top) */
+  --link:var(--teal);
+  --link-h:var(--ink);
+  --focus:var(--teal);
+  /* legacy names, kept so older page CSS still resolves; each is an alias, never a new shade */
+  --mat:var(--paper-2);
+  --ink-3:var(--ink-2);
+  --ink-solid:var(--on-brand);
+  --hair-2:var(--hair);
+  --edge-2:var(--edge);
+  --teal-dk:var(--ink);
+  --oxide:var(--t1);
+  --oxide-pale:var(--t1-pale);
+  /* depth: one shadow, under the sorting frame and the cookie slip */
+  --shadow:0 1px 2px rgba(21,24,29,.05),0 18px 40px -22px rgba(21,24,29,.22);
+  --shadow-plate:none;
+  --shadow-card:none;
+  /* shape */
+  --r:6px;                  /* buttons, inputs, tabs, chips, small boxes */
+  --r-card:8.4px;           /* cards, panels, figures */
+  --r-box:10.8px;           /* the large boxes: contact box, case, closing offer */
+  /* type */
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* layout */
+  --wrap:1120px;            /* content width (1200 with the side padding of mockup 14a) */
+  --wrap-top:1280px;        /* the header bar */
+  --pad-x:40px;             /* space between the screen edge and the content */
+  --gut:24px;
+  --bleed-inset:8px;        /* phones: how far a near-bleed box (graph stage, case, closing box, belt plate) stays from the screen edge */
+  --measure:34em;           /* the one reading measure: 34em is about 70 characters a line of this face (measured, measure.cjs);
+                               its "ch" is .73em wide, so the old NNch caps ran about 40% long */
+  --sec-y:96px;             /* vertical padding of a section */
+  --top-h:72px;
+  --ease:cubic-bezier(.2,.7,.2,1);   /* the one motion family: this curve and three short durations */
+  --dur-1:150ms;--dur-2:250ms;--dur-3:400ms;
+}
+/* Graphite scope: the header, the top band of a page (.cover, the home .gband) and dark blocks (.dark: the case,
+   Enterprise). Components read the same tokens, so they work on graphite with no extra class. */
+.dark,.cover,.gband,.top{
+  --ink:var(--on-dark);--ink-2:var(--on-dark-2);--ink-3:var(--on-dark-2);
+  --paper:var(--graphite);--paper-2:var(--graphite-2);--mat:var(--graphite-2);--card:var(--graphite-2);
+  --hair:var(--graphite-line);--hair-2:var(--graphite-line);--edge:var(--graphite-edge);--edge-2:var(--graphite-edge);
+  --teal:var(--brand);--teal-pale:var(--graphite-2);--teal-line:var(--graphite-line);
+  --t1:var(--t1-on-dark);--oxide:var(--t1-on-dark);--t1-pale:var(--graphite-2);
+  --t2:var(--t2-on-dark);--t2-pale:var(--graphite-2);
+  --link:var(--brand);--link-h:var(--on-dark);--focus:var(--brand);
+  --btn-bg:transparent;
+  color:var(--ink);
+}
+.dark,.cover,.gband{background:var(--graphite)}
+/* on the band itself links are light and turn bright teal on hover (crumbs, notes); in a dark block they are bright teal */
+.cover,.gband,.top{--link:var(--on-dark);--link-h:var(--brand)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top-h) + 24px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--brand);color:var(--on-brand)}
+img,svg,video,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--link-h)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main:focus{outline:none}
+h1,h2,h3,h4,h5{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3,h4,h5{font-weight:700;letter-spacing:-.015em}
+p,figure,blockquote,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+b,strong{font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--grey-pale);color:var(--ink);padding:1px 6px;border-radius:var(--r);overflow-wrap:anywhere}
+.dark code,.cover code{background:var(--graphite-2)}
+pre{font-family:var(--mono)}
+hr{border:0;border-top:1px solid var(--hair);margin:40px 0}
+.mono{font-family:var(--mono)}
+.nw{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;padding:12px 18px;background:var(--brand);color:var(--on-brand);font-weight:700;text-decoration:none;border-radius:var(--r)}
+.skip:focus{top:12px;color:var(--on-brand);outline-color:var(--on-brand)}
+.wrap{width:min(100% - 2 * var(--pad-x),var(--wrap));margin-inline:auto}
+
+/* ---------- links and buttons ---------- */
+.linkbtn{font:inherit;color:var(--link);background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.linkbtn:hover{color:var(--link-h)}
+/* site.js marks links that leave the site with .ext: a small arrow after the text */
+.ext::after{content:"";display:inline;padding-left:.62em;margin-left:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1 1 9' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1 1 9' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.more{font-weight:600}
+
+/* one radius for buttons, inputs, tabs and chips; the primary action is a bright-teal fill on paper and on graphite */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;font:600 17px/1.2 var(--sans);text-align:center;text-decoration:none;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--ink);background:var(--btn-bg,var(--card));cursor:pointer;transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.btn:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn-pri:hover{background:var(--brand-h);border-color:var(--brand-h);color:var(--on-brand)}
+.btn-ink{background:var(--graphite);border-color:var(--graphite);color:var(--on-dark)}
+.btn-ink:hover{background:var(--graphite-2);border-color:var(--graphite-2);color:var(--on-dark)}
+.btn-sm{min-height:44px;padding:8px 16px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+.btns,.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* ---------- header: the graphite bar ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--graphite);border-bottom:1px solid var(--graphite-line)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:var(--top-h);width:min(100% - 2 * var(--pad-x),var(--wrap-top))}
+.brand{display:flex;align-items:center;min-height:44px;flex:none}
+.brand img{width:130px;height:auto}
+.nav{display:flex;gap:24px;font-size:15px;font-weight:500}
+.nav a{color:var(--ink-2);text-decoration:none;padding:6px 0;white-space:nowrap}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+/* the current page: light and underlined in bright teal, so it is not told by colour alone */
+.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:6px}
+.nav .m-cta{display:none}
+.top-cta{margin-left:auto;display:flex;align-items:center;gap:20px;flex:none}
+.top-cta .btn{white-space:nowrap}
+/* "Try demo" in the bar reads as a text link; in the phone menu its copy is a full outline button */
+.top-cta .btn-sec{min-height:44px;padding:0 2px;border-color:transparent;background:none;font-size:15px;font-weight:600;color:var(--ink)}
+.top-cta .btn-sec:hover{background:none;border-color:transparent;color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.top-cta .btn-pri{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer}
+.burger svg{width:20px;height:20px}
+.burger:hover,.burger[aria-expanded="true"]{border-color:var(--ink);background:var(--graphite-2)}
+
+/* ---------- section heads in 14a terms: [NN] label, h2, text ---------- */
+.sec{position:relative}
+.sec.soft{background:var(--paper-2)}
+.kicker{font:500 15px/1.2 var(--mono);color:var(--teal);letter-spacing:.02em}
+/* section kickers [01]..[07] on the home: grey and 19px, as the user saw them in the approved mockup */
+.sec-h .kicker{font-size:19px;color:var(--ink-2)}
+.sec-h{max-width:780px}
+.sec-h.c{margin-inline:auto;text-align:center}
+.sec-h h2{margin-top:14px;font-size:44px;line-height:1.12;letter-spacing:-.03em}
+.sec-h > h2:first-child{margin-top:0}
+.sec-h p:not(.kicker){margin-top:18px;font-size:19px;color:var(--ink-2);text-wrap:pretty}
+.sec-h p:not(.kicker) + p{margin-top:10px}
+
+/* ---------- chapters, rendered as mockup sections: the margin column becomes the [NN] label line above the h2 ----------
+   .chap > .mg(p.numeral "01", p.k-note) + .bd(h2, content). The numeral shows as "[01]" and the kicker sits beside it;
+   other margin items follow the label (".after" ones drop below the body). */
+.chap{padding:var(--sec-y) 0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}
+.sec:not(.dark,.pale,.soft) + .sec:not(.dark,.pale,.soft) > .chap:not(.flat){border-top:1px solid var(--hair)}
+.chap > .mg{display:contents}
+.chap > .mg > *{grid-column:1 / -1;min-width:0}
+.chap > .mg > .numeral{grid-column:1;grid-row:1}
+.chap > .mg > .k-note{grid-column:2;grid-row:1}
+.chap > .mg:not(:has(> .numeral)) > .k-note{grid-column:1 / -1}
+.chap > .mg > :is(.numeral,.k-note){margin-bottom:14px}
+.chap > .mg > :not(.numeral,.k-note){margin-bottom:24px}
+.chap > .mg > .after,.chap > .mg-end > *{order:1;margin:28px 0 0;max-width:780px}
+.chap > .mg > .wide-only{display:none}
+.chap > .bd{grid-column:1 / -1;min-width:0}
+.chap.tight{padding-bottom:64px}
+.numeral,.k-note{font:500 19px/1.2 var(--mono);color:var(--ink-2);letter-spacing:.02em;margin:0} /* as the home's section kickers (.sec-h .kicker): 19px, grey */
+.numeral::before{content:"["}
+.numeral::after{content:"]"}
+.chap h2,.h2{font-size:44px;line-height:1.12;letter-spacing:-.03em;margin:0 0 18px;max-width:780px;text-wrap:balance}
+.chap .mg h2{font-size:34px;line-height:1.15;max-width:780px}
+.chap h3{font-size:22px;line-height:1.3}
+.lead{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
+.lead + .lead{margin-top:10px}
+.lead b{color:var(--ink);font-weight:600}
+.lead.quiet{color:var(--ink-2)}
+.mnote{font-size:16px;line-height:1.55;color:var(--ink-2);margin-top:18px}
+.mnote:first-child{margin-top:0}
+.mtable{border-top:1px solid var(--hair);font-size:15px}
+.mtable > div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair);color:var(--ink-2)}
+.mtable b{color:var(--ink);font-weight:600}
+.txt{max-width:780px}
+.txt > :is(p,ul,ol,dl,blockquote){max-width:var(--measure)}
+.txt > * + *{margin-top:18px}
+.txt > p,.prose p{text-wrap:pretty}
+.txt p{color:var(--ink-2)}
+/* a body holding several wide components: .stack spaces its children; a lead followed by actions keeps its gap */
+.stack > * + *{margin-top:48px}
+.lead + :is(.ctas,.btns){margin-top:28px}
+.t1{color:var(--t1)}
+.t2{color:var(--t2)}
+
+/* ---------- graphite and pale sections ---------- */
+.sec.dark h2{color:var(--on-dark)}
+.sec.pale{background:var(--paper-2)}
+
+/* ---------- figures ("plates"): a white, bordered card with the caption below, no mat ---------- */
+.plate{margin:40px 0 0}
+.plate > figcaption,.plate-cap{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.plate-no{flex:none;font:500 14px/1.4 var(--mono);color:var(--teal);white-space:nowrap}
+.plate .card-w,.card-w{background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.shot{background:var(--graphite);border:1px solid var(--hair);border-radius:var(--r-card);overflow:hidden}
+.shot img{width:100%}
+.plate > a{display:block;border:1px solid var(--hair);border-radius:var(--r-card);overflow:hidden;background:var(--card)}
+.plate > a:focus-visible{outline-offset:4px}
+.plate > a > img{width:100%}
+.plate > img{width:100%;border:1px solid var(--hair);border-radius:var(--r-card);background:var(--card)}
+/* .bleed once pulled a plate across the margin column; there is no margin column now, so it is the body width */
+.bleed{margin-left:0;width:auto}
+/* a figure holding a graphite screen (canvas, dark component) */
+.plate.ink-plate{background:var(--graphite);color:var(--on-dark);padding:20px 20px 16px;border-radius:var(--r-card);--focus:var(--brand)}
+.plate.ink-plate > figcaption{color:var(--on-dark-2)}
+.plate.ink-plate .plate-no{color:var(--brand)}
+/* a wide drawing scrolls sideways inside its frame on narrow screens */
+.hscroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.hscroll > :is(svg,img){max-width:none}
+.scroll-hint{display:none;margin-top:10px;font-size:14.5px;color:var(--ink-2)}
+
+/* ---------- cabinet: the tabs and the panel focus ring (the animated screens: pages/home.css, pages/cabinet.css) ---------- */
+.cab-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.cab-tabs [role=tab]{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--card);color:var(--ink-2);font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap;transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease)}
+.cab-tabs [role=tab] .tn{display:none}
+.cab-tabs [role=tab]:hover{border-color:var(--ink);color:var(--ink)}
+.cab-tabs [role=tab][aria-selected=true]{background:var(--graphite);border-color:var(--graphite);color:var(--on-dark)}
+.cab-tabs [role=tab][aria-selected=true]:focus-visible{outline-color:var(--teal)}
+.cab-p{margin:0}
+.cab-p:focus-visible{outline-offset:4px}
+
+/* ---------- page cover: the graphite band at the top of every inner page and article ---------- */
+.cover{position:relative;overflow:hidden;isolation:isolate;padding:56px 0 110px}
+.cover > .wrap{position:relative;z-index:1}
+/* the redacted record lines at the band's right edge: barely visible, never over the text, gone below 1280px */
+.cover::after,.gband::after,.fig-rec{content:"";position:absolute;z-index:0;right:-60px;bottom:0;width:300px;height:560px;background:url("../img/fig-rec.svg") no-repeat 0 0 / 300px 560px;opacity:.18;pointer-events:none}
+.gband{position:relative;overflow:hidden;isolation:isolate}
+.gband > .wrap{position:relative;z-index:1}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 0;font-size:15px;color:var(--ink-2)}
+/* the "/" belongs to the item before it, so a long last crumb that wraps never leaves it alone on a line */
+.crumbs li{min-width:0}
+.crumbs li:not(:last-child)::after{content:"/";margin:0 10px;color:var(--ink-2)}
+.crumbs a,.crumbs [aria-current]{display:inline-block;padding:4px 0}
+.crumbs a{color:var(--link)}
+.crumbs [aria-current]{color:var(--ink-2)}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:34px}
+.mast:first-child{margin-top:0}
+.mast-name{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:.01em;color:var(--teal)}
+.mast-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--ink-2)}
+/* a legal page puts its h1 in the masthead */
+h1.mast-name,.mast-name:is(h1){flex-basis:100%;font-size:54px;line-height:1.08;letter-spacing:-.032em;font-weight:800;color:var(--ink);max-width:900px}
+.cover-g{margin-top:14px}
+.cover-g > .bd{min-width:0;max-width:900px}
+.cover-g > .mg{min-width:0;max-width:760px;margin-top:36px}
+.cover-g > .mg .mnote{color:var(--ink-2)}
+.cover h1,.h1{font-size:54px;line-height:1.08;letter-spacing:-.032em;font-weight:800;max-width:900px;text-wrap:balance}
+.hl{color:var(--teal)}
+/* Plus Jakarta Sans draws its comma with a ~0.11em left side bearing; in display headings (h1, large h2) that reads as "word , word". Wrap such commas: <span class="cm">,</span>. Not for body text. */
+.cm{margin-left:-.08em}
+.cover .lead{margin-top:24px;font-size:20px;line-height:1.6;max-width:var(--measure)}
+.cover .ctas,.cover .btns{margin-top:36px}
+
+/* ---------- lists ---------- */
+/* ul.dash: a small teal dot before each item (the ticks of 14a) */
+.dash{display:grid;gap:8px;color:var(--ink-2)}
+.dash > li{padding-left:26px;position:relative}
+.dash > li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:4px;background:var(--teal)}
+.dash b{color:var(--ink)}
+/* numbered rows: ol.steps > li > b + span; the number in a bright-teal square */
+.steps{counter-reset:s;display:grid;gap:18px}
+.steps > li{counter-increment:s;position:relative;padding-left:56px;min-height:38px}
+.steps > li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r);background:var(--brand);color:var(--on-brand);font:800 17px/1 var(--sans)}
+.steps > li > b{display:block;color:var(--ink)}
+.steps > li > span{display:block;color:var(--ink-2);max-width:var(--measure)}
+/* step cards (How to start): ol.flow > li.step > p.sn + h3 + p.d + .rows + p.when */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:48px}
+.flow > .step{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;row-gap:0;align-content:start;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);padding:28px 26px 24px}
+.flow > .step > *{grid-column:1 / -1}
+.sn{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r);background:var(--brand);color:var(--on-brand);font:800 18px/1 var(--sans)}
+.step h3{align-self:center;font-size:23px;letter-spacing:-.02em;line-height:1.25}
+.flow > .step > .sn{grid-column:1;grid-row:1}
+.flow > .step > h3{grid-column:2;grid-row:1}
+.step .d{margin-top:12px;color:var(--ink-2);font-size:17px;line-height:1.55}
+.step > .rows{margin-top:18px}
+.when{display:flex;gap:8px;align-items:flex-start;align-self:end;margin-top:0;padding-top:16px;font-size:15px;font-weight:600;color:var(--teal)}
+.when svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none;margin-top:3px}
+/* key and value rows (a drawn example, a record): a soft box of mono rows */
+.rows{align-self:start;border:1px solid var(--hair);border-radius:var(--r);background:var(--paper-2);padding:4px 14px;font:400 14.5px/1.45 var(--mono);color:var(--ink-2)}
+.rows > div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;min-height:36px;border-top:1px solid var(--hair)}
+.rows > div:first-child{border-top:0}
+.rows b{color:var(--ink);font-weight:500}
+.rows .mono{font-size:14.5px}
+
+/* ---------- tags and chips ---------- */
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--r);font:600 14px/1.2 var(--sans);white-space:nowrap}
+.tag.t1{color:var(--t1);background:var(--t1-pale)}
+.tag.t2{color:var(--t2);background:var(--t2-pale)}
+.tag.nz{color:var(--ink-2);background:var(--grey-pale)}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:var(--r);border:1px solid var(--edge);background:var(--card);color:var(--ink-2);font:500 14.5px/1.2 var(--sans);text-decoration:none;white-space:nowrap}
+.chip.c1{color:var(--t1);border-color:transparent;background:var(--t1-pale)}
+.chip.c2{color:var(--t2);border-color:transparent;background:var(--t2-pale)}
+.chip.ct{color:var(--teal);border-color:var(--teal-line);background:var(--teal-pale)}
+.chip.cn{color:var(--ink-2)}
+a.chip{min-height:36px}
+a.chip:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- figures, quotes with sources, cards, columns, plans ---------- */
+/* a row of figures: dl.figs > div > dt + dd (only figures the original states), divided by hairlines */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.figs > div{padding:6px 28px 6px 0;min-width:0}
+.figs > div + div{padding-left:28px;border-left:1px solid var(--hair)}
+.figs dt{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.figs dd{margin-top:8px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+/* figures with their source: .cites > figure > p.num + (blockquote | p.txt) + figcaption > a */
+.cites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px;border-top:1px solid var(--hair)}
+.cites figure{padding:34px 34px 0 0;display:flex;flex-direction:column;min-width:0}
+.cites figure + figure{padding-left:34px;border-left:1px solid var(--hair)}
+.cites .num{font-size:60px;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.cites blockquote,.cites .txt{margin-top:18px;font-size:18px;line-height:1.55;color:var(--ink-2)}
+.cites figcaption{margin-top:auto;padding-top:16px;font-size:15px;font-weight:600}
+/* cards: a few equal white cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);padding:28px 26px 24px;display:flex;flex-direction:column;min-width:0}
+.card h3{font-size:22px;line-height:1.3;margin-bottom:10px}
+.card p{color:var(--ink-2)}
+.card p + p{margin-top:10px}
+.card .act{margin-top:auto;padding-top:16px}
+.card.dark{background:var(--graphite);border-color:var(--graphite)}
+/* two columns under one hairline */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;border-top:1px solid var(--hair);padding-top:36px}
+.cols > div{min-width:0}
+.cols h3{font-size:22px;letter-spacing:-.015em;margin-bottom:8px}
+.cols p{color:var(--ink-2);font-size:17px}
+.cols p + .dash{margin-top:12px}
+.cols .dash{font-size:17px}
+/* plans: .plans > article.plan (h3, p.ref, p.what, ul > li[.hi]); .plan.dark for Enterprise */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.plan{background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);padding:32px 30px;display:flex;flex-direction:column;min-width:0}
+.plan h3{font-size:26px;letter-spacing:-.02em;font-weight:800;line-height:1.15}
+.plan .ref{align-self:flex-start;display:inline-flex;align-items:center;min-height:30px;margin-top:10px;padding:0 12px;border-radius:var(--r);background:var(--teal-pale);color:var(--teal);font-size:15px;font-weight:600}
+.plan .what{margin-top:16px;color:var(--ink-2);font-size:17px;line-height:1.55;max-width:var(--measure)}
+.plan ul{display:grid;gap:8px;margin-top:20px;padding-top:20px;border-top:1px solid var(--hair);font-size:16.5px}
+.plan li{position:relative;padding-left:26px;color:var(--ink-2)}
+.plan li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:4px;background:var(--teal)}
+.plan li.hi{color:var(--ink);font-weight:700}
+.plan.dark{background:var(--graphite);border-color:var(--graphite)}
+.plan.dark .ref{background:var(--graphite-2);color:var(--brand)}
+
+/* ---------- questions: .qa > details#id > summary + div.a > p ---------- */
+.qa details{border-bottom:1px solid var(--hair)}
+.qa details:first-child{border-top:1px solid var(--hair)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;min-height:44px;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";width:9px;height:9px;flex:none;margin-right:4px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-3px) rotate(45deg);transition:transform var(--dur-1) var(--ease)}
+.qa details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.qa summary:hover{color:var(--teal)}
+.qa .a{padding:0 48px 24px 0;max-width:calc(34em + 48px);color:var(--ink-2);font-size:17px;display:grid;gap:12px}
+
+/* ---------- tables: .tscroll[role=region][tabindex=0][aria-label] > table.table ---------- */
+.tscroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.tscroll:focus-visible{outline-offset:3px}
+.table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.table th,.table td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--hair)}
+.table tr:last-child > :is(th,td){border-bottom:0}
+.table thead th{font-weight:700;color:var(--ink);background:var(--paper-2);white-space:nowrap}
+.table tbody th{font-weight:600;color:var(--ink)}
+.table td{color:var(--ink-2)}
+.table .fr{font-family:var(--mono);font-size:14px;color:var(--ink)}
+.table .yes{color:var(--ink);font-weight:600}
+.table .no{color:var(--ink-2)}
+.table ul{display:grid;gap:4px}
+
+/* ---------- prose: legal pages and long text ---------- */
+.prose{max-width:var(--measure);font-size:18px;line-height:1.7;color:var(--ink-2)}
+.prose > * + *{margin-top:1em}
+.prose :is(h2,h3,h4,b,strong){color:var(--ink)}
+.prose h2{font-size:30px;line-height:1.2;letter-spacing:-.025em;margin-top:1.8em}
+.prose h3{font-size:22px;line-height:1.3;margin-top:1.6em}
+.prose h4{font-size:18px;margin-top:1.4em}
+.prose :is(h2,h3,h4) + *{margin-top:.6em}
+.prose ul{list-style:disc;padding-left:1.3em;display:grid;gap:.4em}
+.prose ol{list-style:decimal;padding-left:1.4em;display:grid;gap:.4em}
+.prose li::marker{color:var(--teal)}
+.prose blockquote{padding-left:20px;border-left:2px solid var(--teal)}
+.prose pre{overflow-x:auto;padding:16px 18px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r);font-size:14px;line-height:1.6}
+
+/* ---------- back cover: talk to an analyst in a teal-wash box, the email drawn as a mail card ---------- */
+.sec.pale.back{background:none}
+.back-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:start;margin:24px auto 112px;padding:60px;background:var(--teal-pale);border:1px solid var(--teal-line);border-radius:var(--r-box)}
+.back-t{min-width:0}
+.back h2{font-size:48px;letter-spacing:-.035em;line-height:1.08}
+.back .lead{margin-top:18px;color:var(--ink-2)}
+.big-mail{display:inline-block;margin-top:24px;font-size:24px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:5px;overflow-wrap:anywhere}
+.big-mail:hover{color:var(--teal)}
+.back .try{margin-top:20px;color:var(--ink-2);font-size:16px;max-width:var(--measure)}
+.mail{min-width:0;background:var(--card);border:1px solid var(--teal-line);border-radius:var(--r-card);padding:28px 30px}
+.mail h3{font-size:22px;letter-spacing:-.015em}
+.mail .note{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.mail-draft{margin:18px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.mail-draft .f{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;font-size:15px}
+.mail-draft .f + .f{border-top:1px solid var(--hair)}
+.mail-draft .k{color:var(--ink-2)}
+.mail-draft .v{font-family:var(--mono);font-size:14.5px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.sendrow{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding-top:18px;border-top:1px solid var(--hair)}
+.sendrow .btn{flex:none;white-space:nowrap}
+.consent{font-size:14.5px;color:var(--ink-2);max-width:26ch}
+/* the action column instead of the mail card (.back-g > .back-t + .back-act): the address and the buttons */
+.back-act{min-width:0;align-self:end}
+.back-act .big-mail{margin:0 0 20px}
+.back-act .btns{flex-direction:column;align-items:stretch}
+
+/* ---------- footer ---------- */
+.foot{background:var(--paper-2);border-top:1px solid var(--hair);padding:60px 0 36px;font-size:16px;color:var(--ink-2)}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.fg > div:first-child{min-width:0}
+.fg > ul{display:grid;gap:2px;align-content:start}
+.fg .brand{width:max-content}
+.fg .brand img{width:130px}
+.fg p{margin-top:14px;max-width:320px}
+.fg ul a{display:inline-block;padding:4px 0;color:var(--ink-2);text-decoration:none}
+.fg ul a:hover{color:var(--ink);text-decoration:underline}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink-2);display:grid;gap:6px}
+.legal a,.legal .linkbtn{color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1px}
+.legal a:hover,.legal .linkbtn:hover{color:var(--ink)}
+@media (pointer:coarse){
+  .fg ul{gap:0}
+  .fg ul a{padding:10px 0}
+  .legal a,.legal .linkbtn{display:inline-block;padding:11px 0}
+  /* touch: a link standing alone gets a 44px target; inline padding grows the hit area without moving the text */
+  .crumbs a,.crumbs [aria-current]{padding:11px 0}
+  .mnote a,.cites figcaption a,.back .try a{padding-block:13px}
+  .big-mail{padding-block:4px}
+  :where(a.more){padding-block:12px}
+  a.chip{position:relative}
+  a.chip::after{content:"";position:absolute;inset:-5px -1px}
+  main .linkbtn{padding-block:8px;margin-block:-8px}
+}
+
+/* ---------- cookie slip (site.js injects it) ---------- */
+.cc{position:fixed;left:20px;bottom:20px;z-index:120;width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:var(--r-box);box-shadow:var(--shadow)}
+.cc[hidden]{display:none}
+/* While the slip is open (html.cc-open; site.js keeps --cc-h at its live height) a focused element scrolls clear of it,
+   and the page ends with room for it, so the footer's last links can scroll above it (WCAG 2.4.11) */
+html.cc-open{scroll-padding-bottom:calc(var(--cc-h) + 24px)}
+html.cc-open .foot::after,html.cc-open body:not(:has(.foot))::after{content:"";display:block;height:var(--cc-h)}
+.cc .ph{display:block;padding:18px 22px 14px;border-bottom:1px solid var(--hair);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.cc .cc-body{padding:16px 22px 20px}
+.cc h2{font-size:19px;font-weight:700}
+.cc [data-view="settings"] h2{display:none}
+.cc p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.cc .cc-body > p:first-child{margin-top:0}
+.cc .cc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px}
+.cc [data-view="settings"] > .cc-acts{position:sticky;bottom:0;z-index:1;margin:18px -22px -20px;padding:14px 22px 20px;background:var(--card);border-top:1px solid var(--hair)}
+.cc .cc-acts .btn{flex:1 1 auto}
+.cc .cc-link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--link);font:600 15px/1 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cc .cc-link:hover{color:var(--link-h)}
+.cc-cats{display:grid;margin-top:14px;border-top:1px solid var(--hair)}
+.cc-cat{padding:12px 0;border-bottom:1px solid var(--hair)}
+.cc-cat .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cc-cat h3{font-size:16px;font-weight:700}
+.cc-cat p{margin-top:6px;font-size:14px}
+.cc-cat .on{font-size:14px;font-weight:600;color:var(--teal)}
+.sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--ink-2);min-height:44px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:42px;height:24px;border-radius:999px;border:1.5px solid var(--ink-2);background:var(--card);position:relative;transition:background-color var(--dur-1) var(--ease)}
+.sw .tr::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--ink-2);transition:transform var(--dur-1) var(--ease)}
+.sw input:checked + .tr{background:var(--teal);border-color:var(--teal)}
+.sw input:checked + .tr::after{transform:translateX(18px);background:var(--card)}
+.sw:hover .tr{border-color:var(--ink)}
+.sw:hover input:checked + .tr{background:var(--ink);border-color:var(--ink)}
+.sw input:focus-visible + .tr{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ---------- a phone card table (opt-in): table.table.t-cards with td[data-label]; rows become cards below 640px ---------- */
+@media (max-width:640px){
+  .t-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .t-cards,.t-cards tbody,.t-cards tr,.t-cards td,.t-cards tbody th{display:block}
+  .t-cards tr{padding:14px 16px;border-bottom:1px solid var(--hair)}
+  .t-cards tr:last-child{border-bottom:0}
+  .t-cards :is(td,tbody th){padding:4px 0;border:0}
+  .t-cards td[data-label]::before{content:attr(data-label);display:block;font-size:14px;font-weight:600;color:var(--ink)}
+}
+
+/* ---------- responsive ---------- */
+/* the bar folds into Menu before its links and the two actions would crowd: with nine links the bar needs 1275px,
+   which it has from a 1360px screen (20 Dec, "Compare" added) */
+@media (max-width:1359px){
+  .top .wrap{position:relative;gap:20px}
+  .top .nav{display:none}
+  .burger{display:inline-flex}
+  .top .nav.open{display:flex;position:absolute;left:calc(-1 * var(--pad-x));right:calc(-1 * var(--pad-x));top:100%;flex-direction:column;gap:0;padding:6px var(--pad-x) 24px;background:var(--graphite);border-top:1px solid var(--graphite-line);border-bottom:1px solid var(--graphite-line);max-height:calc(100vh - var(--top-h));max-height:calc(100dvh - var(--top-h));overflow-y:auto}
+  .top .nav.open a:not(.m-cta){padding:13px 0;font-size:18px;color:var(--on-dark);border-bottom:1px solid var(--graphite-line)}
+  .top .nav.open a[aria-current]:not(.m-cta){text-underline-offset:5px}
+  .top .nav.open .m-cta{display:flex;margin-top:12px;min-height:52px;font-size:17px}
+  .top .nav.open .m-cta + .m-cta{margin-top:10px}
+  /* the copied bar buttons keep their button colours: .nav a must not reach them */
+  .top .nav.open .m-cta,.top .nav.open .m-cta:hover{text-decoration:none}
+  .top .nav.open .m-cta.btn-pri,.top .nav.open .m-cta.btn-pri:is(:hover,:focus-visible){color:var(--on-brand)}
+  .top .nav.open .m-cta:not(.btn-pri){color:var(--on-dark);border-color:var(--graphite-edge);background:transparent}
+  .top .nav.open .m-cta:not(.btn-pri):hover{border-color:var(--on-dark)}
+}
+/* below 1280 the record column would run under headlines and leads (it reaches into the text column), so it goes */
+@media (max-width:1279px){
+  .cover::after,.gband::after,.fig-rec{display:none}
+}
+@media (max-width:1100px){
+  :root{--pad-x:32px;--sec-y:80px}
+  .scroll-hint{display:block}
+  .cites{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .cites figure,.cites figure + figure{padding:26px 0 0;border-left:0}
+  .cites figure + figure{margin-top:26px;border-top:1px solid var(--hair)}
+  /* tablets: two cards side by side, the third (Enterprise) across both columns under them */
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .plans > .plan:last-child:nth-child(odd){grid-column:1 / -1}
+  .back-g{grid-template-columns:minmax(0,1fr);gap:36px;padding:44px}
+  .mail,.back-act{max-width:560px}
+  .fg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fg > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  :root{--pad-x:20px;--sec-y:72px}
+  .cover{padding:40px 0 72px}
+  .mast{margin-top:26px}
+  .cover h1,.h1,h1.mast-name{font-size:38px}
+  .cover .lead{font-size:18px}
+  .chap h2,.h2,.sec-h h2{font-size:32px}
+  .chap .mg h2{font-size:28px}
+  .sec-h p:not(.kicker){font-size:18px}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs > div,.figs > div + div{padding:18px 12px 18px 0;border-left:0}
+  .cols{grid-template-columns:minmax(0,1fr);gap:28px}
+  .back-g{padding:28px 20px;gap:28px;margin-bottom:72px}
+  .back h2{font-size:34px}
+  .sendrow{flex-direction:column;align-items:flex-start}
+  .mail-draft .f{grid-template-columns:minmax(0,1fr);gap:2px}
+  .btn{white-space:normal}
+  /* A label that wraps keeps its icon beside its words: the icon flows inline on the first line and the lines centre as
+     one block (in a flex button the wrapped label takes the whole width and leaves the icon alone at the edge).
+     The block padding keeps a one-line button at its 52px (44px small) height: (height - 3px border - 1.2em line) / 2. */
+  .btn:has(> svg){display:inline-block;padding-block:calc((52px - 3px - 1.2em) / 2)}
+  .btn-sm:has(> svg){padding-block:calc((44px - 3px - 1.2em) / 2)}
+  .btn:has(> svg) > svg{display:inline-block;vertical-align:-.2em;margin-right:10px}
+  .btn:has(> svg) > span{display:inline}
+}
+@media (max-width:640px){
+  :root{--top-h:64px;--sec-y:64px}
+  body{font-size:17px}
+  .brand img{width:112px}
+  .top .wrap{gap:12px}
+  .top-cta{gap:10px}
+  .top-cta .btn-sec{display:none}
+  .top-cta .btn-pri{padding:0 14px}
+  /* the word goes out of sight, not out of the button: it stays the button's name ("Menu") for screen readers and voice */
+  .burger .lbl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .burger{padding:0 11px}
+  .lead{font-size:17.5px}
+  .cover{padding:28px 0 56px}
+  .cover h1,.h1,h1.mast-name{font-size:34px;letter-spacing:-.028em}
+  .chap h2,.h2,.sec-h h2{font-size:29px}
+  .plate > figcaption{flex-direction:column;gap:2px;font-size:15px}
+  /* the tab strip scrolls sideways on a phone; a functional fade at the right edge says there is more (site.js drops it at the end) */
+  .cab-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad-x));padding:2px var(--pad-x) 4px;scroll-padding-inline:var(--pad-x)}
+  .cab-tabs::-webkit-scrollbar{display:none}
+  .cab-tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  .cab-tabs.at-end{-webkit-mask-image:none;mask-image:none}
+  /* one crumb line: a long current title shrinks to an ellipsis (the h1 right below gives it in full) */
+  .crumbs{flex-wrap:nowrap}
+  .crumbs li{flex:none}
+  .crumbs li:last-child{flex:1 1 auto}
+  .crumbs li:last-child > span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .steps > li{padding-left:50px}
+  .qa summary{font-size:18.5px;padding:16px 0}
+  .qa .a{padding-right:0;font-size:16.5px}
+  .ctas .btn,.btns .btn{flex:1 1 100%}
+  .card,.plan,.flow > .step{padding:24px 20px 22px}
+  .mail{padding:22px 18px 20px}
+  .mail-draft .f{font-size:15px}
+  .sendrow{align-items:stretch}
+  .sendrow .btn{width:100%}
+  .consent{max-width:none}
+  .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+  .fg > ul:last-child{grid-column:1 / -1}
+  .cc{left:10px;right:10px;bottom:10px;width:auto;max-height:calc(100vh - 20px)}
+  .cc .cc-acts .btn{flex:1 1 40%}
+  .plans{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
+  /* a figure such as "243 days" may break between number and unit under user text spacing (WCAG 1.4.12) */
+  .cites .num{white-space:normal}
+}
+/* narrow phones: logo, primary button and Menu stay on one row down to 360px; below it the button lives in Menu */
+@media (max-width:400px){
+  :root{--pad-x:16px}
+  .brand img{width:100px}
+  .top-cta .btn-pri{padding:0 12px;font-size:14.5px}
+  .cover h1,.h1,h1.mast-name{font-size:31px}
+  .back-g{padding:24px 16px}
+  .mail{padding:20px 16px 18px}
+  /* the cookie slip docks to the bottom edge, compact, so the first screen stays readable behind it */
+  .cc{left:0;right:0;bottom:0;width:auto;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);border-width:1px 0 0;border-radius:var(--r-box) var(--r-box) 0 0}
+  .cc .ph{padding:12px 16px 0;border-bottom:0;font-size:16px}
+  .cc .cc-body{padding:6px 16px 12px}
+  .cc p{margin-top:6px;font-size:14px;line-height:1.45}
+  .cc .cc-acts{gap:6px 10px;margin-top:10px}
+  .cc .cc-acts .btn{flex:1 1 auto;padding:0 12px}
+  .cc [data-view="settings"] > .cc-acts{margin:12px -16px -12px;padding:10px 16px 12px}
+  .cc-cats{margin-top:10px}
+  .cc-cat{padding:8px 0}
+}
+@media (max-width:359px){
+  .top-cta .btn-pri{display:none}
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ds-allow-hardcode:end */

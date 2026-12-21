@@ -1,0 +1,77 @@
+/* Methodology, v7 (mockup 14a): eighteen questions in four groups, then the common questions and the closing offer.
+   Layout comes from doc.css (graphite cover, reading column, contents card). This file draws the intro that opens the
+   reading column and its note, the group heads, each question (its [NN] number in teal mono above it, "How we do it",
+   the red flags as a white card), the contents card's group labels, and the closing offer's action column.
+   Every colour is a site.css token; red (--t1) marks the red flags only: they are the risky answers. */
+/* ds-allow-hardcode:start (geometry on the site.css px scale) */
+
+/* ---------- cover ---------- */
+.meth .cover h1{max-width:15em}
+
+/* ---------- the intro and its note open the reading column ---------- */
+.m-intro{max-width:none}
+.m-intro .first{font-size:21px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.m-aside{margin-top:32px}
+.m-note{padding:20px 24px;background:var(--teal-pale);border:1px solid var(--teal-line);border-radius:var(--r-card);font-size:16.5px;line-height:1.55;color:var(--ink)}
+
+/* ---------- contents card: four groups with their questions ---------- */
+.toc-q a.g{display:block;padding:12px 8px 6px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+.toc-q > details > ol > li:first-child > a.g{padding-top:6px}
+.toc-q a.g:hover{background:var(--paper-2)}
+.toc-q a.g.on{background:var(--teal-pale)}
+.toc-q li li a{font-size:14.5px}
+
+/* ---------- groups ---------- */
+.doc-body > section{margin-top:96px}
+.doc-body > section:first-child{margin-top:0}
+.m-grp > h2,.m-faq > h2{font-size:36px;line-height:1.12;letter-spacing:-.03em;max-width:20ch}
+
+/* ---------- a question: [NN], the question, how we do it, the red flags ---------- */
+.q{padding:40px 0 44px;border-bottom:1px solid var(--hair)}
+.m-grp > h2 + .q{margin-top:28px;border-top:1px solid var(--hair)}
+.q-n{display:block;margin-bottom:12px;font:500 15px/1.2 var(--mono);letter-spacing:.02em;color:var(--teal)}
+.q-n::before{content:"["}
+.q-n::after{content:"]"}
+.q-b{min-width:0}
+.q h3{font-size:24px;line-height:1.3;letter-spacing:-.018em}
+.q-label{margin-top:22px;font-size:15px;font-weight:700;color:var(--teal)}
+.q-how{margin-top:10px;gap:10px;font-size:17px;line-height:1.6;max-width:var(--measure)}
+.q-flags{margin-top:28px;padding:20px 24px 22px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.q-flags .ph{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--t1)}
+.q-flags .flag-ic{display:inline-flex;width:18px;height:18px;flex:none}
+.q-flags .flag-ic svg{width:18px;height:18px}
+.q-flags ul{display:grid;gap:8px;margin-top:12px;padding-top:14px;border-top:1px solid var(--hair);font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+.q-flags li{position:relative;padding-left:24px}
+.q-flags li::before{content:"";position:absolute;left:0;top:.74em;width:11px;height:2px;border-radius:1px;background:var(--t1)}
+.q-link{margin-top:22px}
+.m-next{margin-top:40px;padding:18px 24px;background:var(--paper-2);border:1px solid var(--hair);border-radius:var(--r-card);font-size:17px;line-height:1.55;color:var(--ink-2)}
+
+/* ---------- common questions ---------- */
+.m-faq .qa{margin-top:28px}
+
+/* ---------- closing offer: the email button across the column, the two ways to look first under it ---------- */
+.meth .doc-g{padding-bottom:72px}
+.meth .back-act{display:grid;gap:18px;justify-items:stretch}
+.meth .back-act .links{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16.5px}
+/* inline-block, not flex: the .ext arrow (site.js) is an inline ::after and needs a line box */
+.meth .back-act .links a{display:inline-block;padding:10px 0}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .meth .doc-g{padding-bottom:56px}
+}
+@media (max-width:640px){
+  .m-intro .first{font-size:19px}
+  .m-aside{margin-top:24px}
+  .m-note{padding:18px 18px;font-size:16px}
+  .doc-body > section{margin-top:72px}
+  .m-grp > h2,.m-faq > h2{font-size:29px}
+  .q{padding:32px 0 36px}
+  .q h3{font-size:21px}
+  .q-how{font-size:16.5px}
+  .q-flags{padding:18px 18px 20px}
+  .q-flags ul{font-size:16px}
+  .m-next{padding:16px 18px;font-size:16.5px}
+  .meth .back-act .links{flex-direction:column;gap:0}
+}
+/* ds-allow-hardcode:end */

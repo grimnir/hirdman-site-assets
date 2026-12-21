@@ -1,0 +1,66 @@
+/* Hirdman v7: the Compare page (compare/index.html). site.css tokens only.
+   The comparison table, .cmp-tbl: the vendor checklist's table (pages/vendor-checklist.css .vc-tbl) with the client's
+   PDF look: group rows in mono teal, the Hirdman column on the teal wash (the one meaning of the one tint); tablets
+   keep the table (15px type), and below 641px each row becomes a card: the criterion heads it, each cell carries its column name, the Hirdman cell keeps
+   the wash. */
+/* ds-allow-hardcode:start (page geometry on the site.css px scale; every colour is a site.css token) */
+
+/* ---------- 01: the table ---------- */
+.cmp-sh-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.cmp-sh-row h2{margin:0}
+.cmp-sec .tscroll{margin-top:36px}
+.cmp-tbl thead th{font-size:15px}
+.cmp-tbl thead th.hl{color:var(--teal);background:var(--teal-pale)}
+.cmp-tbl tbody th{font-weight:600;color:var(--ink)}
+.cmp-tbl tr.grp th{padding:24px 18px 10px;font:500 15px/1.2 var(--mono);letter-spacing:.02em;color:var(--teal);border-bottom:1px solid var(--hair)}
+.cmp-tbl tbody:first-of-type tr:first-child.grp th{padding-top:16px}
+.cmp-tbl .cmp-crit{width:22%}
+.cmp-tbl td.cmp-them{width:34%;color:var(--ink-2)}
+.cmp-tbl td.cmp-us{color:var(--ink);background:var(--teal-pale);border-bottom-color:var(--teal-line)}
+.cmp-note{margin-top:22px;font-size:15px;line-height:1.55;color:var(--ink-2);max-width:var(--measure)}
+
+/* ---------- 02: the checklist ---------- */
+.cmp-vc .lead{max-width:var(--measure)}
+.cmp-vc .btns{margin-top:32px}
+.cmp-vc .btn svg,.cmp-cover .btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- back cover: the three actions in the second column ---------- */
+.cmp-back .back-t .k-note{margin:0 0 14px}
+.cmp-back .back-act .btns{gap:12px}
+
+/* ---------- responsive ---------- */
+/* 861 to 1100px: the record lines sit at the band's right edge and the one-line h1 (893px) would run into them at
+   about 1024px; keeping it 110px clear lets it wrap (balanced) there instead */
+@media (min-width:861px) and (max-width:1100px){
+  .cmp-cover h1{max-width:calc(100vw - 2 * var(--pad-x) - 110px)}
+}
+/* tablets keep the real table: three columns fit at 641px with 15px type */
+@media (min-width:641px) and (max-width:860px){
+  .cmp-tbl :is(th,td){padding:12px 12px;font-size:15px;line-height:1.45}
+  .cmp-tbl tr.grp th{padding:20px 12px 8px}
+  .cmp-tbl thead th{white-space:normal}
+}
+@media (max-width:640px){
+  .cmp-sec .tscroll{overflow-x:visible}
+  .cmp-tbl thead{display:none}
+  .cmp-tbl,.cmp-tbl tbody{display:block}
+  .cmp-tbl tr{display:block;padding:14px 18px 16px;border-bottom:1px solid var(--hair)}
+  .cmp-tbl tr:last-child{border-bottom:0}
+  .cmp-tbl tr.grp{padding:0}
+  .cmp-tbl tr.grp th{display:block;padding:24px 18px 10px}
+  .cmp-tbl tbody:first-of-type tr:first-child.grp th{padding-top:16px}
+  .cmp-tbl th,.cmp-tbl td{display:block;width:auto;border:0;padding:4px 0}
+  .cmp-tbl tr.grp th{border-bottom:1px solid var(--hair)}
+  .cmp-tbl .cmp-crit,.cmp-tbl td.cmp-them{width:auto}
+  .cmp-tbl tbody th{font-size:17px;line-height:1.4}
+  .cmp-tbl td[data-label]{margin-top:8px}
+  .cmp-tbl td[data-label]::before{content:attr(data-label);display:block;margin-bottom:2px;font:500 14px/1.3 var(--mono);letter-spacing:.02em;color:var(--ink-2)}
+  .cmp-tbl td.cmp-us{padding:10px 12px;border-radius:var(--r)}
+  .cmp-tbl td.cmp-us[data-label]::before{color:var(--teal)}
+}
+@media (max-width:640px){
+  .cmp-sh-row .btn{flex:1 1 100%}
+  .cmp-tbl tr{padding:12px 14px 14px}
+  .cmp-tbl tr.grp th{padding:20px 14px 10px}
+}
+/* ds-allow-hardcode:end */

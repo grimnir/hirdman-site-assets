@@ -1,0 +1,43 @@
+/* Cases (cases/index.html), v7 (mockup 14a). Page layout on top of site.css: one section per case with its sector as
+   the [NN] kicker, the facts as one white card of label and text rows, the 711 figure in deep teal (it counts up once,
+   site.js [data-count]), the shared pattern on graphite, who comes to us on the soft ground, the insider investigation
+   as a white case card (the back cover's action column, .back-act, is in site.css). Every colour is a site.css token. */
+/* ds-allow-hardcode:start (page geometry) */
+
+/* ---------- a case: the facts as a white card of rows ---------- */
+.kv{margin-top:36px;padding:0 28px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.kv > div{display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:var(--gut);padding:18px 0 19px;border-top:1px solid var(--hair)}
+.kv > div:first-child{border-top:0}
+.kv dt{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.65}
+.kv dd{color:var(--ink-2);font-size:17px;line-height:1.6;max-width:var(--measure)}
+.cs-more{margin-top:24px}
+.cs-more a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+/* the 711 figure above the headline, as the home's case shows it (deep teal on paper) */
+.cs-fig{margin-bottom:18px}
+.cs-fig strong{display:block;font-size:clamp(64px,44px + 3vw,88px);font-weight:800;line-height:.95;letter-spacing:-.045em;color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* ---------- what the four cases share, on graphite ---------- */
+.cs-big{font-size:clamp(20px,17px + .6vw,24px);line-height:1.55;max-width:36em}
+.cs-p{margin-top:20px;color:var(--ink-2);max-width:var(--measure)}
+#who .dash{margin-top:14px;max-width:var(--measure)}
+
+/* ---------- 05: the insider investigation as a white case card ---------- */
+.cs-file{margin-top:44px;padding:32px 34px 26px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-box)}
+.cs-file .sector{font-size:15px;color:var(--ink-2)}
+.cs-file h3{margin-top:8px;font-size:clamp(23px,19px + .8vw,28px);letter-spacing:-.02em;line-height:1.25}
+.cs-file .sum{margin-top:14px;color:var(--ink-2);font-size:18px;line-height:1.6;max-width:var(--measure)}
+/* inside the card the facts are plain rows under a hairline, not a second card */
+.cs-file .kv{margin-top:26px;padding:0;background:none;border:0;border-top:1px solid var(--hair);border-radius:0}
+.cs-file .kv > div:first-child{border-top:0}
+.cs-file .cs-more{margin-top:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:640px){
+  .kv{padding:0 18px}
+  .kv > div{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:14px 0 15px}
+  .kv dd{font-size:16.5px}
+  .cs-file{padding:22px 18px 16px;margin-inline:calc(-1 * var(--pad-x) + var(--bleed-inset))}
+  .cs-file .kv{padding:0}
+  .cs-file .sum{font-size:17px}
+}
+/* ds-allow-hardcode:end */

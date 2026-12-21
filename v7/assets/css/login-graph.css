@@ -1,0 +1,100 @@
+/* Login graph, v7 (home [02] and the Reverse check page): one leaked login traced through the reverse-check rounds,
+   option (a) of the graph mockup, approved by the user on 20 Dec 2026.
+   Drawn on a white panel in the 14a palette:
+   - the breach and its identifiers in grey; the step-0 edges are grey dashed hypotheses (.lg-e.th);
+   - the rounds found by the analysis, the admin branch included, in ONE colour: --graph-analysis (.acc);
+   - one red line only, the return arc (.lg-e.bad.ret) from the shop back to "Corporate account", whose node turns
+     red at step 4 (.lg-n.src.hit; login-graph.js toggles .hit from data-hit, the markup ships it on);
+   - the fixes as bright-teal badges (.lg-fx).
+   Markup (either): div.lg-stage > .lg-scroll.hscroll > svg#lg, p.lg-hint, div.lg-legend, .lg-foot(.lg-ctl(.lg-steps, #lg-pause), ol.lg-caps)
+               or the plate one: div.lg-stage > figure.plate.lgp > .lg-wrap.card-w > .lg-scroll > svg#lg (+ hint, legend, figcaption), .lg-foot.
+   The svg and the legend come from the graph_a.py generator.
+   login-graph.js plays the five steps (3.4 s each) when the panel comes into view; Pause/Play and the step buttons
+   take over. Only the current caption shows; the others keep their place so the panel never jumps.
+   ds-allow-hardcode:start (drawn geometry; every colour is a site.css token) */
+
+/* The colour of the analysis: the round edges, their nodes' borders and sub-labels, and the legend sample.
+   Deep teal (--teal, 6.4:1 on the white panel), decided with the user on 20 Dec 2026, so the single red return line
+   (--t1) stays the only danger colour. Not amber: in v7 amber and brown mean Tier 2 (--t2) and the calculator's
+   warning heat (--heat-2). The panel is white on every page; a graph drawn on graphite would take --brand. */
+.lg-stage{--graph-analysis:var(--teal)}
+
+.lg-stage{position:relative;margin-top:48px;padding:26px 28px 20px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.lg-stage .lgp{margin:0}
+.lg-stage .lg-wrap{padding:0;border:0;background:none}
+.lg-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.lg-scroll:focus-visible{outline-offset:6px}
+.lg{display:block;width:100%;height:auto;overflow:visible}
+.lg-col{font:600 14px/1 var(--sans);fill:var(--ink-2)}
+.lg-e{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.lg-e.th{stroke-dasharray:5 6;stroke-width:1.6}
+.lg-e.acc{stroke:var(--graph-analysis)}
+.lg-e.bad{stroke:var(--t1)}
+.lg-e.ret{stroke-width:2.6}
+.ret-l{font:500 13px/1 var(--mono);fill:var(--t1)}
+.lg-n rect{fill:var(--card);stroke:var(--edge);stroke-width:1.5}
+.lg-n.src rect{fill:var(--grey-pale);stroke:var(--ink-2);transition:stroke var(--dur-3) var(--ease),fill var(--dur-3) var(--ease),stroke-width var(--dur-3) var(--ease)}
+.lg-n.src.hit rect{fill:var(--t1-pale);stroke:var(--t1);stroke-width:3}
+.lg-n.acc rect{stroke:var(--graph-analysis)}
+.lg-n.bad rect{fill:var(--t1-pale);stroke:var(--t1)}
+.lg-l{font:400 14px/1 var(--mono);fill:var(--ink)}
+.lg-l.big{font:700 18px/1 var(--sans)}
+.lg-s{font:400 13.5px/1 var(--sans);fill:var(--ink-2)}
+.lg-n.acc .lg-s{fill:var(--graph-analysis)}
+.lg-n.bad .lg-s,.lg-n.src.hit .lg-s{fill:var(--t1)}
+.lg-fx rect{fill:var(--brand)}
+.lg-fx path{fill:none;stroke:var(--on-brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg-fx text{font:700 12px/1 var(--sans);fill:var(--on-brand)}
+/* the five steps: parts of later steps wait faded, edges draw in, hypotheses and the return label fade in
+   (login-graph.js toggles .off) */
+.lg [data-s]{transition:opacity var(--dur-3) var(--ease)}
+.lg .lg-e{transition:stroke-dashoffset .9s var(--ease),opacity var(--dur-3) var(--ease)}
+.lg .lg-e.ret{transition:stroke-dashoffset 1.6s var(--ease),opacity var(--dur-3) var(--ease)}
+.lg .off{opacity:.18}
+.lg .lg-e.off{stroke-dashoffset:1;opacity:.3;stroke:var(--edge)}
+.lg .lg-e.th.off{stroke-dashoffset:0;opacity:0}
+.lg .lg-fx.off,.lg .ret-l.off{opacity:0}
+.lg-hint{display:none;margin-top:10px;font-size:14.5px;color:var(--ink-2)}
+.lgp > figcaption{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:15px;color:var(--ink-2)}
+
+/* the key to the three kinds of line, under the drawing */
+.lg-legend{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.lg-legend span{display:inline-flex;align-items:center;gap:10px}
+.lg-legend svg{flex:none}
+.lgd{fill:none;stroke-width:2}
+.lgd.th{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 6}
+.lgd.acc{stroke:var(--graph-analysis)}
+.lgd.bad{stroke:var(--t1);stroke-width:2.6}
+
+/* step buttons, pause and the caption under the drawing */
+.lg-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.lg-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.lg-steps{display:flex;gap:6px}
+.lg-steps button{width:44px;height:44px;border-radius:var(--r);border:1.5px solid var(--edge);background:var(--card);color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.lg-steps button:hover{border-color:var(--ink)}
+.lg-steps button[aria-current]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.lg-pause{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--card);color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.lg-pause[hidden]{display:none}
+.lg-pause:hover{border-color:var(--ink)}
+.lg-pause svg{width:12px;height:12px;fill:currentColor}
+.lg-caps{display:grid;align-items:center;min-height:54px}
+.lg-caps li{grid-area:1 / 1;visibility:hidden;font-size:17px;line-height:1.5;color:var(--ink);max-width:var(--measure)}
+.lg-caps li.is-cur{visibility:visible}
+.lg-caps li .cn{display:none}
+
+@media (max-width:1100px){
+  .lg-scroll .lg{min-width:1080px}
+  .lg-hint{display:block}
+  .lg-foot{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media (max-width:640px){
+  .lg-stage{margin-top:36px;padding:16px 14px 14px;margin-inline:calc(-1 * var(--pad-x) + var(--bleed-inset))}
+  .lg-legend{flex-direction:column;gap:6px;font-size:14.5px}
+  .lg-caps li{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lg [data-s],.lg .lg-e,.lg .lg-e.ret,.lg-n.src rect,.lg-steps button{transition:none}
+}
+/* ds-allow-hardcode:end */
+/* The svg root, title, desc and groups paint nothing; inherit the text colour instead of the UA black, so audits see a token. */
+svg.lg,.lg-legend svg{fill:currentColor}

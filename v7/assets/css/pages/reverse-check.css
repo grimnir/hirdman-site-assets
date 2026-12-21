@@ -1,0 +1,75 @@
+/* Reverse check (reverse-check/index.html), v7 (mockup 14a). Page layout on top of site.css and login-graph.css: the
+   three "new" passwords as hairline rows beside the dump (a white card), the DBIR quote under the chapter, the four
+   identifiers as one white record card, the five patterns as one white card of [NN] rows, the four gains and the back
+   cover's action column. The graph itself is styled by login-graph.css (kept as the foundation built it). Every colour
+   is a site.css token. */
+/* ds-allow-hardcode:start (page geometry) */
+
+/* ---------- 01: three "new" passwords, the dump, the quote ---------- */
+.rc-cite{max-width:780px;padding-top:22px;border-top:1px solid var(--hair)}
+.rc-cite blockquote{margin:0}
+.rc-cite blockquote p{font-size:18px;line-height:1.55;font-style:italic;color:var(--ink)}
+.rc-cite b{font-style:normal;font-weight:700}
+.rc-cite figcaption{margin-top:10px;font-size:15px;font-weight:600}
+.rc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--gut) 40px;align-items:start;margin-top:40px}
+.rc-three{border-top:1px solid var(--hair)}
+.rc-three li{padding:18px 0 20px;border-bottom:1px solid var(--hair)}
+.rc-three h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.rc-three p{margin-top:6px;color:var(--ink-2);font-size:16.5px;line-height:1.55}
+.plate.rc-dump-p{margin-top:0}
+.rc-dump{padding:20px 22px 8px}
+.rc-dump-h{font-size:15.5px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.rc-rows li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.rc-rows li:last-child{border-bottom:0}
+.rc-rows .r{font-size:15px;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+
+/* ---------- 02: the four identifiers: one white record card, two by two ---------- */
+.rc-ids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.rc-ids > div{padding:24px 28px 26px;min-width:0}
+.rc-ids > div:nth-child(even){border-left:1px solid var(--hair)}
+.rc-ids > div:nth-child(n+3){border-top:1px solid var(--hair)}
+.rc-ids .hi{display:block;font-size:19px;font-weight:500;color:var(--teal);overflow-wrap:anywhere}
+.rc-ids .nm{display:block;margin-top:6px;font-size:15.5px;font-weight:700;color:var(--ink)}
+.rc-ids dd{margin-top:8px;color:var(--ink-2);font-size:17px;line-height:1.55}
+
+/* ---------- 04: the five patterns: one white card, a row per pattern ---------- */
+.ledger{margin-top:36px;padding:0 28px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.ledger > li{display:grid;grid-template-columns:56px minmax(0,15em) minmax(0,1fr);column-gap:var(--gut);align-items:baseline;padding:20px 0 21px;border-top:1px solid var(--hair)}
+.ledger > li:first-child{border-top:0}
+.ledger .k{font:500 15px/1.3 var(--mono);color:var(--teal);letter-spacing:.02em}
+.ledger h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.ledger p{color:var(--ink-2);font-size:17px;line-height:1.55}
+
+/* ---------- 05: four gains, two by two ---------- */
+.rc-gains{margin-top:40px;row-gap:36px}
+
+/* ---------- back cover: the actions in the right column ---------- */
+.back-act .act-h{font-size:17px;font-weight:700;margin-bottom:14px}
+.cta-links{display:grid;gap:2px;margin-top:14px}
+.cta-links a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .rc-g{grid-template-columns:minmax(0,1fr)}
+  .plate.rc-dump-p{margin-top:12px}
+  .rc-ids{grid-template-columns:minmax(0,1fr)}
+  .rc-ids > div:nth-child(even){border-left:0}
+  .rc-ids > div:nth-child(n+2){border-top:1px solid var(--hair)}
+  .ledger > li{grid-template-columns:52px minmax(0,1fr);row-gap:6px}
+  .ledger p{grid-column:2}
+}
+@media (max-width:640px){
+  .rc-three h3{font-size:19px}
+  .rc-dump{padding:16px 16px 6px}
+  .rc-ids > div{padding:18px 18px 20px}
+  .rc-ids .hi{font-size:18px}
+  .ledger{padding:0 18px}
+  .ledger > li{grid-template-columns:44px minmax(0,1fr);column-gap:10px}
+  .ledger h3{font-size:18.5px}
+  .ledger p{font-size:16.5px}
+}
+@media (pointer:coarse){
+  /* a link standing alone gets a 44px target: padding grows the hit area, the same negative margin keeps the layout */
+  .rc-cite figcaption a{padding-block:13px;margin-block:-13px}
+}
+/* ds-allow-hardcode:end */

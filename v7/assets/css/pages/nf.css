@@ -1,0 +1,46 @@
+/* Page not found (404.html and page-not-found/), v7 (mockup 14a): the code as a [404] label in teal mono above the
+   headline, the two actions on the graphite cover, then the main sections as white link cards (a [NN] label, the
+   name, one line, an arrow). Every colour is a site.css token. */
+/* ds-allow-hardcode:start (geometry on the site.css px scale) */
+
+/* the code reads as the band's eyebrow, in the kicker style of 14a */
+.nf-code{font:500 16px/1.4 var(--mono);letter-spacing:.04em;color:var(--teal)}
+.nf-code::before{content:"["}
+.nf-code::after{content:"]"}
+
+/* the main sections */
+.nf-sec > .chap{padding:72px 0 104px}
+.nf-map-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:28px;font-size:15px;line-height:1.4}
+.nf-map-h .hi{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.nf-map-h .r{font:500 14px/1.4 var(--mono);color:var(--ink-2)}
+.nf-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.nf-list li{display:flex;min-width:0;grid-column:span 4}
+/* seven sections (Compare added): four then three, so no tile sits alone on the last row */
+.nf-list:has(> li:nth-child(7):last-child) > li:nth-child(-n+4){grid-column:span 3}
+.nf-list a{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-content:start;gap:12px 14px;min-height:44px;padding:24px 24px 26px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);color:var(--ink);text-decoration:none;transition:border-color var(--dur-1) var(--ease)}
+.nf-list .k{grid-column:1;grid-row:1;font:500 14px/1.4 var(--mono);color:var(--teal)}
+.nf-list .k::before{content:"["}
+.nf-list .k::after{content:"]"}
+.nf-list .t{grid-column:1 / -1;grid-row:2;display:grid;gap:6px}
+.nf-list b{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.nf-list .t > span{font-size:16px;line-height:1.5;color:var(--ink-2)}
+.nf-list svg{grid-column:2;grid-row:1;width:20px;height:20px;color:var(--teal);transition:transform var(--dur-1) var(--ease)}
+.nf-list a:hover{border-color:var(--ink)}
+.nf-list a:hover b{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nf-list a:hover svg{transform:translateX(4px)}
+
+@media (max-width:1100px){
+  .nf-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nf-list li,.nf-list:has(> li:nth-child(7):last-child) > li:nth-child(-n+4){grid-column:auto}
+  /* two columns: an odd last tile takes the whole row */
+  .nf-list li:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .nf-sec > .chap{padding:48px 0 72px}
+  .nf-map-h{margin-bottom:20px}
+  .nf-map-h .hi{font-size:20px}
+  .nf-list{grid-template-columns:minmax(0,1fr);gap:12px}
+  .nf-list a{padding:20px 18px 22px;gap:10px}
+  .nf-list b{font-size:19px}
+}
+/* ds-allow-hardcode:end */

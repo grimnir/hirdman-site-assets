@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15181D">
+<title>Hirdman: Reverse Check Animation</title>
+<meta name="description" content="A 52-second animation: how a reverse check follows one breached record to the linked accounts and a hidden route into a company, and what to fix first.">
+<meta property="og:url" content="https://hirdman.pro/tools/reverse-check-animation.html">
+<meta property="og:title" content="Hirdman: Reverse Check Animation">
+<meta property="og:description" content="A 52-second animation: how a reverse check follows one breached record to the linked accounts and a hidden route into a company, and what to fix first.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hirdman.pro/og/reverse-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Hirdman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hirdman.pro/og/reverse-check.png">
+<link rel="icon" href="https://grimnir.github.io/hirdman-site-assets/v7/images/tild3036-3162-4162-b537-333362616239__android-chrome-192x1.png" type="image/png">
+<link rel="preload" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/css/site.css?v=1">
+<link rel="stylesheet" href="https://grimnir.github.io/hirdman-site-assets/v7/assets/css/pages/rc-animation.css?v=1">
+</head>
+<body class="ra">
+<header class="top ra-top">
+  <div class="wrap">
+    <a class="ra-back" href="https://hirdman.pro/">&larr; Back to Hirdman</a>
+    <div class="top-cta">
+      <a class="btn btn-sec btn-sm" href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a>
+      <a class="btn btn-pri btn-sm" href="https://hirdman.pro/contact">Talk to an analyst</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wrap ra-wrap">
+  <div class="plate ra-plate">
+  <div class="card-w stage" id="stage">
+    <section id="s1">
+      <div class="cap">
+        <span class="kicker"><i>01</i> Hirdman · Breach</span>
+        <h1>The compromised password was changed. Is the risk closed?</h1>
+        <p class="def">A reverse check finds every account linked to one breach, by address, login, nickname or password.</p>
+      </div>
+      <div class="leak corner">
+        <div class="tag">Record from a breach</div>
+        <div class="row"><span>Login</span><code>john.d@aceme.example</code></div>
+        <div class="row"><span>Password</span><code id="pwd">••••••••••••</code></div>
+        <div class="row"><span>Source</span><code>third-party storage</code></div>
+        <button class="ra-btn" id="btn" type="button" tabindex="-1" aria-hidden="true">Change password</button>
+        <div class="badge" id="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Risk closed</div>
+      </div>
+      <div class="compare" id="compare">
+        <div class="cmp cmp-old">
+          <div class="cmp-t">Standard check</div>
+          <div class="cmp-d">One password compromised → it was changed → "risk closed"</div>
+        </div>
+        <div class="cmp cmp-new">
+          <div class="cmp-t">Reverse check</div>
+          <div class="cmp-d">One password compromised → it links to every other account → a path to the company portal</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cap" id="cap2" style="opacity:0">
+      <span class="kicker"><i>02</i> Links</span>
+      <h2>Reverse check: from one record to its links</h2>
+      <p id="sub2"></p>
+    </div>
+    <div class="cap" id="cap3" style="opacity:0">
+      <span class="kicker"><i>03</i> Hidden route</span>
+      <h2>A path that a standard check misses</h2>
+      <p>An employee moved from a previous job and signed up at a shop with a work email and the same password. The shop was breached: the password was accepted at the portal.</p>
+    </div>
+    <div class="cap" id="cap4" style="opacity:0">
+      <span class="kicker"><i>04</i> Protection</span>
+      <h2>What to fix first and whom to protect</h2>
+      <p>Passwords were changed and the incident was closed. But breached databases end up on forums, and new attackers run the reverse check again and return to the company.</p>
+    </div>
+
+    <div class="graph" tabindex="0" role="region" aria-label="Reverse check graph, scrolls sideways on small screens">
+      <svg id="graph" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Graph of linked accounts">
+        <defs>
+          <!-- functional: a knock-out in the stage colour behind labels that sit on an edge, so the line never strikes through the text (flood colour from rc-animation.css) -->
+          <filter id="txthalo" x="-10%" y="-50%" width="120%" height="200%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood/><feComposite in2="d" operator="in" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g id="cam">
+          <g id="edges"></g>
+          <path class="cycle" id="cycle" d="M800 470 Q650 560 515 272" fill="none" opacity="0"></path>
+          <text class="cycle-lbl" id="cycleLabel" x="650" y="552" text-anchor="middle" opacity="0">back to the company: new round</text>
+          <g id="nodes"></g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="ra-hint">Scroll the graph sideways to see every round.</p>
+    <img class="hm-logo" src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo.svg" alt="Hirdman" width="130" height="24">
+
+    <div class="counter" id="counter" aria-live="polite"><span>Accounts</span><b id="count">0</b><span>new data points ≈</span><b id="data">0</b></div>
+
+    <div class="ra-s4">
+      <div class="ra-cards">
+        <div class="ra-card" data-at="40"><div class="num">1</div><h3>Stop password reuse</h3><p>Changing it is not enough: use a unique password for every service. A variant of an old pattern will end up in a dictionary again.</p></div>
+        <div class="ra-card" data-at="41.5"><div class="num">2</div><h3>Second factor and passkeys</h3><p>Passkeys and a second factor on the portal and admin sign-ins. A matching password alone will not open the door, and a short session lifetime and device binding protect against session theft.</p></div>
+        <div class="ra-card" data-at="43"><div class="num">3</div><h3>Close the account</h3><p>The admin and test accounts and accounts from a previous job: disable them or bring them under control before the next round.</p></div>
+      </div>
+      <div class="values" id="values">
+        <span class="pill"><b>Attribution</b>: we link one person's accounts</span>
+        <span class="pill"><b>Smaller blast radius</b>: the path is cut earlier</span>
+        <span class="pill"><b>Priority</b>: what to fix first</span>
+      </div>
+    </div>
+
+    <svg class="cursor" id="cursor" viewBox="0 0 24 28" aria-hidden="true">
+      <path d="M2 2 L2 21 L7 16.4 L10.4 24.6 L13.6 23.2 L10.2 15.2 L17.6 15.2 Z" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+
+    <button class="stage-pause" id="stagePause" type="button" aria-label="Pause animation"><i><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8" fill="currentColor"/><rect x="6" y="1" width="3" height="8" fill="currentColor"/></svg></i><span>Pause</span></button>
+    <div class="veil" id="veil"></div>
+  </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctl" id="play" type="button">Pause</button>
+    <input id="scrub" type="range" min="0" max="52" step="0.01" value="0" aria-label="Seek">
+    <span id="time">00:00 / 00:52</span>
+  </div>
+  <div class="controls">
+    <div class="jumps">
+      <button class="ctl" type="button" data-jump="0">01 Breach</button>
+      <button class="ctl" type="button" data-jump="9.8">02 Links</button>
+      <button class="ctl" type="button" data-jump="27.4">03 Hidden route</button>
+      <button class="ctl" type="button" data-jump="38.4">04 Protection</button>
+    </div>
+  </div>
+
+  <section class="transcript" aria-labelledby="tr-title">
+    <h2 id="tr-title">Text version</h2>
+    <ol>
+      <li>
+        <h3>01. Breach</h3>
+        <p>The breach contains a record with the login john.d@aceme.example and a password that the attacker now knows. The password was replaced and the incident was marked closed. But only one address was checked, and the password is already known to more than the company.</p>
+      </li>
+      <li>
+        <h3>02. Links</h3>
+        <p>From one identifier (an address, a login or a nickname), the reverse check opens new accounts: a previous employer, a personal email, forum accounts. The nickname mutates the same way: john_d, john_d87, johndoe_2025. One account yields 300 to 500 new data points. If a computer has an infostealer, sessions and site assets are taken from the account, and the reverse check reveals even more links.</p>
+        <p>The age of a password does not matter. A password a person has used for years, or a predictable variant like "2025!", is cracked quickly by rule-based brute-force tools. We see this scenario incident after incident.</p>
+      </li>
+      <li>
+        <h3>03. Hidden route</h3>
+        <p>An employee moved from a previous job and signed up at an online shop with a work email and the same password. The shop was breached, and the password worked on the corporate portal. A standard breach check does not show this path. The same happens with vendors: an account on a service, created for a company task such as buying cloud hosting, gets linked to the company even without its email in the registration. The compromise happens at the vendor, not on the main domain.</p>
+      </li>
+      <li>
+        <h3>04. Protection</h3>
+        <p>Passwords were changed and the incident was closed. But breached databases end up on forums, and new attackers run the reverse check again and return to the company. A company usually closes what it knows about: corporate email and known access. Personal notes that mention the company stay open, and an attacker can come back through them.</p>
+        <p>A one-time code does not help if the attacker already works with an issued session. Phishing-resistant sign-in methods (passkeys), a short session lifetime and device binding protect against this.</p>
+        <p>What to do: a unique password for every service; passkeys and a second factor on the portal and admin sign-ins; disable or bring under control the forgotten admin and test accounts and the accounts from a previous job.</p>
+      </li>
+    </ol>
+  </section>
+
+  <p class="note">Illustration. Domains, logins and passwords are fictional (aceme example). "300 to 500 new data points per account" is a benchmark from investigation practice, not a measurement of a specific service.</p>
+</div>
+</main>
+
+<script src="https://grimnir.github.io/hirdman-site-assets/v7/assets/js/pages/rc-animation.js?v=1"></script>
+</body>
+</html>
