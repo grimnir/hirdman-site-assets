@@ -731,6 +731,8 @@ body.t-body,#allrecords,#allrecords.t-records{background:var(--paper)!important}
 #allrecords #hm7-feed-slot .t-feed__parts-switch-btn a:hover{border-color:var(--ink);color:var(--ink)!important}
 #allrecords #hm7-feed-slot .t-feed__parts-switch-btn.t-active a{background:var(--brand);border-color:var(--brand);color:var(--on-brand)!important}
 #allrecords #hm7-feed-slot ul.js-feed-container{display:grid!important;gap:16px;margin:0;padding:0;list-style:none;counter-reset:hm7lib}
+
+#allrecords #hm7-feed-slot ul.js-feed-container:empty{display:none!important}
 #allrecords #hm7-feed-slot .t-feed__post{position:relative;display:block!important;width:auto!important;margin:0!important;padding:20px!important;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);counter-increment:hm7lib;transition:border-color .18s ease}
 #allrecords #hm7-feed-slot .t-feed__post:hover{border-color:var(--edge)}
 #allrecords #hm7-feed-slot .t-feed__post__line-separator{display:none!important}
