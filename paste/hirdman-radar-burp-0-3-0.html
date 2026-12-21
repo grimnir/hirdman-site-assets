@@ -1,0 +1,233 @@
+<style>.t-records [class*="t-feed__post-popup__cover-wrapper"],.t-records .t-feed__post-popup__title-wrapper,.t-records .t-feed__post-popup__date-parts-wrapper,.t-records .t-feed__post-popup__author-wrapper,.t-records .t-feed__post-popup__relevants{display:none!important}</style>
+<div class="hm7 hm7-post" data-hm7-page="post" data-hm7-js="article">
+<div class="art-progress" aria-hidden="true"><i></i></div>
+<div role="main" id="main" tabindex="-1" class="art">
+<article aria-labelledby="z-h1">
+<section class="cover a-hero">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/techlibrary">Tech Library</a></li><li><span aria-current="page">Hirdman Radar 0.3.0: from leak counts to where to start</span></li></ol>
+    <header class="mast">
+    <p class="mast-name">Tech Library</p>
+    <p class="mast-meta"><span>Hirdman Analytics Team</span><span><time datetime="2026-11-29">29 November 2026</time></span></p>
+  </header>
+    <h1 id="z-h1">Hirdman Radar 0.3.0: from leak counts to where to start</h1>
+    <p class="a-lead">Hirdman Radar 0.2.0 told you how many leaked records mention each subdomain. Version 0.3.0 ranks the hosts so you know which one to open first, keeps your triage notes next to the counts, and takes a finding from the table to Repeater and to the report.</p>
+    <p class="a-p">Radar is still a free Burp Suite extension: give it a domain, and it finds the subdomains and shows how many infostealer logs, work emails, breach credentials and breached-database records mention each host, right next to your traffic.</p>
+  </div>
+</section>
+<div class="wrap a-grid">
+<div class="a-cv"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/covers/hirdman-radar-burp-0-3-0.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="high"></div>
+<aside class="a-side" aria-label="Contents">
+<details class="art-toc toc"><summary>On this page</summary>
+        <nav aria-label="On this page"><ol>
+<li><a href="#prioritisewhere-to-start"><span class="tn">01</span><span class="tt">Where to start</span><span class="tk">Prioritize</span></a></li>
+<li><a href="#findsearch-and-filters"><span class="tn">02</span><span class="tt">Search and filters</span><span class="tk">Find</span></a></li>
+<li><a href="#work-the-listtriage-details-and-the-login-page"><span class="tn">03</span><span class="tt">Triage, details and the login page</span><span class="tk">Work the list</span></a></li>
+<li><a href="#reportfrom-the-table-to-the-report"><span class="tn">04</span><span class="tt">From the table to the report</span><span class="tk">Report</span></a></li>
+<li><a href="#inside-burpmenus-hotkeys-and-saved-scans"><span class="tn">05</span><span class="tt">Menus, hotkeys and saved scans</span><span class="tk">Inside Burp</span></a></li>
+<li><a href="#performancelighter-on-large-projects"><span class="tn">06</span><span class="tt">Lighter on large projects</span><span class="tk">Performance</span></a></li>
+<li><a href="#privacystill-only-the-names-you-choose"><span class="tn">07</span><span class="tt">Still only the names you choose</span><span class="tk">Privacy</span></a></li>
+<li><a href="#upgrademoving-from-0-2-0"><span class="tn">08</span><span class="tt">Moving from 0.2.0</span><span class="tk">Upgrade</span></a></li>
+        </ol></nav>
+      </details>
+<p class="proof">Hirdman Radar 0.3.0 · Release · News · Our Tech · November 2026 · <span class="ns-nb">7 min read</span></p>
+<div class="btns">
+<a class="btn btn-pri" href="https://github.com/grimnir/hirdman-radar-burp/releases/latest" target="_blank" rel="noopener">Download the plugin</a>
+<a class="btn btn-sec" href="https://github.com/grimnir/hirdman-radar-burp" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+</aside>
+<div class="art-body">
+<ul class="dash feat">
+<li><b>Start here.</b> Every host gets a rank from P1 to P4, worked out from its counts and its login page.</li>
+<li><b>Search.</b> <code>host:vpn stealer&gt;0 breach&gt;=2025</code> narrows a table of hundreds of hosts in one line.</li>
+<li><b>Triage.</b> A status and a note on each host, kept in the Burp project and never sent anywhere.</li>
+<li><b>Login pages up close.</b> The login page Burp already stored opens under the table and goes to Repeater in one click.</li>
+<li><b>Lighter on large projects.</b> Saved results load in the background, and Add to scope no longer freezes the tab.</li>
+</ul>
+<section class="sec" aria-labelledby="prioritisewhere-to-start">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">01</p><p class="k-note">Prioritize</p><div class="p-refs wide-only"><a href="#plate-1">Fig. 1</a></div></div>
+    <div class="bd">
+      <h2 id="prioritisewhere-to-start">Where to start</h2>
+      <div class="txt"><p>A scan of a large company returns hundreds of subdomains, and the counts alone do not say which one to open first. The new Start here column ranks the hosts from what the row already holds:</p>
+<dl class="ns-points">
+<div><dt>Login page seen in Burp</dt><dd>A VPN, single sign-on or remote access page: 3 points. Another known product such as GitLab, Jira, Jenkins or Zimbra: 2. HTTP auth: 2. A password form: 1.</dd></div>
+<div><dt>Leaked records</dt><dd>Infostealer records: 3. Work emails: 2. Host logins: 1.</dd></div>
+<div><dt>Recency and type</dt><dd>A breach in the last 12 months: 1. The server marking the host as remote access: 2.</dd></div>
+</dl>
+<p>P1 is 7 points or more, P2 is 4 to 6, P3 is 1 to 3. The table opens in this order, hosts in scope first. Hover a cell to see the reasons. The score is worked out in the table and the CSV export only; it is not saved or sent.</p>
+<p>The new Type column shows how important the server finds a subdomain: Remote access, Business systems, API/dev or Other. When a scan finds more hosts than your hourly limit, Check the N most important sends the VPN, sign-on and mail hosts first and leaves the blog and CDN hosts for later.</p>
+<figure class="plate aplate" id="plate-1"><a href="https://static.tildacdn.com/tila3566-6336-4430-b835-653339623132/radar03-1.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3566-6336-4430-b835-653339623132/radar03-1.webp" width="2048" height="1206" alt="The Hirdman Radar tab in Burp: a table of 44 hosts ranked by Start here, with a details panel for the selected host" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 1</span><span>The Hirdman Radar tab after a domain scan: 44 hosts, 6 with leaks, ranked by Start here. The panel below shows the selected host. The domain is hidden.</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="findsearch-and-filters">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">02</p><p class="k-note">Find</p></div>
+    <div class="bd">
+      <h2 id="findsearch-and-filters">Search and filters</h2>
+      <div class="txt"><p>The Search field above the table (Ctrl+F, Cmd+F on macOS) takes plain text or short conditions that must all match: <code>host:vpn</code>, <code>stealer&gt;0</code>, <code>work&gt;=10</code>, <code>scope:in</code>, <code>login:any</code>, <code>status:failed</code>, <code>type:remote</code>, <code>breach&gt;=2025</code>. A query that does not parse turns the field red and says why.</p>
+<p>New Show filters:</p>
+<ul class="dash">
+<li><b>Breach in last 6 / 12 / 24 months.</b> Recent breaches get a soft background in the Latest breach column. Infostealer records often carry no date, so an empty date does not mean an old leak.</li>
+<li><b>Checked more than 7 days ago.</b> Hosts whose last check is older than a week. Check again next to the filter sends them.</li>
+<li><b>Leaks, no traffic yet.</b> Hosts with leaks that you have not touched in Burp.</li>
+<li><b>Leaks + Burp findings</b> (Professional). Hosts that have both leaked records and scanner issues of Medium severity or higher.</li>
+<li><b>Not triaged.</b> Hosts still marked New.</li>
+</ul>
+<p>All domains, the first entry of the domain list, shows one row per domain: hosts, hosts with leaks, High hosts, infostealer records and the date of the last check. On an engagement that covers several companies, it shows which domain to start with without switching the list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="work-the-listtriage-details-and-the-login-page">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">03</p><p class="k-note">Work the list</p></div>
+    <div class="bd">
+      <h2 id="work-the-listtriage-details-and-the-login-page">Triage<span class="cm">,</span> details and the login page</h2>
+      <div class="txt"><p>The Triage column uses Burp Organizer's statuses: New, In progress, Done, Ignored, Reported, plus a note of up to 500 characters. Press F2 on the cell, or set one status on many rows from the menu. Triage stays with the host through new checks, is saved in the Burp project and the JSON export, and never goes to the server, issues or Organizer.</p>
+<p>A panel under the table shows the selected host as plain text you can copy: the counts, the breach sources with their dates, the previous check and the server's description of each finding. Community Edition users now see the finding texts that were only in Professional issues before.</p>
+<p>The Login page tab in the same panel shows the request and response Burp already stored for the host's login page, in Burp's own read-only editors, with password highlighted. Send login page to Repeater opens it in a tab named "Radar: host"; nothing is sent until you click Send. The plugin now also recognizes:</p>
+<ul class="dash">
+<li>GitLab, Jira, Confluence, SonicWall SSL VPN, Sophos, Check Point, VMware Horizon and Zimbra login paths, and Jenkins by its response header;</li>
+<li>redirects to Microsoft Entra ID, Okta and Google, marked as a federated sign-in.</li>
+</ul>
+<p>The plugin never sends anything to the hosts it checks. The login page always comes from traffic Burp already saw.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="reportfrom-the-table-to-the-report">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">04</p><p class="k-note">Report</p><div class="p-refs wide-only"><a href="#plate-2">Fig. 2</a><a href="#plate-3">Fig. 3</a></div></div>
+    <div class="bd">
+      <h2 id="reportfrom-the-table-to-the-report">From the table to the report</h2>
+      <div class="txt"><ul class="dash">
+<li><b>Copy for report.</b> One plain Markdown block per host: counts, risk, findings, dated breach sources, the login page and the check date. Server text is escaped, so it cannot break a report tool.</li>
+<li><b>Export › Targets.</b> <code>hosts.txt</code>, <code>urls.txt</code> and <code>login-pages.txt</code> from the rows on screen, ready for nuclei or httpx.</li>
+<li><b>Export › JSON Lines.</b> One flat object per host for a log store.</li>
+<li><b>Export › Burp report (HTML)</b> (Professional). Burp's own report of the Hirdman Radar issues for the domain on screen.</li>
+</ul>
+<p>The card above the table sums up the domain and lists its top 10 breach sources. The project keeps the totals of the last 20 checks, so the summary can show a trend such as "Infostealer 4 → 9 → 12".</p>
+<figure class="plate aplate" id="plate-2"><a href="https://static.tildacdn.com/tila3139-6330-4638-a132-313335656438/radar03-3.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3139-6330-4638-a132-313335656438/radar03-3.webp" width="2048" height="1121" alt="Burp Target, Site map with three Hirdman Radar issues for one host and the issue advisory" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 2</span><span>Target › Site map: three Hirdman Radar issues for one host. The advisory counts 758 infostealer records and links to the latest scan. The domain is hidden.</span></figcaption>
+</figure>
+<figure class="plate aplate" id="plate-3"><a href="https://static.tildacdn.com/tila3039-6234-4664-a333-636666316161/radar03-4.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3039-6234-4664-a333-636666316161/radar03-4.webp" width="1944" height="1796" alt="Burp HTML report summary listing the Hirdman Radar issues for one domain" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 3</span><span>Export › Burp report (HTML): Burp's report of the Hirdman Radar issues for one domain. The domain is hidden.</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="inside-burpmenus-hotkeys-and-saved-scans">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">05</p><p class="k-note">Inside Burp</p><div class="p-refs wide-only"><a href="#plate-4">Fig. 4</a></div></div>
+    <div class="bd">
+      <h2 id="inside-burpmenus-hotkeys-and-saved-scans">Menus<span class="cm">,</span> hotkeys and saved scans</h2>
+      <div class="txt"><ul class="dash">
+<li><b>A Hirdman Radar menu</b> in Burp's menu bar, with the Private project switch.</li>
+<li><b>Hotkeys</b>, also in the command palette (Ctrl+K): Ctrl+Alt+Shift+R checks the selected hosts, T shows them in the tab, Y finds and checks the domain of the selected host.</li>
+<li><b>Right-click on issues</b> in Target or the Dashboard: check their hosts, or send the login page to Organizer. This works on scanner findings too.</li>
+<li><b>Show saved scan</b> shows the server's last scan of a domain, up to 7 days old, in seconds. It uses none of your hourly limit.</li>
+<li><b>Subdomains from responses.</b> New names found in headers, redirects, Content-Security-Policy and scripts Burp already has are added as Not checked yet. No host is contacted.</li>
+</ul>
+<figure class="plate aplate" id="plate-4"><a href="https://static.tildacdn.com/tila6337-3066-4465-b866-363834383335/radar03-2.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila6337-3066-4465-b866-363834383335/radar03-2.webp" width="2048" height="1217" alt="Burp Settings, Extensions, Hirdman Radar: the plugin's settings with a description under each one" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 4</span><span>Settings › Extensions › Hirdman Radar: every setting now says what it does and what leaves Burp.</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="performancelighter-on-large-projects">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">06</p><p class="k-note">Performance</p></div>
+    <div class="bd">
+      <h2 id="performancelighter-on-large-projects">Lighter on large projects</h2>
+      <div class="txt"><p>Saved results load in the background, with a fraction of the memory 0.2.0 needed. The plugin asks Burp about scope in the background, so Add to scope no longer freezes the tab. Issues are created in batches, and the site map is updated less often when Burp is slow. A long check saves to the project every 5 minutes instead of every 30 seconds. Answers from the server are compressed. When the plugin is unloaded, no thread of it is left behind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="privacystill-only-the-names-you-choose">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">07</p><p class="k-note">Privacy</p></div>
+    <div class="bd">
+      <h2 id="privacystill-only-the-names-you-choose">Still only the names you choose</h2>
+      <div class="txt"><p>What leaves Burp has not changed. Only the domain and host names you choose go to the Server URL, through Burp's HTTP stack, and counts come back. Two things are new:</p>
+<ul class="dash">
+<li><b>No borrowed credentials.</b> If a session handling rule or another extension adds a cookie or a token to a request for the radar server, the plugin drops the request before it leaves Burp.</li>
+<li><b>Copy diagnostics</b> for bug reports holds no domains, hosts, Server URL, paths or user names, and sends nothing.</li>
+</ul>
+<p>The source is on <a href="https://github.com/grimnir/hirdman-radar-burp" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="upgrademoving-from-0-2-0">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">08</p><p class="k-note">Upgrade</p></div>
+    <div class="bd">
+      <h2 id="upgrademoving-from-0-2-0">Moving from 0.2.0</h2>
+      <div class="txt"><ol class="steps">
+<li><b>Back up the Burp project.</b><span>0.3.0 moves the saved results to a new format the first time it opens the project. After that, 0.2.0 cannot read them.</span></li>
+<li><b>Unload 0.2.0, then add hirdman-radar-0.3.0.jar</b><span>Get it from the <a href="https://github.com/grimnir/hirdman-radar-burp/releases/latest" target="_blank" rel="noopener">releases page</a> and add it in Extensions › Installed › Add. Burp Suite 2026.7 or later, Professional or Community.</span></li>
+<li><b>Check the settings.</b><span>Four settings were renamed and return to their defaults.</span></li>
+</ol>
+<p>The free limits are the same: 50 hosts at a time and 300 hosts an hour per address. The full list of changes is in the <a href="https://github.com/grimnir/hirdman-radar-burp/blob/main/CHANGELOG.md#030---2026-11-29" target="_blank" rel="noopener">changelog</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="beyond-the-countswhen-a-number-needs-names-behind-it">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">09</p><p class="k-note">Beyond the counts</p></div>
+    <div class="bd">
+      <h2 id="beyond-the-countswhen-a-number-needs-names-behind-it">When a number needs names behind it</h2>
+      <div class="cta"><p>The plugin is a partial check, about a third of a full HIRDMAN review. A full review names the affected devices and employees, the sessions that are still live and for which services, and what to close first.</p>
+<div class="btns">
+<a class="btn btn-pri" href="https://github.com/grimnir/hirdman-radar-burp/releases/latest" target="_blank" rel="noopener">Download the plugin</a>
+<a class="btn btn-sec" href="/contact">Talk to an analyst</a>
+<a class="btn btn-sec" href="https://scan.hirdman.pro/" target="_blank" rel="noopener">Scan a domain yourself</a>
+</div>
+<p class="tags">#BurpSuite · #Pentest · #Recon · #Infostealers · #HirdmanRadar</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<section class="sec colophon">
+  <div class="wrap colo">
+    <div class="colo-row"><a class="art-back" href="/techlibrary">&larr; All articles in Tech Library</a><div class="art-share share" role="group" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-burp-0-3-0" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-burp-0-3-0&amp;text=Hirdman%20Radar%200.3.0%3A%20from%20leak%20counts%20to%20where%20to%20start" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-burp-0-3-0&amp;text=Hirdman%20Radar%200.3.0%3A%20from%20leak%20counts%20to%20where%20to%20start" target="_blank" rel="noopener">Telegram</a><button type="button" data-share="copy">Copy link</button></div></div>
+    <p class="by"><span>Hirdman Analytics Team</span><time datetime="2026-11-29">29 November 2026</time><a class="chip ct" href="/techlibrary#!/tfeeds/471644366681/c/News">News</a><a class="chip ct" href="/techlibrary#!/tfeeds/471644366681/c/Our%20Tech">Our Tech</a></p>
+    <nav class="pn" aria-label="More articles"><a class="pv" href="/techlibrary/hirdman-radar-burp"><span class="k">Older</span><span class="t">Hirdman Radar for Burp Suite: leak counts for every subdomain</span></a><a class="nx" href="/techlibrary/hirdman-radar-caido-0-3-0"><span class="k">Newer</span><span class="t">Hirdman Radar for Caido: leak counts next to your traffic</span></a></nav>
+  </div>
+</section>
+</article>
+</div>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hirdman Radar 0.3.0: from leak counts to where to start",
+  "description": "Hirdman Radar 0.3.0 for Burp Suite ranks subdomains by where to start, adds search and triage notes, and takes a finding to Repeater and the report.",
+  "image": "https://static.tildacdn.com/tila3435-6265-4439-b237-303066373963/post-radar03-cover.png",
+  "datePublished": "2026-11-29T12:17:00-03:00",
+  "dateModified": "2026-11-29T12:29:05-03:00",
+  "author": {
+    "@type": "Organization",
+    "name": "Hirdman Analytics Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Hirdman",
+    "url": "https://hirdman.pro"
+  },
+  "mainEntityOfPage": "https://hirdman.pro/techlibrary/hirdman-radar-burp-0-3-0",
+  "inLanguage": "en-US"
+}
+</script>

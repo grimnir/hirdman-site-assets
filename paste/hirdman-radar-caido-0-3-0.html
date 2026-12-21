@@ -1,0 +1,198 @@
+<style>.t-records [class*="t-feed__post-popup__cover-wrapper"],.t-records .t-feed__post-popup__title-wrapper,.t-records .t-feed__post-popup__date-parts-wrapper,.t-records .t-feed__post-popup__author-wrapper,.t-records .t-feed__post-popup__relevants{display:none!important}</style>
+<div class="hm7 hm7-post" data-hm7-page="post" data-hm7-js="article">
+<div class="art-progress" aria-hidden="true"><i></i></div>
+<div role="main" id="main" tabindex="-1" class="art">
+<article aria-labelledby="z-h1">
+<section class="cover a-hero">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/techlibrary">Tech Library</a></li><li><span aria-current="page">Hirdman Radar for Caido: leak counts next to your traffic</span></li></ol>
+    <header class="mast">
+    <p class="mast-name">Tech Library</p>
+    <p class="mast-meta"><span>Hirdman Analytics Team</span><span><time datetime="2026-12-01">1 December 2026</time></span></p>
+  </header>
+    <h1 id="z-h1">Hirdman Radar for Caido: <span class="hl">leak counts</span> next to your traffic</h1>
+    <p class="a-lead">Hirdman Radar now runs in Caido. Give it a domain, and it finds the subdomains and shows how many infostealer logs, work emails, breach credentials and breached-database records mention each host, right next to the traffic you are testing.</p>
+    <p class="a-p">The Hirdman Radar extension for Burp Suite was very well received. Many of its users, people we know among them, test in Caido too and asked us for the same plugin there. We read every piece of feedback in detail, so we built it. We have submitted it to Caido's plugin store, and it will be listed there soon.</p>
+    <p class="a-p">It starts at the same version as the Burp extension, 0.3.0, is free and needs no account or API key. It needs Caido 0.59 or newer.</p>
+  </div>
+</section>
+<div class="wrap a-grid">
+<div class="a-cv"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/covers/hirdman-radar-caido-0-3-0.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="high"></div>
+<aside class="a-side" aria-label="Contents">
+<details class="art-toc toc"><summary>On this page</summary>
+        <nav aria-label="On this page"><ol>
+<li><a href="#checkfrom-a-domain-to-a-ranked-table"><span class="tn">01</span><span class="tt">From a domain to a ranked table</span><span class="tk">Check</span></a></li>
+<li><a href="#inside-caidofindings-request-views-and-http-history"><span class="tn">02</span><span class="tt">Findings, request views and HTTP History</span><span class="tk">Inside Caido</span></a></li>
+<li><a href="#work-the-listtriage-replay-and-the-report"><span class="tn">03</span><span class="tt">Triage, Replay and the report</span><span class="tk">Work the list</span></a></li>
+<li><a href="#privacyonly-the-names-you-choose"><span class="tn">04</span><span class="tt">Only the names you choose</span><span class="tk">Privacy</span></a></li>
+<li><a href="#from-burpone-format-for-both-tools"><span class="tn">05</span><span class="tt">One format for both tools</span><span class="tk">From Burp</span></a></li>
+<li><a href="#installthree-steps"><span class="tn">06</span><span class="tt">Three steps</span><span class="tk">Install</span></a></li>
+        </ol></nav>
+      </details>
+<p class="proof">Hirdman Radar for Caido 0.3.0 · Release · News · Our Tech · December 2026 · <span class="ns-nb">6 min read</span></p>
+<div class="btns">
+<a class="btn btn-pri" href="https://github.com/grimnir/hirdman-radar-caido/releases/latest" target="_blank" rel="noopener">Download the plugin</a>
+<a class="btn btn-sec" href="https://github.com/grimnir/hirdman-radar-caido" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+</aside>
+<div class="art-body">
+<ul class="dash feat">
+<li><b>Start here.</b> Every host gets a rank from P1 to P4, worked out from its counts and the login page Caido saw.</li>
+<li><b>Caido findings.</b> Hosts with leaks get findings, and a login page finding shows the stored request of that page.</li>
+<li><b>Login page to Replay.</b> One click opens the stored login request in a Replay session. Nothing is sent until you click Send.</li>
+<li><b>In your traffic.</b> A Hirdman Radar tab in the request views, warning icons in Sitemap and, as an option, colors in HTTP History.</li>
+<li><b>Private project.</b> One switch per project, and the plugin sends nothing for it on any path.</li>
+</ul>
+<section class="sec" aria-labelledby="checkfrom-a-domain-to-a-ranked-table">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">01</p><p class="k-note">Check</p><div class="p-refs wide-only"><a href="#plate-1">Fig. 1</a></div></div>
+    <div class="bd">
+      <h2 id="checkfrom-a-domain-to-a-ranked-table">From a domain to a ranked table</h2>
+      <div class="txt"><p>Type a domain on the Hirdman Radar page in Caido's sidebar and click Find and check, or right-click a request in HTTP History or Sitemap and choose Find and check domain of this host. The server finds the subdomains, drops the infrastructure ones such as mail relays and name servers, and checks the most important ones first: remote access, sign-on and mail before blog and CDN hosts. The table fills in as the check runs.</p>
+<p>The Start here column ranks the hosts from what the row already holds: the login page Caido saw, infostealer records, work emails, a recent breach and how important the server finds the host. Hover a cell to see the reasons. The Search field takes plain text or short conditions such as <code>host:vpn stealer&gt;0 breach&gt;=2025</code>, and the Show filters narrow the list to leaks with a login page, hosts not checked yet, recent breaches or hosts not triaged.</p>
+<p>A panel under the table shows the selected host as plain text you can copy: the counts, the breach sources with their dates and the previous check. Its Login page tab shows the request and response Caido already stores for the host's login page. All domains, the first entry of the domain list, shows one row per domain, so on an engagement with several companies you see which one to start with.</p>
+<figure class="plate aplate" id="plate-1"><a href="https://static.tildacdn.com/tila3231-3164-4032-b239-313439376234/radar-caido-1.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3231-3164-4032-b239-313439376234/radar-caido-1.webp" width="2048" height="1152" alt="The Hirdman Radar page in Caido: a table of example.com subdomains ranked by Start here, with risk, scope and leak counts, and the details of vpn.example.com below" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 1</span><span>The Hirdman Radar page after a check of example.com: 37 hosts, 23 with leaks, ranked by Start here. The panel below shows the selected host. The screenshots use example.com and made-up counts.</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="inside-caidofindings-request-views-and-http-history">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">02</p><p class="k-note">Inside Caido</p><div class="p-refs wide-only"><a href="#plate-2">Fig. 2</a><a href="#plate-3">Fig. 3</a></div></div>
+    <div class="bd">
+      <h2 id="inside-caidofindings-request-views-and-http-history">Findings<span class="cm">,</span> request views and HTTP History</h2>
+      <div class="txt"><ul class="dash">
+<li><b>Findings.</b> Hosts with leaks get Caido findings reported by Hirdman Radar: Host found in infostealer logs, Work accounts in breaches and Login page on a host with leaked records. A finding you delete is not made again unless you ask for it.</li>
+<li><b>Request view tab.</b> Requests to a host from the table get a read-only Hirdman Radar tab in HTTP History, Replay, Sitemap, Automate and Findings, with the host's counts and a Check this host button.</li>
+<li><b>Sitemap and HTTP History.</b> Entries of hosts with High or Medium risk get a warning icon in Sitemap. With the highlight setting on, HTTP History colors their requests red or orange. A color you set yourself stays.</li>
+<li><b>Menus and hotkeys.</b> Plugins › Hirdman Radar on request rows, the same commands in the command palette, and Ctrl+Alt+Shift+R, T and Y.</li>
+<li><b>Login pages from traffic.</b> Password forms, HTTP authentication, known VPN and product paths, and redirects to Microsoft Entra ID, Okta or Google sign-in are marked from responses Caido has already received. New names under the domains in the table, found in headers and redirects, are added as Not checked yet.</li>
+</ul>
+<p>The plugin never sends anything to the hosts it checks. Login pages and new names always come from traffic Caido already saw.</p>
+<figure class="plate aplate" id="plate-2"><a href="https://static.tildacdn.com/tila6637-3231-4335-b938-356132376662/radar-caido-2.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila6637-3231-4335-b938-356132376662/radar-caido-2.webp" width="2048" height="1152" alt="Caido Findings with Hirdman Radar findings per host and the description of a login page finding next to its stored request and response" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 2</span><span>Caido Findings: a login page on a host with leaked records, with the counts, the breach sources and the stored request of the page.</span></figcaption>
+</figure>
+<figure class="plate aplate" id="plate-3"><a href="https://static.tildacdn.com/tila3635-6633-4135-b336-623930333633/radar-caido-3.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3635-6633-4135-b336-623930333633/radar-caido-3.webp" width="2048" height="1152" alt="Caido HTTP History with requests of hosts with leaks colored red and orange by Hirdman Radar" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 3</span><span>HTTP History with the highlight on: requests of hosts with leaks are red (High) or orange (Medium).</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="work-the-listtriage-replay-and-the-report">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">03</p><p class="k-note">Work the list</p><div class="p-refs wide-only"><a href="#plate-4">Fig. 4</a><a href="#plate-5">Fig. 5</a></div></div>
+    <div class="bd">
+      <h2 id="work-the-listtriage-replay-and-the-report">Triage<span class="cm">,</span> Replay and the report</h2>
+      <div class="txt"><ul class="dash">
+<li><b>Triage.</b> New, In progress, Done, Ignored or Reported, plus a note of up to 500 characters. Press F2 in the table. Triage stays with the host through new checks and never goes to the server or into findings.</li>
+<li><b>Send login page to Replay.</b> Opens the stored login request in a session named "Radar: host" in a Hirdman Radar collection.</li>
+<li><b>Send hosts to Files.</b> Saves the selected host names as a text file in Caido's Files, ready as a payload list in Automate.</li>
+<li><b>Copy for report.</b> One Markdown block per host: counts, risk, findings, dated breach sources, the login page and the check date. Server text is escaped.</li>
+<li><b>Export.</b> JSON, CSV, JSON Lines, a Markdown summary and target lists (<code>hosts.txt</code>, <code>urls.txt</code>, <code>login-pages.txt</code>) for nuclei or httpx.</li>
+</ul>
+<figure class="plate aplate" id="plate-4"><a href="https://static.tildacdn.com/tila6337-3736-4562-b733-636131346236/radar-caido-4.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila6337-3736-4562-b733-636131346236/radar-caido-4.webp" width="2048" height="1152" alt="The Hirdman Radar row menu in Caido: check, re-check, send login page to Replay, send hosts to Files, create findings, copy for report and triage" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 4</span><span>The row menu on two selected hosts, with the jobs strip and the line of next steps above the table.</span></figcaption>
+</figure>
+<figure class="plate aplate" id="plate-5"><a href="https://static.tildacdn.com/tila3835-3662-4635-a439-613134633862/radar-caido-5.webp" target="_blank" rel="noopener"><img src="https://static.tildacdn.com/tila3835-3662-4635-a439-613134633862/radar-caido-5.webp" width="2048" height="1152" alt="Caido Replay with the Hirdman Radar collection and sessions for the login pages of three hosts" loading="lazy"></a>
+<figcaption><span class="plate-no">Fig. 5</span><span>Replay: the Hirdman Radar collection with a session for each login page. Nothing was sent.</span></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="privacyonly-the-names-you-choose">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">04</p><p class="k-note">Privacy</p></div>
+    <div class="bd">
+      <h2 id="privacyonly-the-names-you-choose">Only the names you choose</h2>
+      <div class="txt"><p>Only the domain and host names you choose go to one address, the Server URL in the settings, and counts come back. Requests, responses, cookies and paths from your project stay in Caido.</p>
+<ul class="dash">
+<li><b>No borrowed credentials.</b> The plugin needs no account and sends no cookie, token or API key. If a Caido rule or another plugin adds credentials to a request for the radar server, the plugin stops the job.</li>
+<li><b>Out of HTTP History.</b> The plugin sends its requests without saving them to HTTP History or passing them to other plugins. A setting, off by default, sends them directly with a TLS certificate check.</li>
+<li><b>Private project.</b> Tick it at the bottom of the page and the plugin sends nothing for that project, the limits request included.</li>
+<li><b>Signed releases.</b> Every release zip comes with an Ed25519 signature you can check against the public key in the repository.</li>
+</ul>
+<p>The source is on <a href="https://github.com/grimnir/hirdman-radar-caido" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="from-burpone-format-for-both-tools">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">05</p><p class="k-note">From Burp</p></div>
+    <div class="bd">
+      <h2 id="from-burpone-format-for-both-tools">One format for both tools</h2>
+      <div class="txt"><p>The plugin imports the JSON exports of Hirdman Radar for Burp Suite 0.1.0, 0.2.0 and 0.3.0, and Burp reads the exports of the Caido plugin. A team can check a domain once and share the file, and on an air-gapped machine you open the results with Private project ticked, and the plugin sends nothing at all.</p>
+<p>Caido has no Organizer, passive scan check or HTML report for a plugin to use, so the Caido version does without them. It uses Replay and Files where the Burp extension uses Repeater and Intruder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="installthree-steps">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">06</p><p class="k-note">Install</p></div>
+    <div class="bd">
+      <h2 id="installthree-steps">Three steps</h2>
+      <div class="txt"><ol class="steps">
+<li><b>Download the package.</b><span>Get <code>plugin_package.zip</code> and <code>plugin_package.zip.sig</code> from the <a href="https://github.com/grimnir/hirdman-radar-caido/releases/latest" target="_blank" rel="noopener">releases page</a>. Until it is listed in Caido's plugin store, this is the way to install it.</span></li>
+<li><b>Install it in Caido.</b><span>Open the Plugins page and install the package from the zip file. Caido 0.59 or newer.</span></li>
+<li><b>Open Hirdman Radar in the sidebar.</b><span>Type a domain and click Find and check.</span></li>
+</ol>
+<p>The free limits are the same as in Burp: 50 hosts at a time and 300 hosts an hour per address. The full list of features is in the <a href="https://github.com/grimnir/hirdman-radar-caido/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="beyond-the-countswhen-a-number-needs-names-behind-it">
+  <div class="wrap chap flat">
+    <div class="mg"><p class="numeral" aria-hidden="true">07</p><p class="k-note">Beyond the counts</p></div>
+    <div class="bd">
+      <h2 id="beyond-the-countswhen-a-number-needs-names-behind-it">When a number needs names behind it</h2>
+      <div class="cta"><p>The plugin is a partial check, about a third of a full HIRDMAN review. A full review names the affected devices and employees, the sessions that are still live and for which services, and what to close first.</p>
+<div class="btns">
+<a class="btn btn-pri" href="https://github.com/grimnir/hirdman-radar-caido/releases/latest" target="_blank" rel="noopener">Download the plugin</a>
+<a class="btn btn-sec" href="/contact">Talk to an analyst</a>
+<a class="btn btn-sec" href="https://scan.hirdman.pro/" target="_blank" rel="noopener">Scan a domain yourself</a>
+</div>
+<p class="tags">#Caido · #Pentest · #Recon · #Infostealers · #HirdmanRadar</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<section class="sec colophon">
+  <div class="wrap colo">
+    <div class="colo-row"><a class="art-back" href="/techlibrary">&larr; All articles in Tech Library</a><div class="art-share share" role="group" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-caido-0-3-0" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-caido-0-3-0&amp;text=Hirdman%20Radar%20for%20Caido%3A%20leak%20counts%20per%20subdomain" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fhirdman.pro%2Ftechlibrary%2Fhirdman-radar-caido-0-3-0&amp;text=Hirdman%20Radar%20for%20Caido%3A%20leak%20counts%20per%20subdomain" target="_blank" rel="noopener">Telegram</a><button type="button" data-share="copy">Copy link</button></div></div>
+    <p class="by"><span>Hirdman Analytics Team</span><time datetime="2026-12-01">1 December 2026</time><a class="chip ct" href="/techlibrary#!/tfeeds/471644366681/c/News">News</a><a class="chip ct" href="/techlibrary#!/tfeeds/471644366681/c/Our%20Tech">Our Tech</a></p>
+    <nav class="pn" aria-label="More articles"><a class="pv" href="/techlibrary/hirdman-radar-burp-0-3-0"><span class="k">Older</span><span class="t">Hirdman Radar 0.3.0: from leak counts to where to start</span></a></nav>
+  </div>
+</section>
+</article>
+</div>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hirdman Radar for Caido: leak counts next to your traffic",
+  "description": "Hirdman Radar for Caido finds a target's subdomains, shows how many leaked records mention each host and ranks where to start, next to your Caido traffic.",
+  "image": "https://static.tildacdn.com/tila6439-3638-4263-b761-336537323463/post-radar-caido-cov.png",
+  "datePublished": "2026-12-01T20:13:00-03:00",
+  "dateModified": "2026-12-01T20:24:53-03:00",
+  "author": {
+    "@type": "Organization",
+    "name": "Hirdman Analytics Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Hirdman",
+    "url": "https://hirdman.pro"
+  },
+  "mainEntityOfPage": "https://hirdman.pro/techlibrary/hirdman-radar-caido-0-3-0",
+  "inLanguage": "en-US"
+}
+</script>
