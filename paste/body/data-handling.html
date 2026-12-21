@@ -1,0 +1,157 @@
+<div class="hm7" data-hm7-page="data-handling">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hirdman home"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo-light.svg" alt="Hirdman" width="134" height="25"></a>
+    <nav class="nav" id="nav" aria-label="Site">
+      <a href="/services">Services</a>
+      <a href="/reverse-check">Reverse check</a>
+      <a href="/how-it-works">How we work</a>
+      <a href="/plans">Plans</a>
+      <a href="/compare">Compare</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/cases">Cases</a>
+      <a href="/about">About</a>
+      <a href="/techlibrary">Tech Library</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn btn-sec btn-sm" href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a>
+      <a class="btn btn-pri btn-sm" href="/contact">Talk to an analyst</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span class="lbl">Menu</span><span class="sr-only"> </span></button>
+    </div>
+  </div>
+</header>
+<div role="main" id="main" tabindex="-1" class="co co-data">
+<section class="cover" aria-labelledby="zi-h1">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li><span aria-current="page">How we handle your data</span></li>
+    </ol>
+    <header class="mast">
+      <p class="mast-name">How we handle your data</p>
+    </header>
+    <div class="cover-g">
+      <div class="bd">
+        <h1 id="zi-h1">Your data runs on <span class="hl">hardware we own</span></h1>
+        <p class="lead">The servers, the models and the processing pipeline are all ours. Your findings go to a portal of your own, encrypted with its own key, on your own server or on one we rent for you.</p>
+      </div>
+      <aside class="mg glance" aria-labelledby="glance-h">
+        <h2 id="glance-h">At a glance</h2>
+        <ul class="dash">
+          <li>Own servers, own models, own ETL.</li>
+          <li>Core database without internet access.</li>
+          <li>One portal per client, encrypted with its own key.</li>
+          <li>The portal runs on your own server or on one we rent for you.</li>
+          <li>Access tests against your services only with your written permission.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="sec" id="processing" aria-labelledby="processing-h">
+  <div class="wrap chap">
+    <div class="mg"><p class="numeral" aria-hidden="true">01</p></div>
+    <div class="bd">
+      <h2 id="processing-h">How we process client data</h2>
+      <p class="lead">Everything that touches client data runs on equipment we operate ourselves.</p>
+      <ul class="cards dh-notes">
+        <li class="card"><h3>Own hardware</h3><p>Collection, processing and analysis run on servers we own and operate. Client data never passes through a third-party cloud.</p></li>
+        <li class="card"><h3>Local AI</h3><p>Every model we use runs locally, on the same hardware. Client data never reaches a public AI service.</p></li>
+        <li class="card"><h3>ETL processing</h3><p>Sources pass through our ETL system: parsing, normalization, deduplication and verification, before an analyst opens a record.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sec dark" id="storage" aria-labelledby="storage-h">
+  <div class="wrap chap">
+    <div class="mg"><p class="numeral" aria-hidden="true">02</p></div>
+    <div class="bd">
+      <h2 id="storage-h">A core database with no internet access</h2>
+      <div class="prose dh-prose">
+        <p>The core database has no connection to the internet. Collected data reaches it through the ETL system, and what leaves it are processed findings for client portals.</p>
+        <h3>A portal of your own</h3>
+        <p>Each client gets an individual portal, encrypted with its own key. It runs on a server you choose, your own or one we rent for you.</p>
+      </div>
+      <figure class="plate dh-flow-plate" id="plate-1">
+        <ol class="dh-flow">
+          <li class="node"><b>Collected data</b></li>
+          <li class="node"><b>ETL system</b></li>
+          <li class="node core"><b>Core database</b><span class="chip cn">no internet access</span></li>
+          <li class="node"><b>Client portals</b><span class="chip ct">own key each</span></li>
+        </ol>
+        <figcaption><span>Collected data passes through the ETL system into the core database, which has no internet access; processed findings go to client portals, each encrypted with its own key</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="sec" id="releases" aria-labelledby="releases-h">
+  <div class="wrap chap">
+    <div class="mg"><p class="numeral" aria-hidden="true">03</p></div>
+    <div class="bd">
+      <h2 id="releases-h">Every release is tested before it reaches you</h2>
+      <p class="lead">Our own analysts work in the same portal every day, so we hold it to a higher standard than we would demand as a client.</p>
+      <ol class="dh-log">
+        <li><span class="k">01</span><h3>Penetration test</h3><p>Each release goes through a penetration test before it ships.</p></li>
+        <li><span class="k">02</span><h3>SAST and DAST scanners</h3><p>Static and dynamic scanners run on every build.</p></li>
+        <li><span class="k">03</span><h3>Commercial code analysis</h3><p>Commercial analyzers check the code alongside our own tooling.</p></li>
+        <li><span class="k">04</span><h3>AppSec review</h3><p>Application security engineers with long experience review the code.</p></li>
+        <li><span class="k">05</span><h3>Pinned dependencies</h3><p>We pin every library and dependency to a known version and track each one.</p></li>
+      </ol>
+      <p class="mnote dh-note">How long we keep personal data and how to ask for its deletion: <a href="/privacy-policy">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="sec pale back" id="contact" aria-labelledby="contact-h">
+  <div class="wrap back-g">
+    <div class="back-t">
+      <h2 id="contact-h">See it on your own domain</h2>
+      <p class="lead">Scan your domain for free on <a href="https://scan.hirdman.pro/" target="_blank" rel="noopener">scan.hirdman.pro</a>. When you work with us, our checks run on the same hardware and pipeline described on this page.</p>
+    </div>
+    <div class="back-act">
+      <a class="btn btn-pri" href="/contact">Talk to an analyst</a>
+      <a class="big-mail" href="mailto:info@hirdman.pro">info@hirdman.pro</a>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="/" aria-label="Hirdman home"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo.svg" alt="Hirdman" width="150" height="28"></a>
+        <p>Leak and perimeter analysis for companies, done by our analysts.</p>
+      </div>
+      <ul>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/reverse-check">Reverse check</a></li>
+        <li><a href="/how-it-works">How we work</a></li>
+        <li><a href="/plans">Plans</a></li>
+        <li><a href="/compare">Compare</a></li>
+        <li><a href="/cases">Cases</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/data-handling">How we handle your data</a></li>
+        <li><a href="/integrations">Integrations</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/techlibrary">Tech Library</a></li>
+        <li><a href="/tools/vendor-checklist">Vendor checklist</a></li>
+      </ul>
+      <ul>
+        <li><a href="/contact">Talk to an analyst</a></li>
+        <li><a href="https://scan.hirdman.pro/" target="_blank" rel="noopener">Scan a domain yourself</a></li>
+        <li><a href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a></li>
+        <li><a href="https://grimnir.github.io/hirdman-site-assets/v7/tools/reverse-check-demo.html">Reverse check demo</a></li>
+        <li><a href="https://www.linkedin.com/company/hirdman/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>Hirdman is a division of Jetlink Solutions Inc. 23133 Hawthorne Blvd, Torrance, CA 90505, USA.</span>
+      <span>&copy; Hirdman 2026 &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/privacy" target="_blank" rel="noopener">Cookie Policy</a> &middot; <a class="linkbtn" href="#opencookiebanner">Cookie settings</a> &middot; <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> &middot; Names and domains in examples are fictional.</span>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="https://grimnir.github.io/hirdman-site-assets/v7/assets/js/site.js?v=1"></script>

@@ -1,0 +1,134 @@
+<div class="hm7" data-hm7-page="glossary">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hirdman home"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo-light.svg" alt="Hirdman" width="134" height="25"></a>
+    <nav class="nav" id="nav" aria-label="Site">
+      <a href="/services">Services</a>
+      <a href="/reverse-check">Reverse check</a>
+      <a href="/how-it-works">How we work</a>
+      <a href="/plans">Plans</a>
+      <a href="/compare">Compare</a>
+      <a href="/integrations">Integrations</a>
+      <a href="/cases">Cases</a>
+      <a href="/about">About</a>
+      <a href="/techlibrary">Tech Library</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn btn-sec btn-sm" href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a>
+      <a class="btn btn-pri btn-sm" href="/contact">Talk to an analyst</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span class="lbl">Menu</span><span class="sr-only"> </span></button>
+    </div>
+  </div>
+</header>
+<div role="main" id="main" tabindex="-1" class="co co-glossary">
+<section class="cover" aria-labelledby="zi-h1">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li><span aria-current="page">Glossary</span></li>
+    </ol>
+    <header class="mast">
+      <p class="mast-name">Glossary</p>
+    </header>
+    <div class="cover-g">
+      <div class="bd">
+        <h1 id="zi-h1">What <span class="hl">the terms</span> on this site mean</h1>
+        <p class="lead">Each entry gives the meaning first, then what it means in practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="terms" aria-label="Glossary">
+  <div class="wrap chap gl">
+    <div class="mg">
+      <nav class="toc gl-index" aria-label="Terms">
+        <ol>
+          <li><a href="#infostealer-log">Infostealer log</a></li>
+          <li><a href="#combolist">Combolist</a></li>
+          <li><a href="#ulp">ULP file (URL:login:password)</a></li>
+          <li><a href="#credential-stuffing">Credential stuffing</a></li>
+          <li><a href="#password-reuse">Password reuse</a></li>
+          <li><a href="#reverse-check">Reverse check</a></li>
+          <li><a href="#session-hijacking">Session hijacking</a></li>
+          <li><a href="#typosquatting">Typosquatting</a></li>
+          <li><a href="#shadow-it">Shadow IT</a></li>
+          <li><a href="#attack-surface">Attack surface</a></li>
+          <li><a href="#private-leak">Private leak</a></li>
+          <li><a href="#risk-tier">Risk tier</a></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="bd">
+      <dl class="gl-list">
+        <div class="term" id="infostealer-log"><dt><a href="#infostealer-log">Infostealer log</a></dt><dd>A file that malware on an infected computer sends to its operator: saved passwords, browser cookies, autofill data and system details. Because it often carries live session cookies, an infostealer log can open an account even when two-factor authentication is on.</dd></div>
+        <div class="term" id="combolist"><dt><a href="#combolist">Combolist</a></dt><dd>A list of login and password pairs assembled from many earlier breaches and shared for credential stuffing. Most entries are old or duplicated, so a combolist needs verification before anyone can say which pairs still matter.</dd></div>
+        <div class="term" id="ulp"><dt><a href="#ulp">ULP file (URL:login:password)</a></dt><dd>A text dump where each line holds a website address, a login and a password, usually cut out of infostealer logs. The address shows which service the credentials open, which makes ULP files a fast route to corporate systems.</dd></div>
+        <div class="term" id="credential-stuffing"><dt><a href="#credential-stuffing">Credential stuffing</a></dt><dd>An attack that tries leaked login and password pairs against many other services, counting on people reusing passwords. It is automated and cheap, so one reused password can open several accounts within hours.</dd></div>
+        <div class="term" id="password-reuse"><dt><a href="#password-reuse">Password reuse</a></dt><dd>The habit of using the same password, or a slight variation of it, on several services. A reverse check follows these patterns, because a "changed" password is often the old one with a symbol added.</dd></div>
+        <div class="term" id="reverse-check"><dt><a href="#reverse-check">Reverse check</a></dt><dd>A Hirdman method that starts from one leaked record and follows the login, the password and their patterns through every other source. It shows which other accounts the same person exposes and what each of them reaches. <a href="/reverse-check">How a reverse check works</a>.</dd></div>
+        <div class="term" id="session-hijacking"><dt><a href="#session-hijacking">Session hijacking</a></dt><dd>Taking over a logged-in session with a stolen session cookie or token, without knowing the password. A live session passes two-factor authentication, which is why infostealer logs are checked for valid sessions.</dd></div>
+        <div class="term" id="typosquatting"><dt><a href="#typosquatting">Typosquatting</a></dt><dd>Registering a domain that differs from a real one by a typo, a swapped letter or another top-level domain, to catch mistyped traffic or to send convincing phishing. A look-alike domain with mail records set up is a stronger signal than a parked one.</dd></div>
+        <div class="term" id="shadow-it"><dt><a href="#shadow-it">Shadow IT</a></dt><dd>Services, subdomains and accounts a company runs without its security team knowing about them. Forgotten test servers and personal cloud accounts with work data are common examples.</dd></div>
+        <div class="term" id="attack-surface"><dt><a href="#attack-surface">Attack surface</a></dt><dd>Everything an outsider can reach and try to use against a company: domains, subdomains, open ports, exposed services, public files and the accounts of its people. Attack-surface reconnaissance maps it the way an attacker would.</dd></div>
+        <div class="term" id="private-leak"><dt><a href="#private-leak">Private leak</a></dt><dd>A breach that circulates in closed channels, sold or traded before it reaches public dumps. Data taken at this stage is fresher, and an exposure found here leaves more time to act.</dd></div>
+        <div class="term" id="risk-tier"><dt><a href="#risk-tier">Risk tier</a></dt><dd>The priority Hirdman analysts give a confirmed finding, judged by what the account or file can reach. Tiers set the order: what your team fixes first and what can wait.</dd></div>
+      </dl>
+      <p class="mnote gl-more">Longer write-ups and real cases are in the <a href="/techlibrary">Tech Library</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="sec pale back" id="contact" aria-labelledby="contact-h">
+  <div class="wrap back-g">
+    <div class="back-t">
+      <h2 id="contact-h">See which of these apply to you</h2>
+      <p class="lead">Scan your domain for free on <a href="https://scan.hirdman.pro/" target="_blank" rel="noopener">scan.hirdman.pro</a>, then talk to an analyst. We agree on the work, and your portal shows verified findings with their risk tiers.</p>
+    </div>
+    <div class="back-act">
+      <a class="btn btn-pri" href="/contact">Talk to an analyst</a>
+      <a class="big-mail" href="mailto:info@hirdman.pro">info@hirdman.pro</a>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="/" aria-label="Hirdman home"><img src="https://grimnir.github.io/hirdman-site-assets/v7/assets/img/logo.svg" alt="Hirdman" width="150" height="28"></a>
+        <p>Leak and perimeter analysis for companies, done by our analysts.</p>
+      </div>
+      <ul>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/reverse-check">Reverse check</a></li>
+        <li><a href="/how-it-works">How we work</a></li>
+        <li><a href="/plans">Plans</a></li>
+        <li><a href="/compare">Compare</a></li>
+        <li><a href="/cases">Cases</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="/methodology">Methodology</a></li>
+        <li><a href="/data-handling">How we handle your data</a></li>
+        <li><a href="/integrations">Integrations</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/techlibrary">Tech Library</a></li>
+        <li><a href="/tools/vendor-checklist">Vendor checklist</a></li>
+      </ul>
+      <ul>
+        <li><a href="/contact">Talk to an analyst</a></li>
+        <li><a href="https://scan.hirdman.pro/" target="_blank" rel="noopener">Scan a domain yourself</a></li>
+        <li><a href="https://demo.hirdman.pro" target="_blank" rel="noopener">Try demo</a></li>
+        <li><a href="https://grimnir.github.io/hirdman-site-assets/v7/tools/reverse-check-demo.html">Reverse check demo</a></li>
+        <li><a href="https://www.linkedin.com/company/hirdman/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>Hirdman is a division of Jetlink Solutions Inc. 23133 Hawthorne Blvd, Torrance, CA 90505, USA.</span>
+      <span>&copy; Hirdman 2026 &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/privacy" target="_blank" rel="noopener">Cookie Policy</a> &middot; <a class="linkbtn" href="#opencookiebanner">Cookie settings</a> &middot; <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> &middot; Names and domains in examples are fictional.</span>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="https://grimnir.github.io/hirdman-site-assets/v7/assets/js/site.js?v=1"></script>
+<script src="https://grimnir.github.io/hirdman-site-assets/v7/assets/js/pages/glossary.js?v=1"></script>
