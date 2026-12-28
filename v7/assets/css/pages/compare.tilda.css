@@ -4,6 +4,8 @@
 
 .hm7 .cmp-sh-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
 .hm7 .cmp-sh-row h2{margin:0}
+.hm7 .cmp-def .lead{max-width:var(--measure)}
+.hm7 .cmp-def .cols{margin-top:36px}
 .hm7 .cmp-sec .tscroll{margin-top:36px}
 .hm7 .cmp-tbl thead th{font-size:15px}
 .hm7 .cmp-tbl thead th.hl{color:var(--teal);background:var(--teal-pale)}
