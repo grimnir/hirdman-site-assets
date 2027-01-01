@@ -15,7 +15,13 @@
   // links are slash-less site paths, and the files live on the asset host, so ROOT is the site itself.
   const TILDA = !!document.getElementById('allrecords');
   const ROOT = TILDA ? new URL('/', location.href) : new URL('../../', script ? script.src : location.href);
-  const dl = () => (window.dataLayer = window.dataLayer || []);
+  // Tag Manager remembers every key it has seen, so an hm_* event names all of its keys, the unused ones as undefined:
+  // otherwise a scroll would report the label of the last button clicked.
+  const HM_KEYS = { hm_location: undefined, hm_target: undefined, hm_label: undefined, hm_depth: undefined, hm_form: undefined };
+  const dl = () => {
+    const q = (window.dataLayer = window.dataLayer || []);
+    return { push: o => q.push(/^hm_/.test(o.event) ? { ...HM_KEYS, ...o } : o) };
+  };
   const onView = (els, fn, opts = { threshold: 0.3 }) => {
     if (!els.length) return;
     if (!canObserve) { els.forEach(fn); return; }
@@ -432,8 +438,16 @@
       const label = a.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);
       dl().push({ event: 'hm_cta', hm_location: where(a), hm_target: target, hm_label: label });
       // GA4 key events (owner, 20 Dec): one event name each, so GA4 can star them
-      if (TALK.test(href)) dl().push({ event: 'hm_talk_click', hm_location: where(a), hm_label: label });
-      else if (MAIL.test(href)) dl().push({ event: 'hm_mailto_click', hm_location: where(a), hm_label: label });
+      if (TALK.test(href)) dl().push({ event: 'hm_talk_click', hm_location: where(a), hm_target: target, hm_label: label });
+      else if (MAIL.test(href)) dl().push({ event: 'hm_mailto_click', hm_location: where(a), hm_target: target, hm_label: label });
+    }, true);
+    // The cabinet demo: which section a visitor opens, once per tab; its autoplay makes no click events
+    const opened = new Set();
+    document.addEventListener('click', e => {
+      const t = e.isTrusted && e.target.closest && e.target.closest('.cab-tabs [role=tab]');
+      if (!t || opened.has(t)) return;
+      opened.add(t);
+      dl().push({ event: 'hm_cab_tab', hm_location: where(t), hm_label: t.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) });
     }, true);
     const marks = [50, 90], seen = new Set();
     addEventListener('scroll', () => {
